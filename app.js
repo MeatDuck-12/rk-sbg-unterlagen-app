@@ -5,8 +5,13 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.2';
+  const APP_VERSION = '2.3';
   const VERSIONEN = [
+    { v: '2.3', datum: '04.12.2026', punkte: [
+      'Angaben zur Person: neue Pflichtfrage „Praktikum (Volontariat)?“ mit Ja / Nein.',
+      'Bei „Ja“ erscheint die Person nach dem Senden automatisch als Interessent in der Volo-App – nur Name, Telefon und Datum, keine Dokumente.',
+      'Aus dem Testmodus landet sie dort als Testeintrag (gelb markiert) und kann gelöscht werden.',
+      'Die Mail zeigt, ob ein Praktikum gewünscht ist.'] },
     { v: '2.2', datum: '30.11.2026', punkte: [
       'Testmodus direkt in der App ein- und ausschalten (Einstellungen → Versand). Einschalten nur mit dem Admin-Code.',
       'Der Testmodus schaltet sich nach der gewählten Zeit (höchstens 4 Stunden) selbst wieder aus.',
@@ -52,7 +57,8 @@
   // ── Anleitung (nur Bedienung) ───────────────────────────────
   const ANLEITUNG = [
     ['Ablauf', [
-      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname und Geburtsdatum eingeben und „Starten“ tippen. E-Mail und Telefon können gleich dort getippt werden – sie stehen dann gut lesbar im Personaldatenblatt.'],
+      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname und Geburtsdatum eingeben, bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon können gleich dort getippt werden – sie stehen dann gut lesbar im Personaldatenblatt.'],
+      ['Praktikum', 'Bei „Ja“ meldet die App die Person nach dem Senden an die Volo-App (nur Name, Telefon und Datum). Das Volo-Team sieht sie dort als Interessent. Bei „Nein“ geht nichts an die Volo-App.'],
       ['Dokumente ausfüllen', 'Die Dokumente kommen nacheinander. Oben steht kurz, was im jeweiligen Dokument zu tun ist. Mit „Weiter“ geht es zum nächsten.'],
       ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. Ist alles ausgefüllt, „Alle senden“ tippen.'],
       ['Nächste Person', 'Nach dem Senden ist die App wieder leer und bereit für die nächste Person.']]],
@@ -83,7 +89,8 @@
       ['Versand-Status', 'Auf der Startseite zeigt „Versand-Status“, was noch wartet und was heute gesendet wurde. Dort lässt sich der Versand auch selbst anstoßen.']]],
     ['Für Betreuer', [
       ['Einstellungen', 'Nur mit der Betreuer-PIN: Schriftgröße, Texte, Vorbelegungen, Dokumente neu laden, PIN ändern und Tablet abmelden.'],
-      ['Testmodus', 'Einstellungen → Versand und Testmodus: Einschalten nur mit dem Admin-Code, für 30 Minuten bis 4 Stunden. Im Testmodus gehen alle Unterlagen nur an die Betreuer-Adresse. Danach schaltet er sich selbst aus; ausschalten geht jederzeit.'],
+      ['Testmodus', 'Einstellungen → Versand und Testmodus: Einschalten nur mit dem Admin-Code, für 30 Minuten bis 4 Stunden. Im Testmodus gehen alle Unterlagen nur an die Betreuer-Adresse. Bei „Praktikum: Ja“ landet die Person in der Volo-App als gelb markierter Testeintrag – dort nach dem Test mit „Testeintrag löschen“ entfernen. Danach schaltet er sich selbst aus; ausschalten geht jederzeit.'],
+      ['Volo-App', 'Klappt die Meldung an die Volo-App einmal nicht (z. B. kein Internet), versucht es die Schnittstelle stündlich wieder. Nach drei Fehlversuchen bekommt der Betreuer eine Mail – ohne Namen.'],
       ['Statistik und Versandprotokoll', 'In den Einstellungen: Erstgespräche je Monat und alle Sendungen der letzten 30 Tage mit Datum, Uhrzeit und Vorgangsnummer – ohne Namen.'],
       ['Vorgangsnummer', 'Steht unten auf jeder Seite und in der Mail. In der Mail stehen außerdem Prüfnummern, mit denen sich nachweisen lässt, dass ein PDF nicht verändert wurde.'],
       ['Wartende Unterlagen verwerfen', 'Im Versand-Status mit „Verwerfen“ – nur mit Betreuer-PIN, kann nicht rückgängig gemacht werden.'],
@@ -393,6 +400,11 @@
     return h;
   }
 
+  // Pflichtfrage Praktikum: zwei große Knöpfe (Ja / Nein), keiner vorausgewählt
+  function praktikumFeld(wert) {
+    const k = (v, t) => '<label class="wahlknopf"><input type="radio" name="praktikum" value="' + v + '"' + (wert === v ? ' checked' : '') + '><span>' + t + '</span></label>';
+    return '<fieldset class="feld wahlfeld"><legend>Praktikum (Volontariat)?</legend><div class="wahl2">' + k('ja', 'Ja') + k('nein', 'Nein') + '</div></fieldset>';
+  }
   function seiteNeu() {
     const v = S.vorlagen;
     let h = kopf('Neues Erstgespräch', 'Angaben zur Person', { zurueck: '#/start', hilfe: 'neu' }) + '<main class="inhalt">' +
@@ -403,6 +415,7 @@
       '<div class="felder2"><label class="feld">E-Mail <span class="klein">(optional, gut lesbar)</span><input name="email" type="email" inputmode="email" autocapitalize="off" autocomplete="off"></label>' +
       '<label class="feld">Telefon privat <span class="klein">(optional)</span><input name="tel" type="tel" inputmode="tel" autocomplete="off"></label></div>' +
       '<div class="klein">Getippte Angaben werden gedruckt ins Personaldatenblatt eingetragen. Leer lassen = dort mit Stift schreiben.</div>' +
+      praktikumFeld('') +
       '<p class="fehlertext" id="neu-fehler"></p>' +
       '<button class="knopf haupt breit" type="submit">Starten</button></form>';
     if (v) {
@@ -533,6 +546,7 @@
           '<label class="feld">Geburtsdatum<input name="geb" inputmode="numeric" placeholder="TT.MM.JJJJ" data-datum value="' + esc(p.geb) + '"></label>' +
           '<div class="felder2"><label class="feld">E-Mail (optional)<input name="email" type="email" inputmode="email" autocapitalize="off" value="' + esc(p.email || '') + '"></label>' +
           '<label class="feld">Telefon privat (optional)<input name="tel" type="tel" inputmode="tel" value="' + esc(p.tel || '') + '"></label></div>' +
+          praktikumFeld(p.praktikum === true ? 'ja' : p.praktikum === false ? 'nein' : '') +
           '<p class="fehlertext" id="angaben-fehler"></p><button class="knopf haupt breit" type="submit">Speichern</button></form>');
       }
       case 'frage': return '<div class="frage-ueberlagerung" data-act="fenster-hintergrund"><div class="frage-fenster" role="alertdialog" aria-modal="true" aria-label="' + esc(m.titel) + '">' +
@@ -752,6 +766,7 @@
   const hatTinte = (i) => { const s = S.flow.store[i]; return !!s && s.strokes.some((a) => a && a.length); };
   function probleme() {
     const out = [];
+    if (typeof S.flow.person.praktikum !== 'boolean') out.push({ angaben: true, text: 'Angaben: Praktikum (Volontariat) – Ja oder Nein antippen' });
     S.flow.docs.forEach((d, i) => {
       const t = titel(d.name), cs = pruefeDok(i);
       if (!hatTinte(i) && !cs.length) out.push({ i: i, page: 0, y: 0, text: t + ': noch keine Eintragungen' });
@@ -1001,7 +1016,7 @@
   async function pruefenZeigen() {
     const fl = S.flow, p = fl.person, pr = probleme();
     S.probleme = pr;
-    let h = kopf('Prüfen und senden', p.vor + ' ' + p.nach + ' · geb. ' + p.geb + (minderjaehrig(p) ? ' · unter 18' : ''), { hilfe: 'pruefen' }) +
+    let h = kopf('Prüfen und senden', p.vor + ' ' + p.nach + ' · geb. ' + p.geb + (minderjaehrig(p) ? ' · unter 18' : '') + (p.praktikum === true ? ' · Praktikum' : ''), { hilfe: 'pruefen' }) +
       '<div class="werkzeuge"><nav class="schritte" aria-label="Fortschritt">' + schritteHtml() + '</nav><button class="knopf klein-k" data-act="angaben">Angaben ändern</button></div><main class="inhalt">';
     if (pr.length) h += '<div class="karte rot"><div class="fett">Senden noch nicht möglich – es fehlt noch:</div><div class="fehlliste">' +
       pr.map((x, k) => '<button data-act="springen" data-k="' + k + '">' + esc(x.text) + '<span class="pfeil">›</span></button>').join('') + '</div></div>';
@@ -1184,7 +1199,9 @@
     const email = (f.email ? f.email.value : '').trim(), tel = (f.tel ? f.tel.value : '').trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fe.textContent = 'Die E-Mail-Adresse sieht nicht vollständig aus.'; return null; }
     if (tel && !/^[+0-9 ()/-]{6,}$/.test(tel)) { fe.textContent = 'Bitte bei Telefon nur Ziffern, Leerzeichen, + oder / verwenden.'; return null; }
-    return { vor: vor, nach: nach, geb: geb, email: email, tel: tel };
+    const pr = f.querySelector('input[name=praktikum]:checked');
+    if (!pr) { fe.textContent = 'Bitte bei „Praktikum (Volontariat)?“ Ja oder Nein antippen.'; const w = f.querySelector('.wahlfeld'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
+    return { vor: vor, nach: nach, geb: geb, email: email, tel: tel, praktikum: pr.value === 'ja' };
   }
 
   // ── Bedienung ───────────────────────────────────────────────
@@ -1243,7 +1260,7 @@
     weiter: () => go(S.flow.maxReached >= S.flow.docs.length ? S.flow.docs.length : S.flow.idx + 1),
     'dok-zurueck': () => { if (S.flow.idx > 0) go(S.flow.idx - 1); },
     schritt: (el) => go(+el.dataset.i),
-    springen: (el) => { const x = S.probleme[+el.dataset.k]; if (x) go(x.i, x.page, x.y); },
+    springen: (el) => { const x = S.probleme[+el.dataset.k]; if (x && x.angaben) { S.modal = { typ: 'angaben' }; zeigeModal(); } else if (x) go(x.i, x.page, x.y); },
     'springen-dok': (el) => go(+el.dataset.i, +el.dataset.p, +el.dataset.y),
     senden: () => allesSenden(),
     neubeginnen: () => frage('Neu beginnen?', 'Alles Ausgefüllte für diese Person wird verworfen.', 'Alles verwerfen', async () => {

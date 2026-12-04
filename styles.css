@@ -254,3 +254,13 @@ main.inhalt .fett, main.inhalt .gross, main.inhalt .klein, .fenster .fett { over
 .werkzeuge .schritte { flex-wrap: wrap; }
 @media (max-width: 34rem) { .felder2 { grid-template-columns: 1fr; } .pruef-fuss { flex-wrap: wrap; } }
 label.chip { display: inline-flex; align-items: center; gap: 0.45rem; }
+/* Pflichtfrage Ja / Nein (Praktikum): zwei große Knöpfe */
+fieldset.feld { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.feld legend { padding: 0; margin-bottom: 0.35rem; }
+.wahl2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+.wahlknopf { position: relative; display: block; }
+.wahlknopf input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.wahlknopf span { display: flex; align-items: center; justify-content: center; min-height: 3.25rem; border: 1.5px solid #C4C4C4; border-radius: 0.75rem; background: var(--weiss); font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.wahlknopf input:checked + span { border: 2.5px solid var(--rot); background: var(--rot-hell); color: var(--rot-text); }
+.wahlknopf input:checked + span::before { content: '✓'; margin-right: 0.4rem; }
+.wahlknopf input:focus-visible + span { outline: 2px solid var(--tinte); outline-offset: 2px; }
