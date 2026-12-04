@@ -94,8 +94,7 @@ window.FORMULARE = (function () {
   // Zusätzlicher Hinweis bei unter 18-Jährigen
   const HINWEIS_MINDERJAEHRIG = 'Unter 18: Bitte auch die <b>Kontaktperson</b> unten im Personaldatenblatt ausfüllen.';
 
-  // Vermerk unten auf jeder Seite (Abstand vom unteren Rand in Punkten)
-  const VERMERK = { x: 36, abstand: 12, size: 7 };
+  // Seit 2.4 kein sichtbarer Vermerk mehr auf den Seiten – Vorgang und Zeitpunkt stehen in den PDF-Dokumenteigenschaften.
 
-  return { ORT, TITEL, HINWEISE, EINTRAEGE, PRUEFUNGEN, VORBELEGUNG, HINWEIS_MINDERJAEHRIG, VERMERK };
+  return { ORT, TITEL, HINWEISE, EINTRAEGE, PRUEFUNGEN, VORBELEGUNG, HINWEIS_MINDERJAEHRIG };
 })();

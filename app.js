@@ -5,8 +5,18 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.3';
+  const APP_VERSION = '2.4';
   const VERSIONEN = [
+    { v: '2.4', datum: '04.12.2026', punkte: [
+      'Neuer Knopf „Speichern – nächste Person“ auf der Prüfseite: sofort zurück zur Startseite, die Unterlagen gehen im Hintergrund hinaus – jede Person als eigene Mail.',
+      'Weiter geht es erst, wenn im Dokument alles ausgefüllt ist. Dann wird der Hinweisbalken grün: „Alles ausgefüllt“.',
+      '„Nächstes Feld“ zeigt, wie viele Stellen noch offen sind, und markiert die nächste gelb mit Namen.',
+      'Radierer und Rückgängig sind nach oben zur Strichstärke gewandert.',
+      'Vergrößern und verkleinern jetzt auch mit zwei Fingern – wie am Handy.',
+      'Telefon wie in der Volo-App: Land mit Flagge wählen, die Nummer wird beim Tippen gruppiert.',
+      'Praktikum: „Ja“ wird grün mit Haken, „Nein“ rot mit Kreuz angezeigt.',
+      'Testmodus: gelbes Band oben auf allen Seiten, solange er läuft.',
+      'Die PDFs sehen normal ausgefüllt aus: kein Vermerk mehr unten auf den Seiten. Vorgang und Zeitpunkt stehen unsichtbar in den Dokumenteigenschaften.'] },
     { v: '2.3', datum: '04.12.2026', punkte: [
       'Angaben zur Person: neue Pflichtfrage „Praktikum (Volontariat)?“ mit Ja / Nein.',
       'Bei „Ja“ erscheint die Person nach dem Senden automatisch als Interessent in der Volo-App – nur Name, Telefon und Datum, keine Dokumente.',
@@ -57,31 +67,34 @@
   // ── Anleitung (nur Bedienung) ───────────────────────────────
   const ANLEITUNG = [
     ['Ablauf', [
-      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname und Geburtsdatum eingeben, bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon können gleich dort getippt werden – sie stehen dann gut lesbar im Personaldatenblatt.'],
+      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname und Geburtsdatum eingeben, bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon können gleich dort getippt werden – sie stehen dann gut lesbar im Personaldatenblatt. Beim Telefon zuerst das Land (Flagge) wählen, die Nummer wird beim Tippen automatisch gruppiert.'],
       ['Praktikum', 'Bei „Ja“ meldet die App die Person nach dem Senden an die Volo-App (nur Name, Telefon und Datum). Das Volo-Team sieht sie dort als Interessent. Bei „Nein“ geht nichts an die Volo-App.'],
-      ['Dokumente ausfüllen', 'Die Dokumente kommen nacheinander. Oben steht kurz, was im jeweiligen Dokument zu tun ist. Mit „Weiter“ geht es zum nächsten.'],
-      ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. Ist alles ausgefüllt, „Alle senden“ tippen.'],
-      ['Nächste Person', 'Nach dem Senden ist die App wieder leer und bereit für die nächste Person.']]],
+      ['Dokumente ausfüllen', 'Die Dokumente kommen nacheinander. Oben steht kurz, was im jeweiligen Dokument zu tun ist. Ist alles ausgefüllt, wird der Balken grün und mit „Weiter“ geht es zum nächsten. Vorher lässt sich nicht weiterblättern.'],
+      ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. „Jetzt senden“ schickt die Unterlagen und zeigt die Bestätigung.'],
+      ['Mehrere Personen hintereinander', '„Speichern – nächste Person“ auf der Prüfseite: Die App ist sofort wieder bereit, die Unterlagen gehen im Hintergrund hinaus – jede Person als eigene Mail. Was noch wartet, zeigt „Versand-Status“ auf der Startseite.'],
+      ['Nächste Person', 'Nach dem Senden oder Speichern ist die App wieder leer und bereit für die nächste Person.']]],
     ['Schreiben', [
       ['Stift und Finger', 'Mit dem Stift wird geschrieben, mit dem Finger geblättert.'],
       ['Strichstärke', 'Oben zwischen Dünn, Mittel und Dick wählen.'],
-      ['Radierer', '„Radierer“ antippen und mit dem Stift über einen Strich fahren – der ganze Strich verschwindet. Nochmal antippen zum Weiterschreiben.'],
-      ['Rückgängig', 'Nimmt den letzten Schritt zurück, auch mehrmals hintereinander und auch beim Radieren.'],
-      ['Größer und kleiner', 'Mit + und − oben die Ansicht vergrößern, z. B. für kleine Felder.'],
+      ['Radierer', 'Oben neben der Strichstärke: „Radierer“ antippen und mit dem Stift über einen Strich fahren – der ganze Strich verschwindet. Nochmal antippen zum Weiterschreiben.'],
+      ['Rückgängig', 'Oben neben dem Radierer. Nimmt den letzten Schritt zurück, auch mehrmals hintereinander und auch beim Radieren.'],
+      ['Größer und kleiner', 'Mit zwei Fingern auseinander- oder zusammenziehen, wie am Handy. Oder mit + und − oben.'],
       ['Groß unterschreiben', 'Beim Unterschriftsfeld „Groß unterschreiben“ antippen, im großen Feld unterschreiben und „Übernehmen“ tippen. Die Unterschrift wird passend verkleinert eingesetzt. Mit „Rückgängig“ lässt sie sich wieder entfernen.']]],
     ['Markierungen', [
       ['Rot markierte Stellen', 'Rot umrandete Felder, Kästchen und Unterschriftsfelder müssen ausgefüllt werden. Die Markierung verschwindet, sobald dort etwas steht.'],
-      ['Nächstes Feld', 'Der Knopf „Nächstes Feld“ springt zur nächsten rot markierten Stelle im Dokument.'],
+      ['Nächstes Feld', 'Der Knopf im Hinweisbalken zeigt, wie viele Stellen noch offen sind. Antippen springt zur nächsten; sie wird gelb markiert und ihr Name steht im Balken.'],
+      ['Alles ausgefüllt', 'Ist im Dokument alles erledigt, wird der Hinweisbalken grün. Erst dann geht „Weiter“.'],
       ['Automatische Einträge', 'Name, Geburtsdatum, Ort und Datum sowie Hauptdienststelle und Eintrittsdatum trägt die App selbst ein.'],
       ['Unter 18', 'Bei Personen unter 18 Jahren ist im Personaldatenblatt auch die Kontaktperson auszufüllen.']]],
     ['Korrigieren', [
       ['Zurück', 'Mit „Zurück“ oder den Nummern oben zu jedem bereits geöffneten Dokument wechseln. Das Geschriebene bleibt erhalten. Grün heißt vollständig, rot umrandet heißt, es fehlt noch etwas.'],
       ['Name oder Geburtsdatum falsch', '„Angaben“ antippen und korrigieren. Die Dokumente werden sofort angepasst.'],
-      ['Neu beginnen', 'Auf der Prüfseite verwirft „Neu beginnen“ alles, z. B. bei einem falschen Start. Danach bleiben ein paar Sekunden für „Rückgängig“.'],
+      ['Neu beginnen', 'Auf der Prüfseite verwirft „Neu beginnen“ alles, z. B. bei einem falschen Start. Beim Ausfüllen geht das über „Angaben“ → „Erstgespräch abbrechen“. Danach bleiben ein paar Sekunden für „Rückgängig“.'],
       ['App versehentlich geschlossen', 'Beim nächsten Öffnen erscheint auf der Startseite „Fortsetzen“. Das bisher Geschriebene ist noch da.']]],
     ['Prüfen und Senden', [
       ['Was fehlt', 'Fehlt noch etwas, steht es rot auf der Prüfseite. Antippen springt direkt zur Stelle.'],
-      ['Senden', '„Alle senden“ geht erst, wenn nichts mehr fehlt. Danach zeigt die App, wann gesendet wurde.'],
+      ['Senden', '„Jetzt senden“ und „Speichern – nächste Person“ gehen erst, wenn nichts mehr fehlt. Nach „Jetzt senden“ zeigt die App, wann gesendet wurde.'],
+      ['Speichern – nächste Person', 'Die Unterlagen werden fertig erstellt und am Tablet gespeichert, die App ist sofort frei. Gesendet wird im Hintergrund, jede Person als eigene Mail.'],
       ['Senden klappt nicht', 'Nichts geht verloren: Die Unterlagen bleiben am Tablet gespeichert und werden automatisch gesendet, sobald es wieder geht.']]],
     ['Ohne Internet', [
       ['Weiterarbeiten', 'Ohne Internet kann ganz normal ausgefüllt werden. Oben im Kopf steht dann „offline“.'],
@@ -89,10 +102,10 @@
       ['Versand-Status', 'Auf der Startseite zeigt „Versand-Status“, was noch wartet und was heute gesendet wurde. Dort lässt sich der Versand auch selbst anstoßen.']]],
     ['Für Betreuer', [
       ['Einstellungen', 'Nur mit der Betreuer-PIN: Schriftgröße, Texte, Vorbelegungen, Dokumente neu laden, PIN ändern und Tablet abmelden.'],
-      ['Testmodus', 'Einstellungen → Versand und Testmodus: Einschalten nur mit dem Admin-Code, für 30 Minuten bis 4 Stunden. Im Testmodus gehen alle Unterlagen nur an die Betreuer-Adresse. Bei „Praktikum: Ja“ landet die Person in der Volo-App als gelb markierter Testeintrag – dort nach dem Test mit „Testeintrag löschen“ entfernen. Danach schaltet er sich selbst aus; ausschalten geht jederzeit.'],
+      ['Testmodus', 'Einstellungen → Versand und Testmodus: Einschalten nur mit dem Admin-Code, für 30 Minuten bis 4 Stunden. Solange er läuft, steht oben auf jeder Seite ein gelbes Band. Im Testmodus gehen alle Unterlagen nur an die Betreuer-Adresse. Bei „Praktikum: Ja“ landet die Person in der Volo-App als gelb markierter Testeintrag – dort nach dem Test mit „Testeintrag löschen“ entfernen. Danach schaltet er sich selbst aus; ausschalten geht jederzeit.'],
       ['Volo-App', 'Klappt die Meldung an die Volo-App einmal nicht (z. B. kein Internet), versucht es die Schnittstelle stündlich wieder. Nach drei Fehlversuchen bekommt der Betreuer eine Mail – ohne Namen.'],
       ['Statistik und Versandprotokoll', 'In den Einstellungen: Erstgespräche je Monat und alle Sendungen der letzten 30 Tage mit Datum, Uhrzeit und Vorgangsnummer – ohne Namen.'],
-      ['Vorgangsnummer', 'Steht unten auf jeder Seite und in der Mail. In der Mail stehen außerdem Prüfnummern, mit denen sich nachweisen lässt, dass ein PDF nicht verändert wurde.'],
+      ['Vorgangsnummer', 'Steht in der Mail und unsichtbar in den Dokumenteigenschaften jedes PDFs (im PDF-Programm unter „Eigenschaften“). In der Mail stehen außerdem Prüfnummern, mit denen sich nachweisen lässt, dass ein PDF nicht verändert wurde.'],
       ['Wartende Unterlagen verwerfen', 'Im Versand-Status mit „Verwerfen“ – nur mit Betreuer-PIN, kann nicht rückgängig gemacht werden.'],
       ['App installieren', 'In Chrome: Menü ⋮ → „App installieren“. Danach startet die App wie jede andere vom Startbildschirm, im Vollbild.'],
       ['PIN vergessen', 'Nach drei falschen Versuchen kann das Tablet abgemeldet und mit einem neuen Einrichtungslink wieder eingerichtet werden. Wartende Unterlagen bleiben dabei erhalten.']]]
@@ -108,8 +121,8 @@
     abschluss: 'Danke – und herzlich willkommen im Team!'
   };
   const STANDARD_VORBELEGUNG = { hauptdienststelle: 'Seiersberg', eintritt: true };
-  const ZOOMS = [1, 1.5, 2];
-  const HILFETEXT = 'Stift: schreiben · Finger: blättern';
+  const ZOOM_MIN = 1, ZOOM_MAX = 3, ZOOM_STUFEN = [1, 1.5, 2, 3];
+  const HILFETEXT = 'Stift: schreiben · Finger: blättern · zwei Finger: zoomen';
 
   const ICON = {
     zurueck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -117,6 +130,9 @@
     senden: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
     zahnrad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     haken: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+    radierer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20H8.5l-4.2-4.3a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l5.4 5.4a1 1 0 0 1 0 1.4L12 20"/><path d="M18 13.3L11.7 7"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    speichern: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><circle cx="12" cy="15" r="2.5"/></svg>',
     uhr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
   };
 
@@ -129,7 +145,7 @@
     modal: null, flow: null, entwurf: null, entsperrtBis: 0, probleme: []
   };
   // Zustand der Dokument-Ansicht
-  const ED = { pdf: null, pages: [], history: [], zoom: 0, busy: false, lock: false, radierer: false, stift: 1.5 };
+  const ED = { pdf: null, pages: [], history: [], zoom: 1, busy: false, lock: false, radierer: false, stift: 1.5 };
 
   // ── Hilfsfunktionen ─────────────────────────────────────────
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -157,6 +173,55 @@
   }
   const minderjaehrig = (p) => alter(p && p.geb) < 18;
   function pill(art, text) { return '<span class="pill s-' + art + '">' + esc(text) + '</span>'; }
+  // ── Telefonnummern wie in der Volo-App: Flagge + Vorwahl, Nummer je Land gruppiert ──
+  const LAENDER = [['AT', 'Österreich', '43', '664 123 45 67'], ['DE', 'Deutschland', '49', '151 2345 6789'], ['CH', 'Schweiz', '41', '79 123 45 67'], ['IT', 'Italien', '39', '333 123 4567'],
+    ['SI', 'Slowenien', '386', '31 123 456'], ['HR', 'Kroatien', '385', '91 123 4567'], ['HU', 'Ungarn', '36', '30 123 4567'], ['SK', 'Slowakei', '421', '901 123 456'], ['CZ', 'Tschechien', '420', '601 123 456']];
+  function flagge(k) { return k === 'XX' ? '🌐' : String.fromCodePoint.apply(null, k.split('').map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)); }
+  function gruppiert(d, teile) { const o = []; let i = 0; teile.forEach((n) => { if (i < d.length) { o.push(d.slice(i, i + n)); i += n; } }); if (i < d.length) o.push(d.slice(i)); return o.join(' '); }
+  function telGruppen(k, d) {
+    if (k === 'AT') { const v = d.charAt(0) === '1' ? 1 : /^(6[5-9]\d|316|512|662|732|463)/.test(d) ? 3 : 4; const r = d.slice(v); return (d.slice(0, v) + ' ' + (r.length === 7 ? gruppiert(r, [3, 2, 2]) : gruppiert(r, [3, 3, 3]))).trim(); }
+    if (k === 'DE') { const v = /^1[5-7]/.test(d) ? 3 : /^(30|40|69|89)/.test(d) ? 2 : 4; return (d.slice(0, v) + ' ' + gruppiert(d.slice(v), [4, 4])).trim(); }
+    if (k === 'CH') return gruppiert(d, [2, 3, 2, 2]);
+    if (k === 'IT') return gruppiert(d, [3, 3, 4]);
+    if (k === 'SI') return gruppiert(d, [2, 3, 3]);
+    if (k === 'HR' || k === 'HU') return gruppiert(d, [2, 3, 4]);
+    if (k === 'XX') return gruppiert(d, [3, 3, 3, 3]);
+    return gruppiert(d, [3, 3, 3]);
+  }
+  function telNational(k, eingabe) { let d = String(eingabe || '').replace(/[^0-9]/g, ''); if (k !== 'IT' && k !== 'XX') d = d.replace(/^0+/, ''); return d; }
+  function telZerlegen(t) {
+    const z = String(t || '').trim().replace(/[^0-9+]/g, '').replace(/^00/, '+');
+    if (!z) return { land: 'AT', nr: '' };
+    if (z.charAt(0) === '+') {
+      const d = z.slice(1);
+      const l = LAENDER.filter((x) => d.indexOf(x[2]) === 0).sort((a, b) => b[2].length - a[2].length)[0];
+      if (!l) return { land: 'XX', nr: '+' + d };
+      return { land: l[0], nr: telGruppen(l[0], telNational(l[0], d.slice(l[2].length))) };
+    }
+    return { land: 'AT', nr: telGruppen('AT', telNational('AT', z)) };
+  }
+  // Ergebnis: { ok, wert, fehler }
+  function telFormat(land, eingabe) {
+    const roh = String(eingabe || '').trim();
+    if (!roh) return { ok: true, wert: '' };
+    if (/^(\+|00)/.test(roh.replace(/\s/g, ''))) { const t = telZerlegen(roh); if (t.land !== 'XX') { land = t.land; eingabe = t.nr; } else { const d = roh.replace(/[^0-9]/g, '').replace(/^00/, ''); return d.length >= 7 && d.length <= 15 ? { ok: true, wert: '+' + roh.replace(/^\s*(\+|00)\s*/, '').replace(/[^0-9 ]/g, '').replace(/\s+/g, ' ').trim() } : { ok: false, fehler: 'Telefonnummer ungültig – bitte prüfen.' }; } }
+    if (land === 'XX') return { ok: false, fehler: 'Bei „Anderes Land“ bitte die Nummer mit + und Ländervorwahl eingeben.' };
+    const l = LAENDER.find((x) => x[0] === land) || LAENDER[0];
+    const d = telNational(l[0], eingabe);
+    if (d.length < 5 || d.length > 13) return { ok: false, fehler: 'Telefonnummer ungültig – bitte prüfen (zu ' + (d.length < 5 ? 'kurz' : 'lang') + ').' };
+    return { ok: true, wert: '+' + l[2] + ' ' + telGruppen(l[0], d) };
+  }
+  function telLandKnopf(k) { const l = LAENDER.find((x) => x[0] === k); return '<span class="tel-flagge" aria-hidden="true">' + flagge(k) + '</span><span class="tel-vw">' + (l ? '+' + l[2] : '+…') + '</span><span class="tel-pfeil" aria-hidden="true">▾</span>'; }
+  function telVorschau(land, nr) { if (!String(nr || '').trim()) return ''; const r = telFormat(land, nr); return r.ok ? 'Wird eingetragen als ' + r.wert : r.fehler; }
+  function telefonFeld(wert, beschriftung) {
+    const t = telZerlegen(wert), l = LAENDER.find((x) => x[0] === t.land);
+    return '<div class="feld">' + beschriftung + '<div class="tel-zeile"><input type="hidden" name="Tel_Land" value="' + t.land + '">' +
+      '<button type="button" class="tel-land" data-act="tel-land-auf" aria-label="Land wählen" aria-haspopup="listbox">' + telLandKnopf(t.land) + '</button>' +
+      '<input name="tel" id="tel-nr" type="tel" inputmode="tel" value="' + esc(t.nr) + '" placeholder="' + esc(l ? l[3] : '+48 123 456 789') + '" autocomplete="off">' +
+      '<div class="tel-liste" id="tel-liste" role="listbox" hidden>' + LAENDER.map((x) => '<button type="button" role="option" data-act="tel-land" data-k="' + x[0] + '"><span class="tel-flagge">' + flagge(x[0]) + '</span><span class="tel-vw">+' + x[2] + '</span><span class="klein">' + esc(x[1]) + '</span></button>').join('') +
+      '<button type="button" role="option" data-act="tel-land" data-k="XX"><span class="tel-flagge">' + flagge('XX') + '</span><span>Anderes Land (mit + eingeben)</span></button></div></div>' +
+      '<div class="klein" id="tel-vorschau">' + esc(telVorschau(t.land, t.nr)) + '</div></div>';
+  }
   function logo() { return '<div class="logo" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 20 20"><rect x="7" y="2" width="6" height="16" fill="#fff"/><rect x="2" y="7" width="16" height="6" fill="#fff"/></svg></div>'; }
 
   // Meldungen wie in der Volo-App: hell; Hinweise gelb; mit „Rückgängig“ hell mit Knopf
@@ -227,11 +292,12 @@
     } finally { clearTimeout(t); }
   }
   // Fehler an den Betreuer melden – nur technische Meldung, keine Personendaten
-  function melden(bereich, e) {
+  function melden(bereich, e, person) {
     if (!navigator.onLine || !S.auth) return;
     let m = String((e && e.message) || e || '');
-    const p = (S.flow && S.flow.person) || {};
-    [p.vor, p.nach, p.geb, p.email, p.tel].filter(Boolean).forEach((t) => { m = m.split(t).join('***'); });
+    [person || {}, (S.flow && S.flow.person) || {}].concat(S.queue.map((x) => x.person)).forEach((p) => {
+      [p.vor, p.nach, p.geb, p.email, p.tel].filter(Boolean).forEach((t) => { m = m.split(t).join('***'); });
+    });
     api('fehler', { info: { bereich: bereich, meldung: m.slice(0, 500), version: APP_VERSION, geraet: navigator.userAgent.slice(0, 200) } }).catch(() => {});
   }
 
@@ -296,7 +362,7 @@
         e.versuche = (e.versuche || 0) + 1; e.fehler = String((err && err.message) || err).slice(0, 160);
         S.sendFehler = e.fehler;
         await tx('queue', 'readwrite', (s) => s.put(e));
-        if (navigator.onLine && e.versuche === 3) melden('Senden (wiederholt fehlgeschlagen)', err);
+        if (navigator.onLine && e.versuche === 3) melden('Senden (wiederholt fehlgeschlagen)', err, e.person);
         break;
       }
     }
@@ -313,7 +379,19 @@
     return ['#7CE38B', 'bereit'];
   }
   function statusHtml() { const s = statusInfo(); return '<i style="background:' + s[0] + '"></i>' + esc(s[1]); }
+  // Gelbes Band oben auf allen Seiten, solange der Testmodus läuft
+  function testband() {
+    testmodusPruefen();
+    const an = !!(S.auth && S.test);
+    let el = document.getElementById('testband');
+    document.documentElement.classList.toggle('testmodus', an);
+    if (!an) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'testband'; el.setAttribute('role', 'status'); document.body.insertBefore(el, document.body.firstChild); }
+    const t = 'Testmodus aktiv' + testBisText() + ' – Mails gehen nur an Admin';
+    if (el.textContent !== t) el.textContent = t;
+  }
   function renderStatus() {
+    testband();
     document.querySelectorAll('.js-status').forEach((el) => { el.innerHTML = statusHtml(); });
     document.querySelectorAll('.js-dot').forEach((el) => { el.style.background = statusInfo()[0]; });
   }
@@ -332,7 +410,7 @@
   function testmodusPruefen() { if (S.test && S.testBis && Date.now() > S.testBis) { S.test = false; S.testBis = 0; } }
   const testBisText = () => (S.testBis ? ' bis ' + uhr(S.testBis) + ' Uhr' + (datum(S.testBis) !== heute() ? ' (' + datum(S.testBis) + ')' : '') : '');
   function render() {
-    testmodusPruefen();
+    testmodusPruefen(); testband();
     if (!S.auth) { $app.innerHTML = S.einrichtung ? seiteEinrichtung() : seiteOhneEinrichtung(); return; }
     if (S.flow) { flowRendern(); return; }
     const r = route();
@@ -380,7 +458,6 @@
     const n = S.queue.length, v = S.vorlagen, t = texte();
     let h = kopf('Unterlagen', 'RK Seiersberg' + (S.test ? ' · Testmodus' : ''), { hilfe: 'start' }) + '<main class="inhalt">';
     if (S.gesperrt) h += '<div class="karte rot"><div class="fett">Dieses Tablet ist nicht mehr freigeschaltet.</div><div>Bitte beim Betreuer einen neuen Einrichtungslink holen. Wartende Unterlagen bleiben gespeichert.</div></div>';
-    if (S.test) h += '<div class="karte gelb"><div class="fett">Testmodus aktiv' + esc(testBisText()) + '</div><div class="klein">Mails gehen nur an die Betreuer-Adresse. Danach schaltet er sich selbst aus.</div></div>';
     if (S.entwurf) {
       h += '<div class="karte gelb"><div class="fett">Unterbrochenes Erstgespräch</div><div>' + esc(S.entwurf.person.vor + ' ' + S.entwurf.person.nach) +
         ', begonnen um ' + uhr(S.entwurf.start) + ' Uhr. Das bisher Geschriebene ist noch da.</div>' +
@@ -402,7 +479,7 @@
 
   // Pflichtfrage Praktikum: zwei große Knöpfe (Ja / Nein), keiner vorausgewählt
   function praktikumFeld(wert) {
-    const k = (v, t) => '<label class="wahlknopf"><input type="radio" name="praktikum" value="' + v + '"' + (wert === v ? ' checked' : '') + '><span>' + t + '</span></label>';
+    const k = (v, t) => '<label class="wahlknopf ' + v + '"><input type="radio" name="praktikum" value="' + v + '"' + (wert === v ? ' checked' : '') + '><span>' + t + '</span></label>';
     return '<fieldset class="feld wahlfeld"><legend>Praktikum (Volontariat)?</legend><div class="wahl2">' + k('ja', 'Ja') + k('nein', 'Nein') + '</div></fieldset>';
   }
   function seiteNeu() {
@@ -412,8 +489,8 @@
       '<div class="felder2"><label class="feld">Vorname<input name="vor" autocapitalize="words"></label><label class="feld">Nachname<input name="nach" autocapitalize="words"></label></div>' +
       '<label class="feld">Geburtsdatum<input name="geb" inputmode="numeric" placeholder="TT.MM.JJJJ" data-datum></label>' +
       '<div id="neu-hinweis"></div>' +
-      '<div class="felder2"><label class="feld">E-Mail <span class="klein">(optional, gut lesbar)</span><input name="email" type="email" inputmode="email" autocapitalize="off" autocomplete="off"></label>' +
-      '<label class="feld">Telefon privat <span class="klein">(optional)</span><input name="tel" type="tel" inputmode="tel" autocomplete="off"></label></div>' +
+      '<label class="feld">E-Mail <span class="klein">(optional, gut lesbar)</span><input name="email" type="email" inputmode="email" autocapitalize="off" autocomplete="off"></label>' +
+      telefonFeld('', 'Telefon privat <span class="klein">(optional)</span>') +
       '<div class="klein">Getippte Angaben werden gedruckt ins Personaldatenblatt eingetragen. Leer lassen = dort mit Stift schreiben.</div>' +
       praktikumFeld('') +
       '<p class="fehlertext" id="neu-fehler"></p>' +
@@ -544,10 +621,11 @@
         return fenster('Angaben ändern', '<form data-form="angaben" style="display:flex;flex-direction:column;gap:0.75rem" novalidate>' +
           '<div class="felder2"><label class="feld">Vorname<input name="vor" value="' + esc(p.vor) + '"></label><label class="feld">Nachname<input name="nach" value="' + esc(p.nach) + '"></label></div>' +
           '<label class="feld">Geburtsdatum<input name="geb" inputmode="numeric" placeholder="TT.MM.JJJJ" data-datum value="' + esc(p.geb) + '"></label>' +
-          '<div class="felder2"><label class="feld">E-Mail (optional)<input name="email" type="email" inputmode="email" autocapitalize="off" value="' + esc(p.email || '') + '"></label>' +
-          '<label class="feld">Telefon privat (optional)<input name="tel" type="tel" inputmode="tel" value="' + esc(p.tel || '') + '"></label></div>' +
+          '<label class="feld">E-Mail (optional)<input name="email" type="email" inputmode="email" autocapitalize="off" value="' + esc(p.email || '') + '"></label>' +
+          telefonFeld(p.tel || '', 'Telefon privat (optional)') +
           praktikumFeld(p.praktikum === true ? 'ja' : p.praktikum === false ? 'nein' : '') +
-          '<p class="fehlertext" id="angaben-fehler"></p><button class="knopf haupt breit" type="submit">Speichern</button></form>');
+          '<p class="fehlertext" id="angaben-fehler"></p><button class="knopf haupt breit" type="submit">Speichern</button></form>' +
+          (S.flow.ansicht === 'dokument' ? '<button class="dezent" data-act="neubeginnen">Erstgespräch abbrechen</button>' : ''));
       }
       case 'frage': return '<div class="frage-ueberlagerung" data-act="fenster-hintergrund"><div class="frage-fenster" role="alertdialog" aria-modal="true" aria-label="' + esc(m.titel) + '">' +
         '<div class="frage-text"><p>' + esc(m.titel) + '</p><p class="frage-zusatz">' + esc(m.text) + '</p></div>' +
@@ -731,12 +809,12 @@
   function markierungenFuer(name, pi) {
     const c = pruefung(name), out = [];
     if (!c) return out;
-    if (c.req && c.req.page === pi) c.req.fields.forEach((f) => out.push({ r: f[3] || f[1][0], fertig: (st) => inZonen(st, f[1]) >= f[2] }));
+    if (c.req && c.req.page === pi) c.req.fields.forEach((f) => out.push({ r: f[3] || f[1][0], name: f[0], fertig: (st) => inZonen(st, f[1]) >= f[2] }));
     if (c.choices && c.choices.page === pi) {
       const x0 = c.choices.x[0], x1 = c.choices.x[1];
-      c.choices.rows.forEach((row) => out.push({ r: [x0 + 1, row[1] - 3, x1 + 2, row[2] + 14], fertig: (st) => wahl(st, x0, x1, row[1], row[2]) === 'ok' }));
+      c.choices.rows.forEach((row) => out.push({ r: [x0 + 1, row[1] - 3, x1 + 2, row[2] + 14], name: 'Entscheidung „' + row[0] + '“', fertig: (st) => wahl(st, x0, x1, row[1], row[2]) === 'ok' }));
     }
-    if (c.sign && c.sign.page === pi) out.push({ r: c.sign.hl || c.sign.r, unterschrift: true, fertig: (st) => imBereich(st, c.sign.r) >= 6 });
+    if (c.sign && c.sign.page === pi) out.push({ r: c.sign.hl || c.sign.r, name: 'Unterschrift', unterschrift: true, fertig: (st) => imBereich(st, c.sign.r) >= 6 });
     return out.sort((a, b) => a.r[1] - b.r[1]);
   }
   function pruefeDok(i) {
@@ -820,14 +898,14 @@
       '<button class="knopf-rund" data-act="zoom" data-d="1" aria-label="Vergrößern">+</button>' +
       '<button class="knopf-rund" data-act="hilfe" data-bereich="dokument" aria-label="Hilfe">?</button></div>' +
       '<div class="werkzeuge"><nav class="schritte" id="d-schritte" aria-label="Fortschritt"></nav>' +
-      '<button class="knopf klein-k" data-act="naechstes-feld" id="d-naechstes">Nächstes Feld</button>' +
       '<div class="segment" role="group" aria-label="Strichstärke">' +
       [[0.9, 'Dünn', 1], [1.5, 'Mittel', 2], [2.8, 'Dick', 4]].map((s) => '<button data-act="stift" data-w="' + s[0] + '" class="' + (ED.stift === s[0] ? 'an' : '') + '"><i style="height:' + s[2] + 'px"></i>' + s[1] + '</button>').join('') +
-      '</div></div>' +
-      '<div class="hinweis-box pdf-hinweis" id="d-hinweis"></div>' +
-      '<div class="pdf-seiten" id="d-seiten"></div>' +
-      '<div class="pdf-fuss"><button class="knopf" data-act="dok-zurueck" id="d-zurueck">Zurück</button><button class="knopf" data-act="undo">Rückgängig</button>' +
-      '<button class="knopf" data-act="radierer" id="d-radierer">Radierer</button><span class="meldung" id="d-meldung"></span>' +
+      '</div><button class="knopf klein-k werkzeug" data-act="radierer" id="d-radierer">' + ICON.radierer + 'Radierer</button>' +
+      '<button class="knopf klein-k werkzeug" data-act="undo">' + ICON.undo + 'Rückgängig</button></div>' +
+      '<div class="pdf-hinweis" id="d-hinweis"><span class="wachsen" id="d-hinweis-text"></span>' +
+      '<button class="knopf klein-k" data-act="naechstes-feld" id="d-naechstes"></button></div>' +
+      '<div class="pdf-seiten" id="d-seiten"><div id="d-inhalt"></div></div>' +
+      '<div class="pdf-fuss"><button class="knopf" data-act="dok-zurueck" id="d-zurueck">Zurück</button><span class="meldung" id="d-meldung"></span>' +
       '<button class="knopf haupt" data-act="weiter" id="d-weiter">Weiter</button></div></div>';
   }
   async function dokumentOeffnen(pg, y) {
@@ -840,32 +918,33 @@
     document.getElementById('d-unter').textContent = 'Dokument ' + (fl.idx + 1) + ' von ' + n + ' · ' + fl.person.vor + ' ' + fl.person.nach;
     document.getElementById('d-zurueck').disabled = fl.idx === 0;
     document.getElementById('d-weiter').textContent = fl.maxReached >= n ? 'Zur Prüfung' : fl.idx === n - 1 ? 'Prüfen' : 'Weiter';
-    const hw = F.HINWEISE.find((x) => x[0].test(d.name));
-    let hinweis = hw ? hw[1] : '';
-    if (minderjaehrig(fl.person) && F.VORBELEGUNG.re.test(d.name)) hinweis += (hinweis ? ' ' : '') + F.HINWEIS_MINDERJAEHRIG;
-    const hb = document.getElementById('d-hinweis'); hb.hidden = !hinweis; hb.innerHTML = hinweis;
+    ED.ziel = null; ED.hinweis = dokHinweis();
     document.getElementById('d-schritte').innerHTML = schritteHtml();
     const seiten = document.getElementById('d-seiten');
-    seiten.innerHTML = '<div class="laden">Lade …</div>'; seiten.scrollTop = 0;
-    ED.zoom = 0;
+    document.getElementById('d-inhalt').innerHTML = '<div class="laden">Lade …</div>'; seiten.scrollTop = 0; seiten.scrollLeft = 0;
+    ED.zoom = 1;
     const s = fl.store[fl.idx];
     ED.history = s ? s.history || [] : [];
     const pdfjs = await pdfjsLaden();
     ED.pdf = await pdfjs.getDocument({ data: fl.bytes[d.id].slice() }).promise;
+    fingerBinden();
     ED.pages = s ? s.strokes.map((st) => ({ strokes: st })) : [];
     await seitenZeichnen();
+    dokStand();
     if (pg || y) {
       const w = ED.pages[pg || 0];
       if (w) seiten.scrollTop = Math.max(0, w.wrap.offsetTop + (y || 0) * w.scale - (y ? seiten.clientHeight / 3 : 8));
     }
   }
   // Seiten (neu) zeichnen; Striche bleiben in PDF-Koordinaten erhalten
-  async function seitenZeichnen() {
+  // fokus = { x, y } Punkt im Sichtbereich, der beim Zoomen an seiner Stelle bleiben soll; faktor = Verhältnis neu/alt
+  async function seitenZeichnen(fokus, faktor) {
     ED.busy = true;
     try {
-      const box = document.getElementById('d-seiten'), behalten = ED.pages.map((p) => p.strokes), name = S.flow.docs[S.flow.idx].name;
+      const box = document.getElementById('d-seiten'), inhalt = document.getElementById('d-inhalt'), behalten = ED.pages.map((p) => p.strokes), name = S.flow.docs[S.flow.idx].name;
       const anteil = box.scrollTop / (box.scrollHeight || 1);
-      const basis = Math.min(box.clientWidth - 16, 1100) * ZOOMS[ED.zoom], dprMax = window.devicePixelRatio || 1;
+      const fx = fokus ? box.scrollLeft + fokus.x : 0, fy = fokus ? box.scrollTop + fokus.y : 0;
+      const basis = Math.min(box.clientWidth - 16, 1100) * ED.zoom, dprMax = window.devicePixelRatio || 1;
       const neu = document.createDocumentFragment(), seiten = [];
       for (let p = 1; p <= ED.pdf.numPages; p++) {
         const page = await ED.pdf.getPage(p);
@@ -892,6 +971,7 @@
             knopf.style.left = (m.r[2] * scale - 4) + 'px'; knopf.style.top = (m.r[1] * scale - 6) + 'px';
             wrap.append(knopf);
           }
+          if (ED.ziel && ED.ziel.p === p - 1 && ED.ziel.y === m.r[1]) el.classList.add('ziel');
           return { el: el, m: m, knopf: knopf };
         });
         const bx = bg.getContext('2d');
@@ -900,15 +980,50 @@
         const st = { i: p - 1, wrap: wrap, tinte: tinte, strokes: behalten[p - 1] || [], scale: scale, dpr: dpr, hl: hl };
         seiten.push(st); neu.append(wrap);
       }
-      box.textContent = ''; box.append(neu);
+      inhalt.style.transform = ''; inhalt.textContent = ''; inhalt.append(neu);
       ED.pages = seiten;
       seiten.forEach((st) => { stiftBinden(st); neuMalen(st); });
-      box.scrollTop = anteil * box.scrollHeight;
-      document.getElementById('d-naechstes').hidden = !seiten.some((st) => st.hl.length);
+      if (fokus) { box.scrollLeft = Math.max(0, fx * faktor - fokus.x); box.scrollTop = Math.max(0, fy * faktor - fokus.y); }
+      else box.scrollTop = anteil * box.scrollHeight;
     } finally { ED.busy = false; }
   }
   function markierungenAktualisieren(st) {
-    st.hl.forEach((x) => { const f = x.m.fertig(st.strokes); x.el.classList.toggle('weg', f); if (x.knopf) x.knopf.hidden = f; });
+    st.hl.forEach((x) => {
+      const f = x.m.fertig(st.strokes); x.el.classList.toggle('weg', f); if (x.knopf) x.knopf.hidden = f;
+      if (f && x.el.classList.contains('ziel')) { x.el.classList.remove('ziel'); ED.ziel = null; }
+    });
+    dokStand();
+  }
+  // Hinweis des Dokuments (oben im Balken)
+  function dokHinweis() {
+    const fl = S.flow, d = fl.docs[fl.idx], hw = F.HINWEISE.find((x) => x[0].test(d.name));
+    let h = hw ? hw[1] : '';
+    if (minderjaehrig(fl.person) && F.VORBELEGUNG.re.test(d.name)) h += (h ? ' ' : '') + F.HINWEIS_MINDERJAEHRIG;
+    return h;
+  }
+  const offeneFelder = () => { const o = []; ED.pages.forEach((st) => st.hl.forEach((x) => { if (!x.el.classList.contains('weg')) o.push({ st: st, x: x }); })); return o; };
+  // Stand des offenen Dokuments: Balken blau/grün, Zähler „Nächstes Feld“, Weiter gesperrt oder frei
+  function dokStand() {
+    const fl = S.flow, bar = document.getElementById('d-hinweis');
+    if (!fl || fl.ansicht !== 'dokument' || !bar || !ED.pages.length) return;
+    fl.store[fl.idx] = { strokes: ED.pages.map((p) => p.strokes), history: ED.history };
+    const fertig = dokOk(fl.idx), offen = offeneFelder().length, n = fl.docs.length;
+    const weiterText = fl.maxReached >= n ? 'Zur Prüfung' : fl.idx === n - 1 ? 'Prüfen' : 'Weiter';
+    bar.classList.toggle('fertig', fertig);
+    const txt = document.getElementById('d-hinweis-text');
+    let t;
+    if (fertig) t = ICON.haken.replace('<svg', '<svg class="haken-klein"') + ' <b>Alles ausgefüllt</b> – weiter mit „' + weiterText + '“.';
+    else if (ED.ziel) t = 'Als Nächstes: <b class="ziel-name">' + esc(ED.ziel.name) + '</b> (gelb markiert)';
+    else t = ED.hinweis || (offen ? 'Bitte die rot markierten Stellen ausfüllen.' : 'Bitte ausfüllen.');
+    if (txt.innerHTML !== t) txt.innerHTML = t;
+    bar.hidden = !fertig && !t;
+    const nf = document.getElementById('d-naechstes');
+    nf.hidden = fertig || !offen;
+    nf.textContent = 'Nächstes Feld · ' + offen + ' offen';
+    const w = document.getElementById('d-weiter');
+    w.classList.toggle('gesperrt', !fertig); w.classList.toggle('haupt', fertig);
+    w.setAttribute('aria-label', fertig ? weiterText : weiterText + ' – erst alles ausfüllen');
+    const sch = document.getElementById('d-schritte'); if (sch) { const h = schritteHtml(); if (sch.innerHTML !== h) sch.innerHTML = h; }
   }
   function strich(st, a, b, w) { const t = [a, b]; t.w = w; malen(st.tinte.getContext('2d'), st.scale * st.dpr, [t]); }
   function neuMalen(st) {
@@ -918,25 +1033,26 @@
     markierungenAktualisieren(st);
   }
   function stiftBinden(st) {
-    const c = st.tinte, box = document.getElementById('d-seiten');
-    let cur = null, last = null, del = null;
+    const c = st.tinte;
+    let cur = null, del = null;
     const pt = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / st.scale, (e.clientY - r.top) / st.scale]; };
     c.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch') { last = [e.clientX, e.clientY]; return; } // Finger = blättern
+      if (e.pointerType === 'touch') return; // Finger = blättern und zoomen (siehe fingerBinden)
       try { c.setPointerCapture(e.pointerId); } catch (err) { /* egal */ }
       if (ED.radierer) { del = []; radieren(st, pt(e), del); return; }
       cur = [pt(e)]; cur.w = ED.stift; st.strokes.push(cur); ED.history.push({ i: st.i, add: cur }); strich(st, cur[0], cur[0], ED.stift);
     });
     c.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') { if (last) { box.scrollBy(last[0] - e.clientX, last[1] - e.clientY); last = [e.clientX, e.clientY]; } return; }
+      if (e.pointerType === 'touch') return;
       if (del) { radieren(st, pt(e), del); return; }
       if (!cur) return;
       const p = pt(e); strich(st, cur[cur.length - 1], p, cur.w); cur.push(p);
     });
-    const ende = () => {
+    const ende = (e) => {
+      if (e.pointerType === 'touch') return;
       if (del && del.length) ED.history.push({ i: st.i, del: del });
       const geaendert = !!cur || (del && del.length);
-      del = null; cur = null; last = null;
+      del = null; cur = null;
       markierungenAktualisieren(st);
       if (geaendert) entwurfSpeichern();
     };
@@ -965,9 +1081,53 @@
     neuMalen(st); entwurfSpeichern();
   }
   async function zoomen(d) {
-    const z = Math.max(0, Math.min(ZOOMS.length - 1, ED.zoom + d));
-    if (z === ED.zoom || ED.busy || !ED.pdf) return;
-    ED.zoom = z; await seitenZeichnen();
+    if (ED.busy || !ED.pdf) return;
+    const z = d > 0 ? ZOOM_STUFEN.find((x) => x > ED.zoom + 0.01) : ZOOM_STUFEN.slice().reverse().find((x) => x < ED.zoom - 0.01);
+    if (!z) { hinweis(d > 0 ? 'Größer geht es nicht.' : 'Kleiner geht es nicht.'); return; }
+    const box = document.getElementById('d-seiten'), alt = ED.zoom;
+    ED.zoom = z; await seitenZeichnen({ x: box.clientWidth / 2, y: box.clientHeight / 2 }, z / alt);
+  }
+  // Finger auf der Seitenfläche: ein Finger blättert, zwei Finger zoomen (wie am Handy)
+  function fingerBinden() {
+    const box = document.getElementById('d-seiten'), inhalt = document.getElementById('d-inhalt');
+    if (!box || box.dataset.finger) return;
+    box.dataset.finger = '1';
+    const f = new Map();
+    let pinch = null, last = null;
+    const abstand = () => { const [a, b] = [...f.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    const mitte = () => { const [a, b] = [...f.values()], r = box.getBoundingClientRect(); return { x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top }; };
+    box.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      f.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (f.size === 2 && !ED.busy && ED.pdf) {
+        const m = mitte();
+        pinch = { d0: Math.max(abstand(), 1), m: m, r: 1 };
+        inhalt.style.transformOrigin = (box.scrollLeft + m.x) + 'px ' + (box.scrollTop + m.y) + 'px';
+        last = null;
+      } else if (f.size === 1) last = { x: e.clientX, y: e.clientY };
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'touch' || !f.has(e.pointerId)) return;
+      f.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && f.size >= 2) {
+        pinch.r = Math.max(ZOOM_MIN / ED.zoom, Math.min(ZOOM_MAX / ED.zoom, abstand() / pinch.d0));
+        inhalt.style.transform = 'scale(' + pinch.r + ')';
+      } else if (last && f.size === 1) {
+        box.scrollBy(last.x - e.clientX, last.y - e.clientY); last = { x: e.clientX, y: e.clientY };
+      }
+    });
+    const ende = async (e) => {
+      if (e.pointerType !== 'touch') return;
+      f.delete(e.pointerId);
+      if (pinch && f.size < 2) {
+        const p = pinch; pinch = null; last = null;
+        const z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(ED.zoom * p.r * 20) / 20));
+        if (Math.abs(z - ED.zoom) < 0.04 || ED.busy) { inhalt.style.transform = ''; return; }
+        const alt = ED.zoom; ED.zoom = z;
+        await seitenZeichnen(p.m, z / alt);
+      } else if (!f.size) last = null;
+    };
+    box.addEventListener('pointerup', ende); box.addEventListener('pointercancel', ende);
   }
   // Großes Unterschriftsfeld: Unterschrift groß zeichnen, dann passend ins Feld setzen
   const U = { striche: [], cur: null, seite: 0 };
@@ -1002,14 +1162,19 @@
     neuMalen(st); entwurfSpeichern();
     toast('Unterschrift eingesetzt.');
   }
+  // Springt zur nächsten offenen Stelle (der Reihe nach), markiert sie gelb und nennt sie im Balken
   function naechstesFeld() {
-    const box = document.getElementById('d-seiten'), offen = [];
-    ED.pages.forEach((st) => st.hl.forEach((x) => { if (!x.el.classList.contains('weg')) offen.push(st.wrap.offsetTop + x.m.r[1] * st.scale); }));
-    if (!offen.length) { hinweis('In diesem Dokument ist alles Markierte ausgefüllt.'); return; }
-    offen.sort((a, b) => a - b);
-    const ab = box.scrollTop + box.clientHeight / 3 + 4;
-    const ziel = offen.find((t) => t > ab) || offen[0];
-    box.scrollTo({ top: Math.max(0, ziel - box.clientHeight / 3), behavior: 'smooth' });
+    const box = document.getElementById('d-seiten');
+    const offen = offeneFelder().map((o) => Object.assign(o, { top: o.st.wrap.offsetTop + o.x.m.r[1] * o.st.scale })).sort((a, b) => a.top - b.top);
+    if (!offen.length) { dokStand(); if (!dokOk(S.flow.idx)) hinweis('Bitte noch etwas ins Dokument schreiben.'); return; }
+    const jetzt = ED.ziel ? offen.findIndex((o) => o.st.i === ED.ziel.p && o.x.m.r[1] === ED.ziel.y) : -1;
+    const z = jetzt >= 0 ? offen[(jetzt + 1) % offen.length] : offen[0];
+    document.querySelectorAll('.markierung.ziel').forEach((el) => el.classList.remove('ziel'));
+    void z.x.el.offsetWidth; z.x.el.classList.add('ziel');
+    ED.ziel = { p: z.st.i, y: z.x.m.r[1], name: z.x.m.name || 'Markierte Stelle' };
+    const r = z.x.m.r, sc = z.st.scale;
+    box.scrollTo({ top: Math.max(0, z.top - box.clientHeight / 3), left: Math.max(0, r[0] * sc + z.st.wrap.offsetLeft - 24), behavior: 'smooth' });
+    dokStand();
   }
 
   // ── Prüfseite ───────────────────────────────────────────────
@@ -1020,7 +1185,7 @@
       '<div class="werkzeuge"><nav class="schritte" aria-label="Fortschritt">' + schritteHtml() + '</nav><button class="knopf klein-k" data-act="angaben">Angaben ändern</button></div><main class="inhalt">';
     if (pr.length) h += '<div class="karte rot"><div class="fett">Senden noch nicht möglich – es fehlt noch:</div><div class="fehlliste">' +
       pr.map((x, k) => '<button data-act="springen" data-k="' + k + '">' + esc(x.text) + '<span class="pfeil">›</span></button>').join('') + '</div></div>';
-    else h += '<div class="karte gruen"><div class="fett">Alles ausgefüllt.</div><div>Bitte noch kurz durchsehen und dann senden.</div></div>';
+    else h += '<div class="karte gruen"><div class="fett">Alles ausgefüllt.</div><div>Bitte noch kurz durchsehen. Dann „Jetzt senden“ – oder „Speichern – nächste Person“, wenn schon jemand wartet.</div></div>';
     fl.docs.forEach((d, i) => {
       const cs = pruefeDok(i), ok = dokOk(i), s = fl.store[i] || { strokes: [] }, mitTinte = s.strokes.filter((a) => a && a.length).length;
       h += '<div class="karte"><div class="zeile"><div class="doku-icon' + (ok ? ' ok' : '') + '">PDF</div><div class="wachsen"><div class="gross">' + (i + 1) + '. ' + esc(titel(d.name)) + '</div>' +
@@ -1031,7 +1196,8 @@
     });
     h += '</main><div class="pruef-fuss"><button class="knopf" data-act="schritt" data-i="' + (fl.docs.length - 1) + '">Zurück</button>' +
       '<button class="dezent" data-act="neubeginnen">Neu beginnen</button>' +
-      '<button class="knopf ' + (pr.length ? 'gesperrt' : 'haupt') + '" data-act="senden" id="p-senden">Alle senden</button></div>';
+      '<button class="knopf' + (pr.length ? ' gesperrt' : '') + '" data-act="speichern" id="p-speichern">' + ICON.speichern + 'Speichern – nächste Person</button>' +
+      '<button class="knopf ' + (pr.length ? 'gesperrt' : 'haupt') + '" data-act="senden" id="p-senden">' + ICON.senden + 'Jetzt senden</button></div>';
     $app.innerHTML = '<div class="seite">' + h + '</div>';
     window.scrollTo(0, 0);
     vorschauenLaden(fl); // läuft im Hintergrund, damit die Seite sofort bedienbar ist
@@ -1080,27 +1246,42 @@
         const pfad = pts.map((q, k) => (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
         p.drawSvgPath(pfad, { x: 0, y: h, borderColor: L.rgb(0.08, 0.14, 0.42), borderWidth: st.w || 1.5, borderLineCap: L.LineCapStyle.Round });
       });
-      p.drawText(sicher(vermerk + ' · Seite ' + (pi + 1) + ' von ' + doc.getPageCount()), { x: F.VERMERK.x, y: F.VERMERK.abstand, size: F.VERMERK.size, font: font, color: L.rgb(0.45, 0.45, 0.45) });
     });
+    // Vermerk nur unsichtbar in den Dokumenteigenschaften – die Seiten sehen normal ausgefüllt aus
+    doc.setSubject(sicher(vermerk.text));
+    doc.setKeywords(['Vorgang ' + vermerk.vorgang, 'Unterlagen-App RK Seiersberg']);
+    doc.setCreator('Unterlagen-App RK Seiersberg ' + APP_VERSION);
+    doc.setProducer('Unterlagen-App RK Seiersberg');
+    doc.setModificationDate(vermerk.zeit);
     return doc.saveAsBase64();
   }
 
-  async function allesSenden() {
+  // speichern = true: in die Warteschlange und sofort zurück zur Startseite, gesendet wird im Hintergrund
+  async function allesSenden(speichern) {
     if (ED.lock) return;
     const pr = probleme();
-    if (pr.length) { hinweis('Senden nicht möglich: ' + (pr.length === 1 ? '1 Punkt fehlt' : pr.length + ' Punkte fehlen') + '.'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (pr.length) { hinweis((speichern ? 'Speichern' : 'Senden') + ' nicht möglich: ' + (pr.length === 1 ? '1 Punkt fehlt' : pr.length + ' Punkte fehlen') + '.'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     ED.lock = true;
-    const knopf = document.getElementById('p-senden');
-    if (knopf) { knopf.disabled = true; knopf.textContent = 'Dokumente werden erstellt …'; }
+    const knopf = document.getElementById(speichern ? 'p-speichern' : 'p-senden');
+    const knoepfe = ['p-senden', 'p-speichern'].map((id) => document.getElementById(id)).filter(Boolean);
+    knoepfe.forEach((k) => { k.disabled = true; });
+    if (knopf) knopf.textContent = 'Dokumente werden erstellt …';
     try {
       const fl = S.flow, erfasst = heute() + ' ' + uhr();
       const vorgang = fl.id.slice(-8).toUpperCase();
-      const vermerk = 'Elektronisch ausgefüllt am ' + heute() + ' um ' + uhr() + ' Uhr · Vorgang ' + vorgang + ' · Unterlagen-App RK Seiersberg';
+      const vermerk = { text: 'Elektronisch ausgefüllt am ' + heute() + ' um ' + uhr() + ' Uhr · Vorgang ' + vorgang + ' · Unterlagen-App RK Seiersberg', vorgang: vorgang, zeit: new Date() };
       const items = [];
       for (let i = 0; i < fl.docs.length; i++) items.push({ title: fl.docs[i].name.replace(/\.pdf$/i, ''), b64: await pdfBauen(i, vermerk) });
       const e = { id: fl.id, vorgang: vorgang, t: Date.now(), erfasst: erfasst, person: Object.assign({ minderjaehrig: minderjaehrig(fl.person) }, fl.person), items: items, versuche: 0, fehler: '' };
       await qNeu(e);
       await kvLoeschen('entwurf'); S.entwurf = null;
+      if (speichern) {
+        const wer = fl.person.vor + ' ' + fl.person.nach;
+        zuruecksetzen();
+        toast('Gespeichert: ' + wer + '. Wird im Hintergrund gesendet.');
+        if (navigator.onLine) setTimeout(() => senden(), 300);
+        return;
+      }
       if (knopf) knopf.textContent = 'Sende …';
       await senden();
       const gesendet = !S.queue.some((x) => x.id === e.id);
@@ -1111,7 +1292,7 @@
       S.fertigTimer = setTimeout(zuruecksetzen, gesendet ? 12000 : 20000);
     } catch (err) {
       toast('Fehler beim Erstellen der Dokumente: ' + (err.message || err)); melden('Erstellen', err);
-      if (knopf) { knopf.disabled = false; knopf.textContent = 'Alle senden'; }
+      if (S.flow && S.flow.ansicht === 'pruefen') pruefenZeigen(); else knoepfe.forEach((k) => { k.disabled = false; });
     } finally { ED.lock = false; }
   }
   function fertigHtml() {
@@ -1196,9 +1377,11 @@
     const vor = f.vor.value.trim(), nach = f.nach.value.trim(), geb = f.geb.value.trim(), fe = document.getElementById(fehlerId);
     if (!vor || !nach) { fe.textContent = 'Bitte Vor- und Nachnamen eingeben.'; return null; }
     if (!gueltigesDatum(geb)) { fe.textContent = 'Bitte das Geburtsdatum als TT.MM.JJJJ eingeben.'; return null; }
-    const email = (f.email ? f.email.value : '').trim(), tel = (f.tel ? f.tel.value : '').trim();
+    const email = (f.email ? f.email.value : '').trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fe.textContent = 'Die E-Mail-Adresse sieht nicht vollständig aus.'; return null; }
-    if (tel && !/^[+0-9 ()/-]{6,}$/.test(tel)) { fe.textContent = 'Bitte bei Telefon nur Ziffern, Leerzeichen, + oder / verwenden.'; return null; }
+    const tf = telFormat(f.Tel_Land ? f.Tel_Land.value : 'AT', f.tel ? f.tel.value : '');
+    if (!tf.ok) { fe.textContent = tf.fehler; return null; }
+    const tel = tf.wert;
     const pr = f.querySelector('input[name=praktikum]:checked');
     if (!pr) { fe.textContent = 'Bitte bei „Praktikum (Volontariat)?“ Ja oder Nein antippen.'; const w = f.querySelector('.wahlfeld'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
     return { vor: vor, nach: nach, geb: geb, email: email, tel: tel, praktikum: pr.value === 'ja' };
@@ -1239,6 +1422,15 @@
         await kvLoeschen('entwurf'); S.entwurf = null; render();
         toast('Verworfen.', { knopf: 'Rückgängig', fn: async () => { if (d) { await kvSchreiben('entwurf', d); await entwurfPruefen(); render(); } } });
       }),
+    'tel-land-auf': () => { const l = document.getElementById('tel-liste'); if (l) l.hidden = !l.hidden; },
+    'tel-land': (el) => {
+      const k = el.dataset.k, f = el.closest('form'); if (!f) return;
+      f.Tel_Land.value = k; f.querySelector('.tel-land').innerHTML = telLandKnopf(k);
+      const l = LAENDER.find((x) => x[0] === k), nr = f.tel;
+      nr.placeholder = l ? l[3] : '+48 123 456 789';
+      if (k === 'XX') { if (nr.value && nr.value.charAt(0) !== '+') nr.value = '+' + nr.value.replace(/[^0-9]/g, ''); } else if (nr.value && nr.value.charAt(0) !== '+') nr.value = telGruppen(k, telNational(k, nr.value));
+      document.getElementById('tel-liste').hidden = true; document.getElementById('tel-vorschau').textContent = telVorschau(k, nr.value); nr.focus();
+    },
     // Erfassung
     angaben: () => { S.modal = { typ: 'angaben' }; zeigeModal(); },
     zoom: (el) => zoomen(+el.dataset.d),
@@ -1257,12 +1449,21 @@
     'gross-unterschreiben': (el) => unterschriftOeffnen(+el.dataset.p),
     'u-leeren': () => unterschriftOeffnen(U.seite),
     'u-uebernehmen': () => unterschriftUebernehmen(),
-    weiter: () => go(S.flow.maxReached >= S.flow.docs.length ? S.flow.docs.length : S.flow.idx + 1),
+    weiter: () => {
+      dokStand();
+      if (!dokOk(S.flow.idx)) {
+        naechstesFeld();
+        hinweis('Erst alles ausfüllen' + (ED.ziel ? ' – als Nächstes: ' + ED.ziel.name : '') + '.');
+        return;
+      }
+      go(S.flow.maxReached >= S.flow.docs.length ? S.flow.docs.length : S.flow.idx + 1);
+    },
     'dok-zurueck': () => { if (S.flow.idx > 0) go(S.flow.idx - 1); },
     schritt: (el) => go(+el.dataset.i),
     springen: (el) => { const x = S.probleme[+el.dataset.k]; if (x && x.angaben) { S.modal = { typ: 'angaben' }; zeigeModal(); } else if (x) go(x.i, x.page, x.y); },
     'springen-dok': (el) => go(+el.dataset.i, +el.dataset.p, +el.dataset.y),
-    senden: () => allesSenden(),
+    senden: () => allesSenden(false),
+    speichern: () => allesSenden(true),
     neubeginnen: () => frage('Neu beginnen?', 'Alles Ausgefüllte für diese Person wird verworfen.', 'Alles verwerfen', async () => {
       sichern();
       const d = entwurfDaten();
@@ -1273,7 +1474,7 @@
   };
 
   // Doppeltipp-Schutz: kurz nach einem Tipp, der die Ansicht wechselt, löst nichts darunter aus
-  const MEHRFACH_ERLAUBT = ['pin', 'undo', 'zoom', 'stift', 'hilfe-kapitel', 'u-leeren', 'fenster-hintergrund'];
+  const MEHRFACH_ERLAUBT = ['pin', 'undo', 'zoom', 'stift', 'hilfe-kapitel', 'u-leeren', 'fenster-hintergrund', 'tel-land-auf', 'tel-land', 'naechstes-feld'];
   let letzterTipp = 0;
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-act]');
@@ -1301,7 +1502,7 @@
       const p = personAusFormular(f, 'angaben-fehler'); if (!p) return;
       const fl = S.flow; fl.person = p; S.modal = null; zeigeModal(); entwurfSpeichern(true);
       if (fl.ansicht === 'pruefen') pruefenZeigen();
-      else if (ED.pdf) { dokumentOeffnenNurText(); await seitenZeichnen(); }
+      else if (ED.pdf) { dokumentOeffnenNurText(); await seitenZeichnen(); dokStand(); }
       toast('Angaben geändert.');
     } else if (art === 'testmodus') {
       const fe = document.getElementById('test-fehler'), code = f.code.value;
@@ -1323,14 +1524,17 @@
     }
   });
   function dokumentOeffnenNurText() {
-    const fl = S.flow, d = fl.docs[fl.idx];
+    const fl = S.flow;
     document.getElementById('d-unter').textContent = 'Dokument ' + (fl.idx + 1) + ' von ' + fl.docs.length + ' · ' + fl.person.vor + ' ' + fl.person.nach;
-    const hw = F.HINWEISE.find((x) => x[0].test(d.name));
-    let hinweis = hw ? hw[1] : '';
-    if (minderjaehrig(fl.person) && F.VORBELEGUNG.re.test(d.name)) hinweis += (hinweis ? ' ' : '') + F.HINWEIS_MINDERJAEHRIG;
-    const hb = document.getElementById('d-hinweis'); hb.hidden = !hinweis; hb.innerHTML = hinweis;
+    ED.hinweis = dokHinweis(); ED.ziel = null;
   }
   document.addEventListener('input', (e) => {
+    if (e.target.id === 'tel-nr') {
+      const f = e.target.form, v = document.getElementById('tel-vorschau'), k = f.Tel_Land.value, roh = e.target.value;
+      if (k !== 'XX' && !/^\s*(\+|00)/.test(roh) && e.inputType !== 'deleteContentBackward') { const neu = telGruppen(k, telNational(k, roh)); if (neu !== roh) e.target.value = neu; }
+      if (v) v.textContent = telVorschau(k, e.target.value);
+      return;
+    }
     if (e.target.matches('[data-datum]')) {
       datumFormatieren(e.target);
       const hw = document.getElementById('neu-hinweis');
@@ -1390,7 +1594,7 @@
       vorlagenAktualisieren(false);
       if (S.queue.length) senden();
     }
-    setInterval(() => { if (S.queue.length && !S.sendet) senden(); }, 30000);
+    setInterval(() => { if (S.queue.length && !S.sendet) senden(); testband(); }, 30000);
     setInterval(() => { if (!S.flow) vorlagenAktualisieren(false); }, 30 * 60000);
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   }

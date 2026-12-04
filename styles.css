@@ -264,3 +264,58 @@ fieldset.feld legend { padding: 0; margin-bottom: 0.35rem; }
 .wahlknopf input:checked + span { border: 2.5px solid var(--rot); background: var(--rot-hell); color: var(--rot-text); }
 .wahlknopf input:checked + span::before { content: '✓'; margin-right: 0.4rem; }
 .wahlknopf input:focus-visible + span { outline: 2px solid var(--tinte); outline-offset: 2px; }
+
+/* 2.4 Testmodus: gelbes Band oben auf allen Seiten */
+#testband { position: fixed; top: 0; left: 0; right: 0; z-index: 120; background: #FFE08A; color: #4A3300; border-bottom: 1px solid #E2B33C; font-weight: 700; font-size: 0.85rem; line-height: 1.2; padding: calc(0.4rem + env(safe-area-inset-top)) 0.75rem 0.4rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+html.testmodus { --band: calc(1.85rem + env(safe-area-inset-top)); }
+html.testmodus body { padding-top: var(--band); }
+html.testmodus .kopf { top: var(--band); padding-top: 0.75rem; }
+html.testmodus .pdf-ansicht { top: var(--band); }
+html.testmodus .pdf-kopf { padding-top: 0.6rem; }
+html.testmodus .anmelden { min-height: calc(100vh - var(--band)); }
+
+/* 2.4 Praktikum: Ja grün mit Haken, Nein rot mit Kreuz */
+.wahlknopf input:checked + span::before { content: none; }
+.wahlknopf.ja input:checked + span { border: 2.5px solid var(--gruen); background: var(--gruen-hell); color: var(--gruen); }
+.wahlknopf.ja input:checked + span::before { content: '✓'; margin-right: 0.4rem; }
+.wahlknopf.nein input:checked + span { border: 2.5px solid var(--rot); background: var(--rot-hell); color: var(--rot-text); }
+.wahlknopf.nein input:checked + span::before { content: '✕'; margin-right: 0.4rem; }
+
+/* 2.4 Telefon wie Volo-App: Flagge + Vorwahl, Länderliste */
+.tel-zeile { display: flex; gap: 0.5rem; position: relative; align-items: stretch; }
+.tel-zeile input[type="tel"] { flex: 1 1 auto; min-width: 0; letter-spacing: 0.02em; }
+.tel-land { flex: none; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 3rem; padding: 0 0.7rem; border: 1.5px solid #C4C4C4; border-radius: 0.75rem; background: var(--weiss); font-weight: 600; font-size: 1.05rem; cursor: pointer; line-height: 1; }
+.tel-flagge { font-size: 1.35rem; line-height: 1; display: inline-flex; align-items: center; }
+.tel-vw { line-height: 1; font-variant-numeric: tabular-nums; }
+.tel-pfeil { color: var(--grau); font-size: 0.85rem; line-height: 1; }
+.tel-liste { position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 20; width: min(17rem, 100%); background: var(--weiss); border: 1px solid #D6D6D6; border-radius: 0.75rem; box-shadow: 0 6px 18px rgba(0,0,0,0.14); padding: 0.25rem 0; max-height: 18rem; overflow-y: auto; }
+.tel-liste[hidden] { display: none; }
+.tel-liste button { display: flex; align-items: center; gap: 0.6rem; width: 100%; border: 0; background: none; padding: 0.6rem 0.8rem; font-size: 1rem; text-align: left; cursor: pointer; min-height: 2.75rem; font-weight: 500; }
+.tel-liste button .tel-vw { min-width: 3rem; font-weight: 600; }
+#tel-vorschau:empty { display: none; }
+.feld > .klein { font-weight: 500; }
+
+/* 2.4 Ausfüllen: Werkzeuge oben, Hinweisbalken mit „Nächstes Feld“, Weiter-Sperre, Zoom */
+.werkzeug { gap: 0.35rem; }
+.werkzeug svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.werkzeuge .knopf.werkzeug.an { background: var(--tinte); border-color: var(--tinte); color: var(--weiss); }
+.pdf-hinweis { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; background: var(--blau-hell); color: #163A69; padding: 0.45rem 0.75rem; font-size: 0.92rem; min-height: 3.2rem; }
+.pdf-hinweis b { color: var(--rot-text); }
+.pdf-hinweis b.ziel-name { color: #7A4E00; background: #FFE08A; border-radius: 0.3rem; padding: 0 0.3rem; }
+.pdf-hinweis.fertig { background: var(--gruen-hell); color: var(--gruen); }
+.pdf-hinweis.fertig b { color: var(--gruen); }
+.pdf-hinweis .haken-klein { width: 1.1rem; height: 1.1rem; vertical-align: -0.2rem; }
+.pdf-hinweis .knopf { flex: none; }
+.pdf-seiten { touch-action: none; }
+#d-inhalt { width: max-content; min-width: 100%; transform-origin: 0 0; }
+.markierung.ziel { opacity: 1; background: rgba(255,224,138,0.45); outline: 3px solid #E2A300; outline-offset: 1px; animation: ziel-puls 0.9s ease-in-out 3; z-index: 1; }
+@keyframes ziel-puls { 50% { outline-width: 6px; outline-color: #F2C200; } }
+.pdf-fuss .knopf.gesperrt { min-width: 9rem; background: #6B6B6B; border-color: #6B6B6B; color: var(--weiss); }
+.fenster .dezent[data-act="neubeginnen"] { align-self: center; }
+
+/* 2.4 Prüfseite: Speichern und Senden */
+.pruef-fuss .knopf svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.pruef-fuss #p-speichern { flex: 1; min-height: 3.25rem; font-size: 1rem; border-radius: 1rem; }
+.pruef-fuss #p-speichern.gesperrt { background: #6B6B6B; border-color: #6B6B6B; color: var(--weiss); }
+@media (max-width: 34rem) { .pruef-fuss #p-speichern, .pruef-fuss #p-senden { flex: 1 1 100%; } }
+@media (max-width: 34rem) { main.inhalt .karte > .zeile { flex-wrap: wrap; } }

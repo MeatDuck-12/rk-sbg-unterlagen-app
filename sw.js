@@ -1,5 +1,5 @@
 // Service Worker: hält die App-Dateien offline bereit. Vorlagen und Unterlagen laufen nie über diesen Speicher.
-const VERSION = 'unterlagen-2.3';
+const VERSION = 'unterlagen-2.4';
 const DATEIEN = ['./', './index.html', './styles.css', './app.js', './formulare.js', './config.js', './manifest.webmanifest',
   './lib/pdf.min.mjs', './lib/pdf.worker.min.mjs', './lib/pdf-lib.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
