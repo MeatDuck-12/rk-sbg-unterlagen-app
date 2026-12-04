@@ -1,0 +1,256 @@
+/* Unterlagen-App RK Seiersberg – Gestaltung wie die Volo-App (Variante D) */
+:root {
+  --rot: #C8001A; --rot-dunkel: #9E0016; --rot-hell: #FCE4E4; --rot-text: #A3141E;
+  --gruen: #1D6B34; --gruen-hell: #E3F2E7; --gelb: #7A4E00; --gelb-hell: #FFF0CC;
+  --blau: #1F4E8C; --blau-hell: #E6EEF8; --grau: #555555; --grau-hell: #F0F0F0;
+  --tinte: #1A1A1A; --linie: #E2E2E2; --grund: #F4F2EF; --weiss: #FFFFFF;
+  --stift: #14246B;
+  --radius: 16px;
+}
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+html.schrift-2 { font-size: 112.5%; }
+html.schrift-3 { font-size: 125%; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font-family: Inter, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif; font-size: 1rem; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--rot-text); }
+.start { padding: 40vh 1rem 0; text-align: center; color: var(--grau); }
+
+/* Rahmen */
+.seite { min-height: 100vh; display: flex; flex-direction: column; }
+.kopf { background: var(--rot); color: var(--weiss); padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 1rem; display: flex; align-items: flex-start; gap: 0.5rem; position: sticky; top: 0; z-index: 5; }
+.kopf .titel { flex: 1; min-width: 0; }
+.kopf .unter { font-size: 0.875rem; font-weight: 600; opacity: 0.92; }
+.kopf h1 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.knopf-rund { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid rgba(255,255,255,0.75); background: transparent; color: var(--weiss); font-weight: 700; font-size: 1.15rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; padding: 0; }
+.knopf-rund svg { width: 1.3rem; height: 1.3rem; }
+.kopf .zurueck { border: 0; margin-left: -0.6rem; }
+.syncpunkt { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; background: rgba(255,255,255,0.18); border-radius: 1rem; padding: 0.15rem 0.6rem; margin-top: 0.3rem; border: 0; color: var(--weiss); cursor: pointer; }
+.syncpunkt i { width: 0.55rem; height: 0.55rem; border-radius: 50%; display: inline-block; }
+.inhalt { padding: 0.875rem 1rem calc(2rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.625rem; width: 100%; max-width: 48rem; margin: 0 auto; }
+.abschnitt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--grau); text-transform: uppercase; margin-top: 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
+
+/* Karten und Knöpfe */
+.karte { background: var(--weiss); border-radius: var(--radius); padding: 0.875rem; display: flex; flex-direction: column; gap: 0.625rem; }
+.karte.gruen { background: var(--gruen-hell); }
+.karte.gelb { background: #FFF8E6; }
+.karte.rot { background: var(--rot-hell); }
+.zeile { display: flex; gap: 0.75rem; align-items: center; }
+.zeile.oben { align-items: flex-start; }
+.wachsen { flex: 1; min-width: 0; }
+.fett { font-weight: 700; }
+.gross { font-size: 1.1rem; font-weight: 700; }
+.klein { font-size: 0.875rem; color: var(--grau); }
+.knopfreihe { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.knopf { min-height: 2.75rem; padding: 0 1rem; border-radius: 0.75rem; border: 1.5px solid #C4C4C4; background: var(--weiss); color: var(--tinte); font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer; text-decoration: none; flex: 1; }
+.knopf.haupt { background: var(--rot); border-color: var(--rot); color: var(--weiss); font-weight: 700; }
+.knopf.dunkel { background: var(--tinte); border-color: var(--tinte); color: var(--weiss); font-weight: 700; }
+.knopf.klein-k { flex: none; min-height: 2.75rem; padding: 0 0.85rem; font-size: 0.9rem; }
+.knopf:disabled, .knopf.gesperrt { background: #6B6B6B; border-color: #6B6B6B; color: var(--weiss); }
+.knopf:disabled { cursor: not-allowed; }
+.knopf.breit { width: 100%; min-height: 3.5rem; font-size: 1.05rem; border-radius: 1rem; }
+.chip { min-height: 2.3rem; padding: 0 0.9rem; border-radius: 1.25rem; border: 1.5px solid #C4C4C4; background: var(--weiss); color: var(--tinte); font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+.chip.an { background: var(--tinte); border-color: var(--tinte); color: var(--weiss); }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 1.65rem; padding: 0 0.6rem; border-radius: 0.85rem; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.s-ok { background: var(--gruen-hell); color: var(--gruen); }
+.s-reg { background: var(--blau-hell); color: var(--blau); }
+.s-due { background: var(--gelb-hell); color: var(--gelb); }
+.s-miss { background: var(--rot-hell); color: var(--rot-text); }
+.s-open { background: var(--grau-hell); color: var(--grau); }
+.leer { text-align: center; color: var(--grau); padding: 1rem; }
+.hinweis-box { background: var(--blau-hell); color: #163A69; border-radius: 0.75rem; padding: 0.75rem 0.875rem; font-size: 0.95rem; }
+.hinweis-box b { color: var(--rot-text); }
+.dezent { background: transparent; border: 0; color: var(--grau); font-weight: 600; font-size: 0.9rem; text-decoration: underline; min-height: 2.75rem; cursor: pointer; }
+.text-knopf { border: 0; background: transparent; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.menue a, .menue button { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 0.25rem; border: 0; border-bottom: 1px solid #EEEEEE; background: none; width: 100%; text-align: left; text-decoration: none; color: var(--tinte); font-weight: 600; font-size: 1rem; cursor: pointer; }
+.menue a:last-child, .menue button:last-child { border-bottom: 0; }
+.menue .pfeil { margin-left: auto; color: #999; font-size: 1.3rem; }
+.auswahl { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.doku-icon { flex: none; width: 2.6rem; height: 3.1rem; border-radius: 0.4rem; background: var(--rot-hell); color: var(--rot-text); font-weight: 800; font-size: 0.75rem; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0.4rem; border: 1.5px solid #F2B9BE; }
+.doku-icon.ok { background: var(--gruen-hell); color: var(--gruen); border-color: #A9D3B4; }
+ul.versionen { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.35rem; }
+
+/* Startseite */
+.begruessung { flex-direction: row; align-items: center; gap: 1rem; }
+.rk-logo { flex: none; width: 8.5rem; height: 4.2rem; background: center / contain no-repeat; }
+.kacheln { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+.kachel { position: relative; background: var(--weiss); border: 0; border-radius: var(--radius); padding: 1rem; min-height: 7.5rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 0.75rem; text-align: left; cursor: pointer; text-decoration: none; color: var(--tinte); }
+.kachel svg { width: 2rem; height: 2rem; }
+.kachel b { font-size: 1.15rem; }
+.kachel span { font-size: 0.875rem; color: var(--grau); }
+.kachel.haupt { grid-column: 1 / -1; background: var(--rot); color: var(--weiss); min-height: 9rem; }
+.kachel.haupt b { font-size: 1.5rem; }
+.kachel.haupt span { color: rgba(255,255,255,0.9); }
+.kachel .badge { position: absolute; top: 0.75rem; right: 0.75rem; min-width: 1.6rem; height: 1.6rem; border-radius: 0.8rem; background: var(--rot); color: var(--weiss); font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 0.4rem; }
+.fussnote { text-align: center; }
+
+/* Formulare */
+.feld { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; font-size: 0.95rem; }
+.feld input { min-height: 3rem; border: 1.5px solid #C4C4C4; border-radius: 0.75rem; padding: 0 0.875rem; font-weight: 500; font-size: 1.05rem; background: var(--weiss); width: 100%; }
+.feld input:focus { outline: 2px solid var(--tinte); outline-offset: 1px; }
+.felder2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+.fehlertext { color: var(--rot-text); font-weight: 700; min-height: 1.4em; margin: 0; }
+
+/* Fenster (von unten) */
+.ueberlagerung { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 90; display: flex; align-items: flex-end; justify-content: center; overscroll-behavior: contain; }
+.fenster { background: var(--grund); width: 100%; max-width: 40rem; max-height: 92vh; overflow-y: auto; border-radius: 1.25rem 1.25rem 0 0; padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.75rem; overscroll-behavior: contain; }
+.fenster h2 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+.fenster-kopf { display: flex; align-items: center; gap: 0.5rem; }
+.fenster-kopf h2 { flex: 1; }
+.schliessen { width: 2.75rem; height: 2.75rem; border: 0; background: transparent; font-size: 1.5rem; cursor: pointer; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(6.5rem + env(safe-area-inset-bottom)); background: var(--tinte); color: var(--weiss); padding: 0.75rem 1rem; border-radius: 0.75rem; font-weight: 600; z-index: 100; max-width: 90vw; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 0.75rem; }
+
+/* Anmelden / PIN */
+.anmelden { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem 1.5rem; text-align: center; background: var(--weiss); }
+.anmelden h1 { margin: 0; font-size: 1.6rem; font-weight: 800; }
+.anmelden p { margin: 0; max-width: 28rem; }
+.logo { width: 4rem; height: 4rem; border-radius: 1rem; background: var(--rot); display: flex; align-items: center; justify-content: center; }
+.pinpunkte { display: flex; gap: 0.9rem; justify-content: center; margin: 0.5rem 0; }
+.pinpunkte i { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--tinte); }
+.pinpunkte i.voll { background: var(--tinte); }
+.tastatur { display: grid; grid-template-columns: repeat(3, 4.75rem); gap: 0.75rem; justify-content: center; }
+.tastatur button { height: 4.75rem; border-radius: 50%; border: 0; background: var(--grund); font-size: 1.6rem; font-weight: 600; cursor: pointer; }
+.fenster .tastatur button { background: var(--weiss); }
+@keyframes wackeln { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+.pinpunkte.falsch { animation: wackeln 0.35s; }
+.pinpunkte.falsch i { border-color: var(--rot); }
+
+/* Sichtbares Antippen */
+button, a, .kachel { transition: transform 0.12s ease, filter 0.12s ease, background-color 0.12s ease; }
+.gedrueckt:not(:disabled) { filter: brightness(0.86); transform: scale(0.97); transition: none; }
+.karte.gedrueckt, .kachel.gedrueckt { transform: scale(0.985); }
+.tastatur button.gedrueckt { background: #CFC8C0; filter: none; transform: scale(0.9); }
+.kopf .gedrueckt, .pdf-kopf .gedrueckt { filter: none; background: rgba(255,255,255,0.28); }
+
+/* Umschalter (Strichstärke) */
+.segment { display: flex; gap: 0.2rem; background: #ECEAE7; border-radius: 0.85rem; padding: 0.2rem; }
+.segment button { flex: 1; min-height: 2.5rem; border: 0; background: transparent; border-radius: 0.7rem; font-weight: 600; font-size: 0.86rem; color: var(--grau); cursor: pointer; padding: 0 0.7rem; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.segment button.an { background: var(--weiss); color: var(--tinte); box-shadow: 0 1px 3px rgba(0,0,0,0.15); font-weight: 700; }
+.segment button i { display: inline-block; width: 1.2rem; background: var(--stift); border-radius: 2px; }
+
+/* Anleitung */
+details.anl { background: var(--weiss); border-radius: var(--radius); }
+details.anl > summary { list-style: none; cursor: pointer; padding: 0.9rem; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+details.anl > summary::-webkit-details-marker { display: none; }
+details.anl > summary::after { content: '▾'; color: var(--grau); margin-left: auto; }
+details.anl:not([open]) > summary::after { content: '▸'; }
+.anl-punkt { padding: 0 0.9rem 0.8rem; display: flex; flex-direction: column; gap: 0.15rem; line-height: 1.45; }
+.anl-punkt + .anl-punkt { border-top: 1px solid #EEE; padding-top: 0.8rem; }
+
+/* ── Ausfüllen (Dokument-Ansicht wie die PDF-Ansicht der Volo-App) ── */
+.pdf-ansicht { position: fixed; inset: 0; z-index: 20; background: #3B3B3B; display: flex; flex-direction: column; }
+.pdf-kopf { display: flex; align-items: center; gap: 0.5rem; padding: calc(0.6rem + env(safe-area-inset-top)) 0.75rem 0.6rem; background: var(--rot); color: var(--weiss); }
+.pdf-kopf .knopf-rund { width: 2.6rem; height: 2.6rem; }
+.pdf-kopf .text-rund { width: auto; border-radius: 1.3rem; padding: 0 0.9rem; font-size: 0.9rem; }
+.pdf-titel { flex: 1; min-width: 0; font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.pdf-titel div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdf-titel .pdf-unter { font-weight: 500; font-size: 0.85rem; opacity: 0.9; display: flex; align-items: center; gap: 0.4rem; }
+.pdf-titel .pdf-unter i { width: 0.55rem; height: 0.55rem; border-radius: 50%; display: inline-block; flex: none; }
+.werkzeuge { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: var(--grund); flex-wrap: wrap; }
+.schritte { display: flex; gap: 0.3rem; flex: 1; min-width: 0; }
+.schritt { min-width: 2.6rem; min-height: 2.4rem; padding: 0 0.7rem; border-radius: 1.2rem; border: 1.5px solid #C4C4C4; background: var(--weiss); color: var(--grau); font-weight: 700; font-size: 0.9rem; cursor: default; }
+.schritt.fertig { background: var(--gruen-hell); border-color: var(--gruen); color: var(--gruen); }
+.schritt.jetzt { background: var(--tinte); border-color: var(--tinte); color: var(--weiss); }
+.schritt.gesehen { border-color: var(--rot-text); color: var(--rot-text); }
+.schritt.geht { cursor: pointer; }
+.pdf-hinweis { margin: 0; border-radius: 0; padding: 0.55rem 0.9rem; font-size: 0.92rem; }
+.pdf-seiten { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 0.75rem 0.5rem; position: relative; }
+.pdf-blatt { position: relative; background: #fff; flex: none; box-shadow: 0 1px 4px rgba(0,0,0,0.4); margin: 0 auto 0.75rem; }
+.pdf-blatt canvas { position: absolute; left: 0; top: 0; display: block; }
+.pdf-blatt canvas.tinte { touch-action: none; }
+.markierung { position: absolute; pointer-events: none; background: rgba(200,0,26,0.07); outline: 1.5px solid rgba(200,0,26,0.45); outline-offset: -1px; border-radius: 3px; transition: opacity 0.3s; }
+.markierung.weg { opacity: 0; }
+.pdf-fuss { display: flex; gap: 0.5rem; align-items: center; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); background: #2A2A2A; }
+.pdf-fuss .knopf { flex: none; min-width: 7rem; }
+.pdf-fuss .knopf.an { background: var(--tinte); border-color: #fff; color: #fff; }
+.pdf-fuss .meldung { flex: 1; min-width: 0; color: #E8E8E8; font-size: 0.9rem; text-align: center; }
+.pdf-fuss .knopf.haupt { min-width: 9rem; }
+.laden { color: #ddd; text-align: center; padding: 3rem 1rem; }
+
+/* Prüfseite */
+.pruef-fuss { position: sticky; bottom: 0; background: var(--weiss); border-top: 1px solid var(--linie); padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); display: flex; gap: 0.5rem; align-items: center; z-index: 4; }
+.pruef-fuss .knopf { flex: none; }
+.pruef-fuss .knopf.haupt, .pruef-fuss .knopf.gesperrt { flex: 1; min-height: 3.25rem; font-size: 1.05rem; border-radius: 1rem; }
+.fehlliste { display: flex; flex-direction: column; gap: 0.35rem; }
+.fehlliste button { display: flex; align-items: center; gap: 0.5rem; width: 100%; text-align: left; background: var(--weiss); border: 0; border-radius: 0.75rem; padding: 0.6rem 0.75rem; font-weight: 600; color: var(--rot-text); cursor: pointer; }
+.fehlliste button .pfeil { margin-left: auto; color: #999; }
+.pruefpunkte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.92rem; }
+.pruefpunkte li::before { content: '✓ '; color: var(--gruen); font-weight: 800; }
+.pruefpunkte li.fehlt { color: var(--rot-text); font-weight: 700; cursor: pointer; }
+.pruefpunkte li.fehlt::before { content: '! '; color: var(--rot-text); }
+.vorschau { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; }
+.vorschau canvas { flex: none; border: 1px solid #D4D4D4; border-radius: 4px; cursor: pointer; background: #fff; }
+
+/* Fertig */
+.fertig-zeichen { width: 6rem; height: 6rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.fertig-zeichen svg { width: 3.2rem; height: 3.2rem; }
+.fertig-zeichen.gruen { background: var(--gruen-hell); color: var(--gruen); }
+.fertig-zeichen.gelb { background: var(--gelb-hell); color: var(--gelb); }
+.fertig-zeit { font-size: 1.25rem; font-weight: 700; }
+
+/* Versand-Status */
+.eintrag { flex-direction: row; align-items: center; gap: 0.75rem; }
+
+@media (max-width: 34rem) {
+  .kacheln { grid-template-columns: 1fr; }
+  .pdf-fuss .knopf { min-width: 0; padding: 0 0.6rem; }
+  .pdf-fuss .meldung { display: none; }
+  .begruessung { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Ergänzungen */
+.seite > main { flex: 1; }
+.feld textarea { min-height: 5.5rem; border: 1.5px solid #C4C4C4; border-radius: 0.75rem; padding: 0.7rem 0.875rem; font-weight: 500; font-size: 1rem; background: var(--weiss); width: 100%; resize: vertical; }
+.knopf-rund:disabled { opacity: 0.5; }
+.pdf-fuss .knopf:disabled { background: #555; border-color: #555; color: #bbb; }
+.anmelden .knopf { flex: none; }
+.fenster .tastatur { grid-template-columns: repeat(3, 4.25rem); gap: 0.6rem; }
+.fenster .tastatur button { height: 4.25rem; }
+
+/* 2.1 Meldungen wie Volo-App 0.6.2: hell, Hinweise gelb, mit Knopf */
+.toast { background: rgba(255,255,255,0.97); color: var(--tinte); border: 1px solid #D9D6D2; box-shadow: 0 6px 18px rgba(0,0,0,0.14); font-weight: 600; font-size: 0.93rem; padding: 0.65rem 0.95rem; }
+.toast.t-hinweis { background: #FFF4D6; border-color: #E2B33C; color: #4A3300; }
+.toast-knopf { background: var(--weiss); border: 1.5px solid var(--rot); color: var(--rot-text); border-radius: 0.6rem; min-height: 2.4rem; padding: 0 0.75rem; font-weight: 700; cursor: pointer; flex: none; }
+
+/* 2.1 Rückfragen in der Mitte, Verwerfen rot (wie Volo-App) */
+.frage-ueberlagerung { position: fixed; inset: 0; z-index: 95; background: rgba(20,20,20,0.45); display: flex; align-items: center; justify-content: center; padding: 1.25rem; animation: einblenden 0.12s ease-out; }
+.frage-fenster { background: var(--weiss); border-radius: 1.25rem; padding: 1.25rem 1.25rem 1rem; width: 100%; max-width: 26rem; box-shadow: 0 12px 40px rgba(0,0,0,0.25); overflow-wrap: anywhere; }
+.frage-text p { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.frage-text p.frage-zusatz { font-size: 0.95rem; font-weight: 400; color: var(--grau); }
+.frage-knoepfe { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.frage-knoepfe .knopf { flex: 1; }
+.knopf.gefahr-voll { background: var(--rot); border-color: var(--rot); color: var(--weiss); font-weight: 700; }
+.dezent[data-act="neubeginnen"], [data-act="verwerfen"], [data-act="entwurf-verwerfen"] { color: var(--rot) !important; font-weight: 700; }
+@keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
+
+/* 2.1 Großes Unterschriftsfeld */
+.unterschrift-feld { position: relative; height: min(16rem, 40vh); border: 2px dashed #B5B5B5; border-radius: 1rem; background: #FAFAFA; overflow: hidden; touch-action: none; }
+.unterschrift-feld canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.unterschrift-feld span { position: absolute; left: 0; right: 0; top: 45%; text-align: center; color: #6B6B6B; pointer-events: none; }
+.sign-knopf { position: absolute; translate: -100% -100%; z-index: 2; min-height: 2.4rem; padding: 0 0.8rem; border-radius: 1.2rem; border: 0; background: var(--rot); color: var(--weiss); font-weight: 700; font-size: 0.85rem; box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; white-space: nowrap; }
+
+/* 2.1 Statistik und Protokoll */
+.zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.zahlen div { background: var(--grund); border-radius: 0.75rem; padding: 0.5rem; text-align: center; font-size: 0.85rem; color: var(--grau); }
+.zahlen b { display: block; font-size: 1.5rem; color: var(--tinte); }
+.mini-diagramm { display: flex; align-items: flex-end; gap: 0.35rem; height: 6rem; }
+.mini-diagramm div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.2rem; height: 100%; font-size: 0.7rem; color: var(--grau); }
+.mini-diagramm span { font-weight: 700; color: var(--tinte); min-height: 1em; }
+.mini-diagramm i { display: block; width: 100%; background: var(--rot); border-radius: 0.25rem 0.25rem 0 0; min-height: 2px; }
+.verlauf-eintrag { padding: 0.55rem 0; border-bottom: 1px solid #EEEEEE; font-size: 0.95rem; }
+.verlauf-eintrag:last-child { border-bottom: 0; }
+
+/* 2.1 Schmale Bildschirme und große Schrift (wie Volo-App 0.6.2) */
+main.inhalt > * { min-width: 0; max-width: 100%; }
+.anl-punkt, .verlauf-eintrag { overflow-wrap: anywhere; }
+.kopf .titel { min-width: 0; flex: 1 1 auto; }
+.kopf h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+main.inhalt, .fenster { overflow-wrap: break-word; }
+main.inhalt .fett, main.inhalt .gross, main.inhalt .klein, .fenster .fett { overflow-wrap: anywhere; }
+.knopf, button { overflow-wrap: normal; }
+.segment { flex-wrap: wrap; }
+.werkzeuge .schritte { flex-wrap: wrap; }
+@media (max-width: 34rem) { .felder2 { grid-template-columns: 1fr; } .pruef-fuss { flex-wrap: wrap; } }
+label.chip { display: inline-flex; align-items: center; gap: 0.45rem; }
