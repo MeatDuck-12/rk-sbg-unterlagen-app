@@ -319,3 +319,52 @@ html.testmodus .anmelden { min-height: calc(100vh - var(--band)); }
 .pruef-fuss #p-speichern.gesperrt { background: #6B6B6B; border-color: #6B6B6B; color: var(--weiss); }
 @media (max-width: 34rem) { .pruef-fuss #p-speichern, .pruef-fuss #p-senden { flex: 1 1 100%; } }
 @media (max-width: 34rem) { main.inhalt .karte > .zeile { flex-wrap: wrap; } }
+
+/* 2.5 Fotos: Hinweis auf der Startseite, Fotoliste, Foto-Schritt */
+.knopf > svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.foto-hinweis .knopf.haupt { min-height: 3.25rem; font-size: 1.05rem; border-radius: 1rem; }
+.karte.foto-hinweis { background: #FFF8E6; border: 1.5px solid #E2B33C; }
+.foto-hinweis .zeile > svg { width: 1.8rem; height: 1.8rem; color: var(--gelb); flex: none; }
+.kachel.quer { grid-column: 1 / -1; min-height: 4.5rem; flex-direction: row; align-items: center; justify-content: flex-start; }
+.foto-platz { flex: none; width: 3rem; height: 4rem; border-radius: 0.45rem; border: 2px dashed #B5B5B5; background: var(--grau-hell); color: #8A8A8A; display: flex; align-items: center; justify-content: center; }
+.foto-platz svg { width: 1.5rem; height: 1.5rem; }
+.foto-platz.gross { width: 6rem; height: 8rem; border-radius: 0.6rem; }
+.foto-platz.gross svg { width: 2.6rem; height: 2.6rem; }
+.person-zeile { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 4.25rem; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.person-zeile .pfeil { margin-left: auto; color: #999; font-size: 1.4rem; flex: none; }
+/* „Leise“ Knöpfe: sichtbar umrandet, aber zurückhaltend (z. B. „Ohne Foto senden“, „Später“) */
+.knopf.leise { border-color: #9E9E9E; color: #3A3A3A; background: var(--weiss); font-weight: 600; }
+.knopf.leise svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--grau); }
+.karte .knopf.leise.klein-k { align-self: flex-start; }
+.knopfspalte { display: flex; flex-direction: column; gap: 0.625rem; }
+.knopfspalte .knopf { flex: none; }
+.foto-schritt { align-items: center; text-align: center; padding: 1.25rem 1rem; }
+
+/* 2.5 Kamera mit gestricheltem Porträt-Umriss */
+.kamera { position: fixed; inset: 0; z-index: 60; background: #111; color: #fff; display: flex; flex-direction: column; }
+html.testmodus .kamera { top: var(--band); }
+.kamera-kopf { display: flex; align-items: center; gap: 0.5rem; padding: calc(0.6rem + env(safe-area-inset-top)) 0.75rem 0.6rem; }
+.kamera-kopf .k-titel { flex: 1; min-width: 0; font-weight: 700; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kamera .knopf-rund { border-color: rgba(255,255,255,0.55); }
+.sucher { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.25rem 0.5rem; overflow: hidden; }
+.sucher-rahmen { position: relative; flex: none; background: #2A2A2A; border-radius: 0.5rem; overflow: hidden; width: 18rem; height: 24rem; }
+.sucher-rahmen video, .sucher-rahmen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sucher-rahmen video.spiegel { transform: scaleX(-1); }
+.sucher-rahmen svg.umriss { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 2px rgba(0,0,0,0.6)); }
+.sucher-tipp { flex: none; background: rgba(0,0,0,0.6); border-radius: 0.6rem; padding: 0.4rem 0.8rem; font-weight: 600; font-size: 0.95rem; text-align: center; max-width: 100%; }
+.kamera-fuss { flex: none; display: flex; align-items: center; justify-content: space-around; gap: 1rem; padding: 0.6rem 1rem calc(0.9rem + env(safe-area-inset-bottom)); }
+.kamera-fuss .knopf-rund { width: 3.25rem; height: 3.25rem; }
+.kamera-fuss .knopf-rund svg { width: 1.5rem; height: 1.5rem; }
+.kamera-fuss .knopf { flex: 1; max-width: 16rem; min-height: 3.25rem; font-size: 1.05rem; border-radius: 1rem; }
+.kamera-fuss .knopf svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.ausloeser { flex: none; width: 4.75rem; height: 4.75rem; border-radius: 50%; border: 5px solid #9A9A9A; background: #fff; cursor: pointer; padding: 0; }
+.ausloeser:disabled { opacity: 0.35; cursor: wait; }
+.kamera-fehler { max-width: 26rem; text-align: center; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; line-height: 1.45; }
+.kamera-fehler .knopf { flex: none; }
+
+/* 2.6 Testmodus: Adresse, Beruf und Steckbrief bei den Angaben */
+.zusatz-block { display: flex; flex-direction: column; gap: 0.625rem; border: 1.5px dashed #E2B33C; border-radius: 0.9rem; padding: 0.75rem; background: #FFFCF3; }
+.zusatz-block .abschnitt .pill { text-transform: none; letter-spacing: 0; }
+.felder-adr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 0.625rem; }
+.felder-adr.zwei { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+@media (max-width: 22rem) { .felder-adr, .felder-adr.zwei { grid-template-columns: 1fr; } }

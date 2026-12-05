@@ -5,8 +5,19 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.4';
+  const APP_VERSION = '2.6';
   const VERSIONEN = [
+    { v: '2.6', datum: '04.12.2026', punkte: [
+      'Nur im Testmodus: Bei den Angaben werden zusätzlich PLZ, Ort, Straße, Hausnummer und Beruf abgefragt. Die Adresse wird gedruckt ins Personaldatenblatt eingetragen.',
+      'Nur im Testmodus: Steckbrief für das Team. Mit Zustimmung der Person entsteht aus Name, Alter, Beruf, Wohnort und Foto ein freundlicher Steckbrief im Rotkreuz-Design.',
+      'Der Steckbrief geht als eigene Mail hinaus, getrennt von den Unterlagen. Hobbys und „Darum bin ich dabei“ sind freiwillig.'] },
+    { v: '2.5', datum: '04.12.2026', punkte: [
+      'E-Mail und Telefon sind jetzt Pflichtfelder bei den Angaben zur Person.',
+      'Neu: Porträtfoto zu den Unterlagen. Gesendet wird erst mit Foto – Unterlagen und Foto gemeinsam in einer Mail.',
+      'Nach „Jetzt senden“ folgt der Schritt „Foto“: gleich fotografieren oder „Später – Person wartet“.',
+      'Startseite: gelber Hinweis, bei wie vielen Personen das Foto noch fehlt, und neue Kachel „Fotos“.',
+      'Kamera mit gestricheltem Umriss für Kopf und Schultern, danach „Nochmal“ oder „Passt“. Das Foto wird automatisch im Hochformat zugeschnitten.',
+      'Ist die Person schon weg: „Ohne Foto senden“ in der Fotoliste. Die Mail vermerkt dann, dass das Foto fehlt.'] },
     { v: '2.4', datum: '04.12.2026', punkte: [
       'Neuer Knopf „Speichern – nächste Person“ auf der Prüfseite: sofort zurück zur Startseite, die Unterlagen gehen im Hintergrund hinaus – jede Person als eigene Mail.',
       'Weiter geht es erst, wenn im Dokument alles ausgefüllt ist. Dann wird der Hinweisbalken grün: „Alles ausgefüllt“.',
@@ -67,11 +78,11 @@
   // ── Anleitung (nur Bedienung) ───────────────────────────────
   const ANLEITUNG = [
     ['Ablauf', [
-      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname und Geburtsdatum eingeben, bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon können gleich dort getippt werden – sie stehen dann gut lesbar im Personaldatenblatt. Beim Telefon zuerst das Land (Flagge) wählen, die Nummer wird beim Tippen automatisch gruppiert.'],
+      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname, Geburtsdatum, E-Mail und Telefon eingeben (alles Pflicht), bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon stehen dann gut lesbar im Personaldatenblatt. Beim Telefon zuerst das Land (Flagge) wählen, die Nummer wird beim Tippen automatisch gruppiert.'],
       ['Praktikum', 'Bei „Ja“ meldet die App die Person nach dem Senden an die Volo-App (nur Name, Telefon und Datum). Das Volo-Team sieht sie dort als Interessent. Bei „Nein“ geht nichts an die Volo-App.'],
       ['Dokumente ausfüllen', 'Die Dokumente kommen nacheinander. Oben steht kurz, was im jeweiligen Dokument zu tun ist. Ist alles ausgefüllt, wird der Balken grün und mit „Weiter“ geht es zum nächsten. Vorher lässt sich nicht weiterblättern.'],
-      ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. „Jetzt senden“ schickt die Unterlagen und zeigt die Bestätigung.'],
-      ['Mehrere Personen hintereinander', '„Speichern – nächste Person“ auf der Prüfseite: Die App ist sofort wieder bereit, die Unterlagen gehen im Hintergrund hinaus – jede Person als eigene Mail. Was noch wartet, zeigt „Versand-Status“ auf der Startseite.'],
+      ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. Nach „Jetzt senden“ folgt noch das Foto, dann werden Unterlagen und Foto gesendet und die Bestätigung erscheint.'],
+      ['Mehrere Personen hintereinander', '„Speichern – nächste Person“ auf der Prüfseite: Die App ist sofort wieder bereit. Die Unterlagen warten am Tablet auf das Foto und gehen danach im Hintergrund hinaus – jede Person als eigene Mail. Auf der Startseite steht, bei wie vielen Personen das Foto noch fehlt.'],
       ['Nächste Person', 'Nach dem Senden oder Speichern ist die App wieder leer und bereit für die nächste Person.']]],
     ['Schreiben', [
       ['Stift und Finger', 'Mit dem Stift wird geschrieben, mit dem Finger geblättert.'],
@@ -94,8 +105,24 @@
     ['Prüfen und Senden', [
       ['Was fehlt', 'Fehlt noch etwas, steht es rot auf der Prüfseite. Antippen springt direkt zur Stelle.'],
       ['Senden', '„Jetzt senden“ und „Speichern – nächste Person“ gehen erst, wenn nichts mehr fehlt. Nach „Jetzt senden“ zeigt die App, wann gesendet wurde.'],
-      ['Speichern – nächste Person', 'Die Unterlagen werden fertig erstellt und am Tablet gespeichert, die App ist sofort frei. Gesendet wird im Hintergrund, jede Person als eigene Mail.'],
+      ['Speichern – nächste Person', 'Die Unterlagen werden fertig erstellt und am Tablet gespeichert, die App ist sofort frei. Sobald das Foto gemacht ist, wird im Hintergrund gesendet, jede Person als eigene Mail.'],
       ['Senden klappt nicht', 'Nichts geht verloren: Die Unterlagen bleiben am Tablet gespeichert und werden automatisch gesendet, sobald es wieder geht.']]],
+    ['Fotos', [
+      ['Warum ein Foto', 'Zu den Unterlagen gehört ein Porträtfoto im Hochformat. Gesendet wird erst, wenn das Foto da ist – Unterlagen und Foto gemeinsam in einer Mail.'],
+      ['Nach „Jetzt senden“', 'Es folgt gleich der Schritt „Foto“: „Foto jetzt machen“ oder „Später – Person wartet“.'],
+      ['Nach „Speichern – nächste Person“', 'Die Person wartet auf ihr Foto. Auf der Startseite erscheint ein gelber Hinweis, bei wie vielen Personen das Foto noch fehlt.'],
+      ['Fotos machen', 'Auf der Startseite „Fotos machen“ oder die Kachel „Fotos“ antippen und die Person in der Liste antippen. Die Kamera öffnet sich.'],
+      ['Richtig fotografieren', 'Kopf ins gestrichelte Oval, Schultern auf die Linie darunter. Gut ausgeleuchtet, ruhiger Hintergrund, Blick in die Kamera. Dann den weißen runden Auslöser antippen.'],
+      ['Nochmal oder Passt', 'Danach erscheint das Foto. „Nochmal“ macht ein neues, „Passt“ übernimmt es. Die Unterlagen gehen dann mit dem Foto hinaus.'],
+      ['Kamera wechseln', 'Der Knopf rechts neben dem Auslöser wechselt zwischen hinterer und vorderer Kamera.'],
+      ['Ohne Foto senden', 'Ist die Person schon gegangen: in der Fotoliste „Ohne Foto senden“. In der Mail steht dann „Foto fehlt – bitte nachreichen“.'],
+      ['Kamera geht nicht', 'In Chrome oben links neben der Adresse auf das Symbol tippen → Berechtigungen → Kamera erlauben. Sonst „Mit Kamera-App fotografieren“ verwenden.']]],
+    ['Steckbrief (Testmodus)', [
+      ['Was ist das', 'Nur solange der Testmodus läuft: Aus Name, Alter, Beruf, Wohnort und Foto entsteht ein freundlicher Steckbrief im Rotkreuz-Design, um neue Kolleginnen und Kollegen im Team vorzustellen.'],
+      ['Zusätzliche Angaben', 'Bei den Angaben kommen PLZ, Ort, Straße, Hausnummer und Beruf dazu. Die Adresse wird gedruckt ins Personaldatenblatt eingetragen – dort muss sie niemand mehr von Hand schreiben. Auf den Steckbrief kommt nur der Ort.'],
+      ['Zustimmung', 'Die Person entscheidet mit Ja oder Nein, ob ein Steckbrief mit Foto ans Team gehen darf. Bei Nein entsteht kein Steckbrief.'],
+      ['Freiwillig', 'Hobbys und „Darum bin ich dabei“ sind freiwillig. Bleiben sie leer, fällt der Abschnitt im Steckbrief weg.'],
+      ['Versand', 'Der Steckbrief geht als eigene Mail hinaus, sobald das Foto gemacht ist – getrennt von den Unterlagen. Bei „Ohne Foto senden“ kommt er ohne Foto.']]],
     ['Ohne Internet', [
       ['Weiterarbeiten', 'Ohne Internet kann ganz normal ausgefüllt werden. Oben im Kopf steht dann „offline“.'],
       ['Automatisch senden', 'Fertige Unterlagen warten am Tablet und gehen automatisch hinaus, sobald wieder Internet da ist.'],
@@ -111,7 +138,7 @@
       ['PIN vergessen', 'Nach drei falschen Versuchen kann das Tablet abgemeldet und mit einem neuen Einrichtungslink wieder eingerichtet werden. Wartende Unterlagen bleiben dabei erhalten.']]]
   ];
   const HILFE_KAPITEL = { start: 'Ablauf', neu: 'Ablauf', dokument: 'Schreiben', pruefen: 'Prüfen und Senden', fertig: 'Prüfen und Senden',
-    status: 'Ohne Internet', einstellungen: 'Für Betreuer', anleitung: 'Ablauf', versionen: 'Für Betreuer' };
+    status: 'Ohne Internet', einstellungen: 'Für Betreuer', anleitung: 'Ablauf', versionen: 'Für Betreuer', fotos: 'Fotos', foto: 'Fotos', kamera: 'Fotos' };
 
   const F = window.FORMULARE;
   const CFG = window.UNTERLAGEN_CONFIG || {};
@@ -133,7 +160,12 @@
     radierer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20H8.5l-4.2-4.3a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l5.4 5.4a1 1 0 0 1 0 1.4L12 20"/><path d="M18 13.3L11.7 7"/></svg>',
     undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
     speichern: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><circle cx="12" cy="15" r="2.5"/></svg>',
-    uhr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    uhr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    kamera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+    person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    wechseln: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><path d="M9 13.5a3 3 0 0 1 5.2-2"/><path d="M15 13.5a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v2h-2M9.5 17.5v-2h2"/></svg>',
+    kreuz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    nochmal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>'
   };
 
   const $app = document.getElementById('app');
@@ -296,7 +328,7 @@
     if (!navigator.onLine || !S.auth) return;
     let m = String((e && e.message) || e || '');
     [person || {}, (S.flow && S.flow.person) || {}].concat(S.queue.map((x) => x.person)).forEach((p) => {
-      [p.vor, p.nach, p.geb, p.email, p.tel].filter(Boolean).forEach((t) => { m = m.split(t).join('***'); });
+      [p.vor, p.nach, p.geb, p.email, p.tel, p.plz, p.ort, p.strasse, p.beruf].filter(Boolean).forEach((t) => { m = m.split(t).join('***'); });
     });
     api('fehler', { info: { bereich: bereich, meldung: m.slice(0, 500), version: APP_VERSION, geraet: navigator.userAgent.slice(0, 200) } }).catch(() => {});
   }
@@ -309,7 +341,7 @@
       const r = await api('liste');
       if (!r || !r.ok) throw new Error((r && (r.meldung || r.fehler)) || 'Liste nicht erhalten');
       S.test = !!r.test; S.testBis = r.testBis || 0;
-      const alt = S.vorlagen || { docs: [], bytes: {}, logo: null };
+      const alt = S.vorlagen || { docs: [], bytes: {}, logo: null, schriften: {} };
       const bytes = {};
       let neu = 0;
       for (const d of r.docs) {
@@ -324,8 +356,16 @@
         const f = await api('datei', { id: r.logo.id });
         if (f && f.ok) lg = { data: 'data:' + f.mime + ';base64,' + f.b64, geaendert: r.logo.geaendert };
       } else if (!r.logo) lg = null;
+      // Seit 2.6: Schriften aus dem Unterordner „Schriftart“ (für den Steckbrief), nur bei Änderung neu laden
+      const schriften = {};
+      for (const sc of (r.schriften || [])) {
+        const a = (alt.schriften || {})[sc.name];
+        if (a && a.geaendert === sc.geaendert) { schriften[sc.name] = a; continue; }
+        const f = await api('datei', { id: sc.id });
+        if (f && f.ok) { schriften[sc.name] = { bytes: b64zuBytes(f.b64), geaendert: sc.geaendert }; neu++; sbSchriften = null; }
+      }
       const geandert = neu > 0 || alt.docs.map((d) => d.id).join() !== r.docs.map((d) => d.id).join();
-      S.vorlagen = { docs: r.docs, bytes: bytes, logo: lg, stand: geandert || !alt.stand ? new Date().toISOString() : alt.stand };
+      S.vorlagen = { docs: r.docs, bytes: bytes, logo: lg, schriften: schriften, stand: geandert || !alt.stand ? new Date().toISOString() : alt.stand };
       await kvSchreiben('vorlagen', S.vorlagen);
       if (laut) toast(geandert ? 'Dokumente aktualisiert.' : 'Dokumente sind aktuell.');
       sanftRendern();
@@ -342,20 +382,27 @@
   }
   async function qNeu(e) { S.queue.push(e); await tx('queue', 'readwrite', (s) => s.put(e)); renderStatus(); }
   async function qWeg(id) { S.queue = S.queue.filter((e) => e.id !== id); await tx('queue', 'readwrite', (s) => s.delete(id)); renderStatus(); }
+  // Seit 2.5: Unterlagen mit „fotoWartet“ bleiben am Tablet, bis das Foto da ist (oder „Ohne Foto senden“)
+  const sendbar = (e) => !e.fotoWartet;
+  const fotoFehlt = () => S.queue.filter((e) => e.fotoWartet);
+  const versandOffen = () => S.queue.filter(sendbar).length;
+  async function qSpeichern(e) { await tx('queue', 'readwrite', (s) => s.put(e)); renderStatus(); }
   function senden() {
-    if (sendeP) return sendeP.then(() => (S.queue.length ? senden() : undefined));
+    if (sendeP) return sendeP.then(() => (S.queue.some(sendbar) ? senden() : undefined));
     sendeP = sendenLauf().finally(() => { sendeP = null; S.sendet = false; renderStatus(); sanftRendern(); });
     return sendeP;
   }
   async function sendenLauf() {
     if (!S.auth) return;
     for (const e of S.queue.slice()) {
+      if (!sendbar(e) || !S.queue.includes(e)) continue;
       if (!navigator.onLine) { e.fehler = 'kein Internet'; break; }
       S.sendet = true; renderStatus();
       try {
-        const r = await api('senden', { person: e.person, items: e.items, meta: { id: e.id, vorgang: e.vorgang, erfasst: e.erfasst, t: e.t } });
+        const r = await api('senden', { person: e.person, items: e.items, foto: e.foto ? { b64: e.foto.b64 } : null, steckbrief: e.steckbrief ? { b64: e.steckbrief.b64 } : null,
+          meta: { id: e.id, vorgang: e.vorgang, erfasst: e.erfasst, t: e.t, ohneFoto: !!e.ohneFoto } });
         if (!r || !r.ok) throw new Error((r && (r.meldung || r.fehler)) || 'Senden fehlgeschlagen');
-        S.gesendet.unshift({ wer: e.person.vor + ' ' + e.person.nach, um: uhr(), n: e.items.length });
+        S.gesendet.unshift({ wer: e.person.vor + ' ' + e.person.nach, um: uhr(), n: e.items.length, foto: !!e.foto, steckbrief: !!e.steckbrief });
         S.sendFehler = '';
         await qWeg(e.id);
       } catch (err) {
@@ -370,12 +417,13 @@
 
   // ── Status-Punkt im Kopf ────────────────────────────────────
   function statusInfo() {
-    const n = S.queue.length;
+    const n = versandOffen(), f = fotoFehlt().length;
     if (S.sendet) return ['#FFE08A', 'sendet …'];
     if (!navigator.onLine) return ['#D6D6D6', 'offline' + (n ? ' · ' + n + ' warten' : '')];
     if (S.gesperrt) return ['#FFB4B4', 'nicht freigeschaltet'];
     if (S.sendFehler && n) return ['#FFB4B4', 'Fehler beim Senden'];
     if (n) return ['#FFE08A', n + ' warten'];
+    if (f) return ['#FFE08A', f === 1 ? '1 Foto fehlt' : f + ' Fotos fehlen'];
     return ['#7CE38B', 'bereit'];
   }
   function statusHtml() { const s = statusInfo(); return '<i style="background:' + s[0] + '"></i>' + esc(s[1]); }
@@ -419,6 +467,7 @@
     switch (r) {
       case 'neu': h = seiteNeu(); break;
       case 'status': h = seiteStatus(); break;
+      case 'fotos': h = seiteFotos(); break;
       case 'einstellungen':
         if (S.entsperrtBis > Date.now()) { S.entsperrtBis = Date.now() + 10 * 60000; h = seiteEinstellungen(); }
         else { history.replaceState(null, '', '#/start'); h = seiteStart(); S.modal = { typ: 'pin', zweck: 'einstellungen' }; zeigeModal(); }
@@ -455,9 +504,13 @@
   }
 
   function seiteStart() {
-    const n = S.queue.length, v = S.vorlagen, t = texte();
+    const n = versandOffen(), f = fotoFehlt().length, v = S.vorlagen, t = texte();
     let h = kopf('Unterlagen', 'RK Seiersberg' + (S.test ? ' · Testmodus' : ''), { hilfe: 'start' }) + '<main class="inhalt">';
     if (S.gesperrt) h += '<div class="karte rot"><div class="fett">Dieses Tablet ist nicht mehr freigeschaltet.</div><div>Bitte beim Betreuer einen neuen Einrichtungslink holen. Wartende Unterlagen bleiben gespeichert.</div></div>';
+    if (f) h += '<div class="karte foto-hinweis" id="foto-hinweis"><div class="zeile oben">' + ICON.kamera + '<div class="wachsen"><div class="fett">' +
+      (f === 1 ? 'Bei 1 Person fehlt noch das Foto' : 'Bei ' + f + ' Personen fehlt noch das Foto') + '</div>' +
+      '<div class="klein">Die Unterlagen warten am Tablet und werden erst mit Foto gesendet.</div></div></div>' +
+      '<a class="knopf haupt" href="#/fotos">' + ICON.kamera + 'Fotos machen</a></div>';
     if (S.entwurf) {
       h += '<div class="karte gelb"><div class="fett">Unterbrochenes Erstgespräch</div><div>' + esc(S.entwurf.person.vor + ' ' + S.entwurf.person.nach) +
         ', begonnen um ' + uhr(S.entwurf.start) + ' Uhr. Das bisher Geschriebene ist noch da.</div>' +
@@ -468,9 +521,11 @@
     h += '<div class="kacheln">' +
       '<button class="kachel haupt" data-act="neu">' + ICON.dokument + '<div><b>Neues Erstgespräch</b><br><span>' +
         (v ? v.docs.length + ' Dokumente ausfüllen, prüfen und senden' : 'Dokumente fehlen noch') + '</span></div></button>' +
+      '<a class="kachel" href="#/fotos" id="kachel-fotos">' + ICON.kamera + (f ? '<span class="badge">' + f + '</span>' : '') +
+        '<div><b>Fotos</b><br><span>' + (f ? (f === 1 ? '1 Foto fehlt' : f + ' Fotos fehlen') : 'Alle Fotos da') + '</span></div></a>' +
       '<a class="kachel" href="#/status">' + ICON.senden + (n ? '<span class="badge">' + n + '</span>' : '') +
-        '<div><b>Versand-Status</b><br><span>' + (n ? n + (n === 1 ? ' Unterlage wartet' : ' Unterlagen warten') : 'Alles gesendet') + '</span></div></a>' +
-      '<button class="kachel" data-act="einstellungen">' + ICON.zahnrad + '<div><b>Einstellungen</b><br><span>Nur für Betreuer</span></div></button></div>';
+        '<div><b>Versand-Status</b><br><span>' + (n ? n + (n === 1 ? ' Unterlage wartet' : ' Unterlagen warten') : f ? f + ' warten auf Foto' : 'Alles gesendet') + '</span></div></a>' +
+      '<button class="kachel quer" data-act="einstellungen">' + ICON.zahnrad + '<div><b>Einstellungen</b><br><span>Nur für Betreuer</span></div></button></div>';
     if (!v) h += '<div class="karte gelb"><div class="fett">Die Dokumente sind noch nicht am Tablet.</div><div class="klein">Dafür wird einmal Internet benötigt.</div>' +
       '<button class="knopf" data-act="vorlagen-laden">Jetzt laden</button></div>';
     h += '<div class="klein fussnote">Version ' + APP_VERSION + (v ? ' · Dokumente vom ' + datum(v.stand) : '') + '</div></main>';
@@ -489,10 +544,12 @@
       '<div class="felder2"><label class="feld">Vorname<input name="vor" autocapitalize="words"></label><label class="feld">Nachname<input name="nach" autocapitalize="words"></label></div>' +
       '<label class="feld">Geburtsdatum<input name="geb" inputmode="numeric" placeholder="TT.MM.JJJJ" data-datum></label>' +
       '<div id="neu-hinweis"></div>' +
-      '<label class="feld">E-Mail <span class="klein">(optional, gut lesbar)</span><input name="email" type="email" inputmode="email" autocapitalize="off" autocomplete="off"></label>' +
-      telefonFeld('', 'Telefon privat <span class="klein">(optional)</span>') +
-      '<div class="klein">Getippte Angaben werden gedruckt ins Personaldatenblatt eingetragen. Leer lassen = dort mit Stift schreiben.</div>' +
+      (zusatzAn() ? adresseFelder({}) : '') +
+      '<label class="feld">E-Mail<input name="email" type="email" inputmode="email" autocapitalize="off" autocomplete="off"></label>' +
+      telefonFeld('', 'Telefon privat') +
+      '<div class="klein">E-Mail und Telefon werden gut lesbar ins Personaldatenblatt gedruckt.</div>' +
       praktikumFeld('') +
+      (zusatzAn() ? steckbriefFelder({}) : '') +
       '<p class="fehlertext" id="neu-fehler"></p>' +
       '<button class="knopf haupt breit" type="submit">Starten</button></form>';
     if (v) {
@@ -503,22 +560,41 @@
   }
 
   function seiteStatus() {
-    const n = S.queue.length;
+    const n = versandOffen(), f = fotoFehlt().length;
     let h = kopf('Versand-Status', statusInfo()[1], { zurueck: '#/start', hilfe: 'status' }) + '<main class="inhalt">' +
       '<div class="karte"><div class="zeile"><div class="wachsen"><div class="fett">' + (navigator.onLine ? 'Internet verbunden' : 'Kein Internet') + '</div>' +
-      '<div class="klein">' + (n ? (n === 1 ? '1 Unterlage wartet' : n + ' Unterlagen warten') + ' auf Versand' : 'Alles gesendet') + (S.sendet ? ' · wird gerade gesendet …' : '') + '</div></div>' +
+      '<div class="klein">' + (n ? (n === 1 ? '1 Unterlage wartet' : n + ' Unterlagen warten') + ' auf Versand' : 'Nichts zu senden') + (f ? ' · ' + f + ' warten auf Foto' : '') + (S.sendet ? ' · wird gerade gesendet …' : '') + '</div></div>' +
       '<button class="knopf klein-k" data-act="jetzt-senden"' + (n && navigator.onLine ? '' : ' disabled') + '>Jetzt senden</button></div></div>';
-    h += '<div class="abschnitt">Wartet auf Versand</div>';
-    if (!n) h += '<div class="leer">Nichts offen.</div>';
+    h += '<div class="abschnitt">Wartet am Tablet</div>';
+    if (!S.queue.length) h += '<div class="leer">Nichts offen.</div>';
     S.queue.forEach((e) => {
       h += '<div class="karte eintrag"><div class="doku-icon">' + e.items.length + '</div><div class="wachsen"><div class="fett">' + esc(e.person.vor + ' ' + e.person.nach) + '</div>' +
-        '<div class="klein">Erfasst ' + esc(e.erfasst) + ' · ' + e.items.length + ' Dokumente</div>' +
+        '<div class="klein">Erfasst ' + esc(e.erfasst) + ' · ' + e.items.length + ' Dokumente' + (e.foto ? ' + Foto' : e.ohneFoto ? ' · ohne Foto' : '') + (e.steckbrief ? ' · Steckbrief' : '') + '</div>' +
+        (e.fotoWartet ? '<div>' + pill('due', 'wartet auf Foto') + '</div>' : '') +
         (e.versuche ? '<div class="klein" style="color:var(--rot-text)">Versuche: ' + e.versuche + (e.fehler ? ' – ' + esc(e.fehler) : '') + '</div>' : '') +
-        '</div><button class="knopf klein-k" data-act="verwerfen" data-id="' + esc(e.id) + '">Verwerfen</button></div>';
+        '</div>' + (e.fotoWartet ? '<button class="knopf klein-k" data-act="foto" data-id="' + esc(e.id) + '">' + ICON.kamera + 'Foto</button>' : '') +
+        '<button class="knopf klein-k" data-act="verwerfen" data-id="' + esc(e.id) + '">Verwerfen</button></div>';
     });
     h += '<div class="abschnitt">Gesendet seit dem Öffnen der App</div>';
     if (!S.gesendet.length) h += '<div class="leer">Noch nichts.</div>';
-    S.gesendet.forEach((x) => { h += '<div class="karte eintrag"><div class="doku-icon ok">' + ICON.haken.replace('<svg', '<svg style="width:1.2rem;height:1.2rem"') + '</div><div class="wachsen"><div class="fett">' + esc(x.wer) + '</div><div class="klein">' + esc(x.um) + ' Uhr · ' + x.n + ' Dokumente</div></div></div>'; });
+    S.gesendet.forEach((x) => { h += '<div class="karte eintrag"><div class="doku-icon ok">' + ICON.haken.replace('<svg', '<svg style="width:1.2rem;height:1.2rem"') + '</div><div class="wachsen"><div class="fett">' + esc(x.wer) + '</div><div class="klein">' + esc(x.um) + ' Uhr · ' + x.n + ' Dokumente' + (x.foto ? ' + Foto' : '') + (x.steckbrief ? ' · Steckbrief' : '') + '</div></div></div>'; });
+    return h + '</main>';
+  }
+
+  // Fotoliste: alle Personen, deren Unterlagen noch auf das Foto warten
+  function seiteFotos() {
+    const liste = fotoFehlt(), f = liste.length;
+    let h = kopf('Fotos', f ? (f === 1 ? '1 Foto fehlt' : f + ' Fotos fehlen') : 'Alle Fotos da', { zurueck: '#/start', hilfe: 'fotos' }) + '<main class="inhalt">';
+    if (!f) return h + '<div class="karte foto-schritt"><div class="foto-platz gross">' + ICON.haken + '</div><div class="gross">Kein Foto offen</div>' +
+      '<div class="klein">Alle Unterlagen haben ihr Foto oder sind schon gesendet.</div><a class="knopf haupt breit" href="#/start">Zur Startseite</a></div></main>';
+    h += '<div class="klein">Person antippen, dann das Foto machen. Danach gehen Unterlagen und Foto gemeinsam hinaus.</div>';
+    liste.forEach((e) => {
+      h += '<div class="karte"><button class="person-zeile" data-act="foto" data-id="' + esc(e.id) + '"><span class="foto-platz">' + ICON.person + '</span>' +
+        '<span class="wachsen"><span class="fett" style="display:block">' + esc(e.person.vor + ' ' + e.person.nach) + '</span>' +
+        '<span class="klein" style="display:block">Unterlagen fertig · erfasst ' + esc(e.erfasst) + '</span>' +
+        '<span style="display:block;margin-top:0.3rem">' + pill('due', 'Foto fehlt') + '</span></span><span class="pfeil" aria-hidden="true">›</span></button>' +
+        '<button class="knopf klein-k leise" data-act="ohne-foto" data-id="' + esc(e.id) + '">' + ICON.senden + 'Ohne Foto senden</button></div>';
+    });
     return h + '</main>';
   }
 
@@ -621,9 +697,11 @@
         return fenster('Angaben ändern', '<form data-form="angaben" style="display:flex;flex-direction:column;gap:0.75rem" novalidate>' +
           '<div class="felder2"><label class="feld">Vorname<input name="vor" value="' + esc(p.vor) + '"></label><label class="feld">Nachname<input name="nach" value="' + esc(p.nach) + '"></label></div>' +
           '<label class="feld">Geburtsdatum<input name="geb" inputmode="numeric" placeholder="TT.MM.JJJJ" data-datum value="' + esc(p.geb) + '"></label>' +
-          '<label class="feld">E-Mail (optional)<input name="email" type="email" inputmode="email" autocapitalize="off" value="' + esc(p.email || '') + '"></label>' +
-          telefonFeld(p.tel || '', 'Telefon privat (optional)') +
+          (zusatzAn(p) ? adresseFelder(p) : '') +
+          '<label class="feld">E-Mail<input name="email" type="email" inputmode="email" autocapitalize="off" value="' + esc(p.email || '') + '"></label>' +
+          telefonFeld(p.tel || '', 'Telefon privat') +
           praktikumFeld(p.praktikum === true ? 'ja' : p.praktikum === false ? 'nein' : '') +
+          (zusatzAn(p) ? steckbriefFelder(p) : '') +
           '<p class="fehlertext" id="angaben-fehler"></p><button class="knopf haupt breit" type="submit">Speichern</button></form>' +
           (S.flow.ansicht === 'dokument' ? '<button class="dezent" data-act="neubeginnen">Erstgespräch abbrechen</button>' : ''));
       }
@@ -656,7 +734,7 @@
       '<div class="knopfreihe">' + (S.flow ? '' : '<a class="knopf" href="#/anleitung" data-act="fenster-zu-link">Ganze Anleitung</a>') + '<button class="knopf haupt" data-act="fenster-zu">Schließen</button></div>' +
       '<div class="klein" style="text-align:center">Version ' + APP_VERSION + '</div>';
   }
-  function frage(titelText, text, ja, fn) { S.modal = { typ: 'frage', titel: titelText, text: text, ja: ja }; S.frageFn = fn; zeigeModal(); }
+  function frage(titelText, text, ja, fn, gefahr) { S.modal = { typ: 'frage', titel: titelText, text: text, ja: ja, gefahr: gefahr }; S.frageFn = fn; zeigeModal(); }
 
   // ── Betreuer-PIN ────────────────────────────────────────────
   function pinFeld() {
@@ -726,7 +804,7 @@
       render();
       toast('Tablet eingerichtet.');
       await vorlagenAktualisieren(true);
-      if (S.queue.length) senden();
+      if (versandOffen()) senden();
     } catch (e) {
       S.einrichten = false; S.pinErst = null;
       S.pinMeldung = navigator.onLine ? (e.message || String(e)) : 'Für die Einrichtung wird Internet benötigt.';
@@ -757,12 +835,14 @@
     const fl = S.flow;
     if (fl.ansicht === 'pruefen') pruefenZeigen();
     else if (fl.ansicht === 'fertig') { $app.innerHTML = fertigHtml(); }
+    else if (fl.ansicht === 'foto') { $app.innerHTML = '<div class="seite">' + fotoSchrittHtml() + '</div>'; }
+    else if (fl.ansicht === 'sendet') { $app.innerHTML = sendetHtml(); }
     else if (!document.getElementById('d-seiten')) go(fl.idx);
   }
   function wert(f) {
     const fl = S.flow, p = fl.person;
     return { vor: p.vor, nach: p.nach, name: p.vor + ' ' + p.nach, geb: p.geb, ort: F.ORT + ', ' + datum(fl.start),
-      hauptdienststelle: fl.vorbelegung.hauptdienststelle, eintritt: fl.vorbelegung.eintritt, email: p.email, tel: p.tel }[f] || '';
+      hauptdienststelle: fl.vorbelegung.hauptdienststelle, eintritt: fl.vorbelegung.eintritt, email: p.email, tel: p.tel, plz: p.plz, wohnort: p.ort, strasse: p.strasse, hausnr: p.hausnr }[f] || '';
   }
   function eintraegeFuer(name, pi) {
     const g = F.EINTRAEGE.find((x) => x.re.test(name));
@@ -844,6 +924,7 @@
   const hatTinte = (i) => { const s = S.flow.store[i]; return !!s && s.strokes.some((a) => a && a.length); };
   function probleme() {
     const out = [];
+    if (S.flow.person.zusatz && typeof S.flow.person.steckbrief !== 'boolean') out.push({ angaben: true, text: 'Angaben: Steckbrief ans Team – Ja oder Nein antippen' });
     if (typeof S.flow.person.praktikum !== 'boolean') out.push({ angaben: true, text: 'Angaben: Praktikum (Volontariat) – Ja oder Nein antippen' });
     S.flow.docs.forEach((d, i) => {
       const t = titel(d.name), cs = pruefeDok(i);
@@ -1272,34 +1353,29 @@
       const vermerk = { text: 'Elektronisch ausgefüllt am ' + heute() + ' um ' + uhr() + ' Uhr · Vorgang ' + vorgang + ' · Unterlagen-App RK Seiersberg', vorgang: vorgang, zeit: new Date() };
       const items = [];
       for (let i = 0; i < fl.docs.length; i++) items.push({ title: fl.docs[i].name.replace(/\.pdf$/i, ''), b64: await pdfBauen(i, vermerk) });
-      const e = { id: fl.id, vorgang: vorgang, t: Date.now(), erfasst: erfasst, person: Object.assign({ minderjaehrig: minderjaehrig(fl.person) }, fl.person), items: items, versuche: 0, fehler: '' };
+      // Seit 2.5: wartet am Tablet auf das Foto, gesendet wird erst danach
+      const e = { id: fl.id, vorgang: vorgang, t: Date.now(), erfasst: erfasst, person: Object.assign({ minderjaehrig: minderjaehrig(fl.person) }, fl.person), items: items, versuche: 0, fehler: '',
+        fotoWartet: true, foto: null, ohneFoto: false };
       await qNeu(e);
       await kvLoeschen('entwurf'); S.entwurf = null;
       if (speichern) {
         const wer = fl.person.vor + ' ' + fl.person.nach;
         zuruecksetzen();
-        toast('Gespeichert: ' + wer + '. Wird im Hintergrund gesendet.');
-        if (navigator.onLine) setTimeout(() => senden(), 300);
+        toast('Gespeichert: ' + wer + '. Das Foto fehlt noch – „Fotos machen“ auf der Startseite.');
         return;
       }
-      if (knopf) knopf.textContent = 'Sende …';
-      await senden();
-      const gesendet = !S.queue.some((x) => x.id === e.id);
-      fl.ansicht = 'fertig'; fl.ergebnis = { gesendet: gesendet, uhr: uhr(), n: items.length };
-      wachHalten(false);
-      $app.innerHTML = fertigHtml(); window.scrollTo(0, 0);
-      clearTimeout(S.fertigTimer);
-      S.fertigTimer = setTimeout(zuruecksetzen, gesendet ? 12000 : 20000);
+      fl.ansicht = 'foto'; fl.eintrag = e.id;
+      $app.innerHTML = '<div class="seite">' + fotoSchrittHtml() + '</div>'; window.scrollTo(0, 0);
     } catch (err) {
       toast('Fehler beim Erstellen der Dokumente: ' + (err.message || err)); melden('Erstellen', err);
       if (S.flow && S.flow.ansicht === 'pruefen') pruefenZeigen(); else knoepfe.forEach((k) => { k.disabled = false; });
     } finally { ED.lock = false; }
   }
   function fertigHtml() {
-    const r = S.flow.ergebnis, t = texte();
+    const r = S.flow.ergebnis, t = texte(), was = r.n + ' Dokumente' + (r.foto ? ' + Foto' : '');
     return '<div class="anmelden">' + (r.gesendet
-      ? '<div class="fertig-zeichen gruen">' + ICON.haken + '</div><h1>Gesendet</h1><div class="fertig-zeit">um ' + r.uhr + ' Uhr · ' + r.n + ' Dokumente</div>'
-      : '<div class="fertig-zeichen gelb">' + ICON.uhr + '</div><h1>Gespeichert – noch nicht gesendet</h1><div class="fertig-zeit">erfasst um ' + r.uhr + ' Uhr · ' + r.n + ' Dokumente</div>' +
+      ? '<div class="fertig-zeichen gruen">' + ICON.haken + '</div><h1>Gesendet</h1><div class="fertig-zeit">um ' + r.uhr + ' Uhr · ' + was + '</div>'
+      : '<div class="fertig-zeichen gelb">' + ICON.uhr + '</div><h1>Gespeichert – noch nicht gesendet</h1><div class="fertig-zeit">erfasst um ' + r.uhr + ' Uhr · ' + was + '</div>' +
         '<p>Gerade ist kein Internet verfügbar. Die Unterlagen bleiben am Tablet und werden automatisch gesendet, sobald wieder Internet da ist.</p>') +
       '<p class="gross" style="font-weight:600">' + esc(t.abschluss) + '</p>' +
       '<button class="knopf haupt breit" style="max-width:24rem" data-act="fertig">Fertig – zur Startseite</button>' +
@@ -1315,11 +1391,323 @@
     if (navigator.onLine) vorlagenAktualisieren(false);
   }
 
+  // ── Fotos (seit 2.5): Porträt im Hochformat 3:4, höchstens 3 MB ──
+  const FOTO_H = 1600, FOTO_MAX = 3 * 1024 * 1024;
+  const K = { id: null, quelle: null, facing: 'environment', stream: null, bild: null, fehler: '' };
+  const kameraOffen = () => !!document.getElementById('kamera');
+
+  // Foto-Schritt nach „Jetzt senden“
+  function fotoSchrittHtml() {
+    const p = S.flow.person;
+    return kopf('Foto', p.vor + ' ' + p.nach, { hilfe: 'foto' }) + '<main class="inhalt">' +
+      '<div class="karte foto-schritt"><div class="foto-platz gross">' + ICON.person + '</div>' +
+      '<div class="gross">Noch ein Foto von ' + esc(p.vor + ' ' + p.nach) + '</div>' +
+      '<div class="klein">Hochformat, gut ausgeleuchtet, Blick in die Kamera. Das Foto wird gemeinsam mit den Unterlagen gesendet.</div></div>' +
+      '<div class="knopfspalte"><button class="knopf haupt breit" data-act="foto-jetzt">' + ICON.kamera + 'Foto jetzt machen</button>' +
+      '<button class="knopf breit leise" data-act="foto-spaeter">' + ICON.uhr + 'Später – Person wartet</button></div>' +
+      '<div class="klein" style="text-align:center">Die Unterlagen sind am Tablet gespeichert. Ohne Foto werden sie nicht gesendet.</div></main>';
+  }
+  function sendetHtml() {
+    return '<div class="anmelden"><div class="fertig-zeichen gelb">' + ICON.senden + '</div><h1>Wird gesendet …</h1><p>Unterlagen und Foto gehen gerade hinaus.</p></div>';
+  }
+  // Umriss im Sucher: Kopf-Oval und Schultern gestrichelt, Ecken als Rahmen
+  function umrissSvg() {
+    return '<svg class="umriss" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">' +
+      '<g fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="13 9" stroke-linecap="round"><ellipse cx="150" cy="166" rx="70" ry="92"/>' +
+      '<path d="M26 400 Q32 286 150 270 Q268 286 274 400"/></g>' +
+      '<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M12 42V12H42M258 12H288V42M12 358V388H42M258 388H288V358"/></g></svg>';
+  }
+  function kameraHtml() {
+    const e = S.queue.find((x) => x.id === K.id), wer = e ? e.person.vor + ' ' + e.person.nach : '';
+    let h = '<div class="kamera-kopf"><div class="k-titel">Foto: ' + esc(wer) + '</div>' +
+      '<button class="knopf-rund" data-act="hilfe" data-bereich="kamera" aria-label="Hilfe">?</button></div><div class="sucher" id="k-sucher">';
+    if (K.bild) {
+      h += '<div class="sucher-rahmen" id="k-rahmen"><img id="k-bild" src="' + K.bild.url + '" alt="Foto von ' + esc(wer) + '"></div>' +
+        '<div class="sucher-tipp" id="k-tipp">Passt das Foto? Gesicht gut erkennbar, nicht verwackelt.</div></div>' +
+        '<div class="kamera-fuss"><button class="knopf" data-act="foto-nochmal">' + ICON.nochmal + 'Nochmal</button>' +
+        '<button class="knopf haupt" data-act="foto-passt">' + ICON.haken + 'Passt</button></div>';
+    } else if (K.fehler) {
+      h += '<div class="kamera-fehler"><div class="fett">Die Kamera lässt sich nicht öffnen.</div><div>' + esc(K.fehler) + '</div>' +
+        '<div>In Chrome links neben der Adresse auf das Symbol tippen → Berechtigungen → Kamera erlauben. Oder die Kamera-App verwenden:</div>' +
+        '<label class="knopf haupt">' + ICON.kamera + 'Mit Kamera-App fotografieren<input type="file" accept="image/*" capture="environment" id="k-datei" hidden></label>' +
+        '<button class="knopf" data-act="kamera-neu">Nochmal versuchen</button></div></div>' +
+        '<div class="kamera-fuss"><button class="knopf" data-act="kamera-zu">' + ICON.kreuz + 'Abbrechen</button></div>';
+    } else {
+      h += '<div class="sucher-rahmen" id="k-rahmen"><video id="k-video" autoplay playsinline muted' + (K.facing === 'user' ? ' class="spiegel"' : '') + '></video>' + umrissSvg() + '</div>' +
+        '<div class="sucher-tipp" id="k-tipp">Kopf ins Oval, Schultern auf die Linie</div></div>' +
+        '<div class="kamera-fuss"><button class="knopf-rund" data-act="kamera-zu" aria-label="Abbrechen">' + ICON.kreuz + '</button>' +
+        '<button class="ausloeser" data-act="ausloesen" id="k-ausl" aria-label="Foto machen" disabled></button>' +
+        '<button class="knopf-rund" data-act="kamera-wechseln" aria-label="Kamera wechseln">' + ICON.wechseln + '</button></div>';
+    }
+    return h;
+  }
+  // Rahmen 3:4 so groß wie möglich in den Sucher einpassen
+  function rahmenEinpassen() {
+    const s = document.getElementById('k-sucher'), r = document.getElementById('k-rahmen'), t = document.getElementById('k-tipp');
+    if (!s || !r) return;
+    const bw = s.clientWidth - 16, bh = s.clientHeight - (t ? t.offsetHeight + 14 : 0) - 8;
+    const w = Math.max(120, Math.floor(Math.min(bw, bh * 0.75)));
+    r.style.width = w + 'px'; r.style.height = Math.round(w * 4 / 3) + 'px';
+  }
+  function kameraStopp() {
+    if (K.stream) { K.stream.getTracks().forEach((t) => t.stop()); K.stream = null; }
+  }
+  function kameraZeichnen() {
+    let el = document.getElementById('kamera');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'kamera'; el.className = 'kamera';
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Kamera');
+      document.body.appendChild(el); document.body.style.overflow = 'hidden';
+    }
+    el.innerHTML = kameraHtml();
+    rahmenEinpassen();
+  }
+  async function kameraOeffnen(id, quelle) {
+    if (!S.queue.some((x) => x.id === id && x.fotoWartet)) { hinweis('Diese Person wartet nicht mehr auf ein Foto.'); render(); return; }
+    K.id = id; K.quelle = quelle; K.bild = null; K.fehler = '';
+    await kameraStarten();
+  }
+  async function kameraStarten() {
+    kameraStopp(); K.bild = null; K.fehler = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) K.fehler = 'Dieser Browser erlaubt keinen Zugriff auf die Kamera.';
+    kameraZeichnen();
+    if (K.fehler) return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+        video: { facingMode: { ideal: K.facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } });
+      const v = document.getElementById('k-video');
+      if (!v || !kameraOffen()) { stream.getTracks().forEach((t) => t.stop()); return; }
+      K.stream = stream; v.srcObject = stream;
+      v.onloadedmetadata = () => { const b = document.getElementById('k-ausl'); if (b) b.disabled = false; };
+      await v.play().catch(() => {});
+    } catch (err) {
+      K.fehler = err && err.name === 'NotAllowedError' ? 'Der Zugriff auf die Kamera wurde nicht erlaubt.' : 'Keine Kamera gefunden oder sie ist gerade belegt.';
+      kameraZeichnen();
+    }
+  }
+  function kameraZu() {
+    kameraStopp();
+    const el = document.getElementById('kamera'); if (el) el.remove();
+    document.body.style.overflow = '';
+    K.bild = null; K.fehler = '';
+  }
+  // Ausschnitt 3:4 aus der Mitte (wie im Sucher), JPG höchstens 3 MB
+  function fotoAusBild(q, qw, qh) {
+    let sw = qw, sh = qw * 4 / 3;
+    if (sh > qh) { sh = qh; sw = qh * 3 / 4; }
+    const sx = (qw - sw) / 2, sy = (qh - sh) / 2;
+    let h = Math.min(FOTO_H, Math.round(sh)), w = Math.round(h * 3 / 4);
+    for (let runde = 0; runde < 6; runde++) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+      x.drawImage(q, sx, sy, sw, sh, 0, 0, w, h);
+      for (const qual of [0.88, 0.8, 0.7, 0.6]) {
+        const url = c.toDataURL('image/jpeg', qual), b64 = url.slice(url.indexOf(',') + 1), groesse = Math.floor(b64.length * 3 / 4);
+        if (groesse <= FOTO_MAX) return { url: url, b64: b64, w: w, h: h, groesse: groesse };
+      }
+      w = Math.round(w * 0.8); h = Math.round(h * 0.8);
+    }
+    throw new Error('Foto zu groß');
+  }
+  function ausloesen() {
+    const v = document.getElementById('k-video');
+    if (!v || !v.videoWidth) { hinweis('Die Kamera ist noch nicht bereit.'); return; }
+    try { K.bild = fotoAusBild(v, v.videoWidth, v.videoHeight); } catch (e) { hinweis('Das Foto konnte nicht erstellt werden.'); return; }
+    kameraStopp(); kameraZeichnen();
+  }
+  // Ersatzweg: Foto aus der Kamera-App des Tablets
+  function fotoAusDatei(datei) {
+    if (!datei) return;
+    const url = URL.createObjectURL(datei), img = new Image();
+    img.onload = () => {
+      try { K.bild = fotoAusBild(img, img.naturalWidth, img.naturalHeight); K.fehler = ''; kameraZeichnen(); }
+      catch (e) { hinweis('Das Foto konnte nicht verarbeitet werden.'); }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); hinweis('Das Foto konnte nicht geöffnet werden.'); };
+    img.src = url;
+  }
+  async function fotoUebernehmen() {
+    const e = S.queue.find((x) => x.id === K.id);
+    if (!e || !K.bild) { kameraZu(); render(); return; }
+    e.foto = { b64: K.bild.b64, w: K.bild.w, h: K.bild.h, groesse: K.bild.groesse, um: Date.now() };
+    e.fotoWartet = false; e.ohneFoto = false;
+    await steckbriefAnhaengen(e);
+    await qSpeichern(e);
+    const quelle = K.quelle, wer = e.person.vor + ' ' + e.person.nach;
+    kameraZu();
+    if (quelle === 'jetzt' && S.flow && S.flow.eintrag === e.id) { await nachFotoSenden(e); return; }
+    toast('Foto gespeichert: ' + wer + '. Wird mit den Unterlagen gesendet.');
+    if (route() === 'fotos' && !fotoFehlt().length) history.replaceState(null, '', location.pathname + '#/start');
+    render();
+    if (navigator.onLine) senden();
+  }
+  // „Jetzt senden“ mit Foto: senden und Bestätigung zeigen
+  async function nachFotoSenden(e) {
+    const fl = S.flow;
+    fl.ansicht = 'sendet'; $app.innerHTML = sendetHtml();
+    await senden();
+    if (S.flow !== fl) return;
+    const gesendet = !S.queue.some((x) => x.id === e.id);
+    fl.ansicht = 'fertig'; fl.ergebnis = { gesendet: gesendet, uhr: uhr(), n: e.items.length, foto: true };
+    wachHalten(false);
+    $app.innerHTML = fertigHtml(); window.scrollTo(0, 0);
+    clearTimeout(S.fertigTimer);
+    S.fertigTimer = setTimeout(zuruecksetzen, gesendet ? 12000 : 20000);
+  }
+  window.addEventListener('resize', () => { if (kameraOffen()) rahmenEinpassen(); });
+  document.addEventListener('change', (e) => { if (e.target.id === 'k-datei') fotoAusDatei(e.target.files && e.target.files[0]); });
+
+  // ── Steckbrief für das Team (seit 2.6, vorerst nur im Testmodus) ──
+  // Zusatzfelder erscheinen im Testmodus (und beim Ändern einer Person, die sie schon hat)
+  const zusatzAn = (p) => !!(S.test || (p && p.zusatz));
+  function adresseFelder(p) {
+    const w = (k) => esc(p[k] || '');
+    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Adresse und Beruf ' + pill('due', 'Testmodus') + '</div>' +
+      '<div class="felder-adr"><label class="feld">PLZ<input name="plz" inputmode="numeric" maxlength="5" autocomplete="off" value="' + w('plz') + '"></label>' +
+      '<label class="feld">Ort<input name="ort" autocapitalize="words" autocomplete="off" value="' + w('ort') + '"></label></div>' +
+      '<div class="felder-adr zwei"><label class="feld">Straße<input name="strasse" autocapitalize="words" autocomplete="off" value="' + w('strasse') + '"></label>' +
+      '<label class="feld">Haus-Nr.<input name="hausnr" maxlength="12" autocomplete="off" value="' + w('hausnr') + '"></label></div>' +
+      '<label class="feld">Beruf<input name="beruf" maxlength="60" autocapitalize="sentences" autocomplete="off" placeholder="Schülerin, Tischler, Pflegerin …" value="' + w('beruf') + '"></label>' +
+      '<div class="klein">Die Adresse wird gedruckt ins Personaldatenblatt eingetragen. Auf den Steckbrief kommt nur der Ort.</div></div>';
+  }
+  function steckbriefFelder(p) {
+    const k = (v, t) => '<label class="wahlknopf ' + v + '"><input type="radio" name="steckbrief" value="' + v + '"' +
+      ((p.steckbrief === true && v === 'ja') || (p.steckbrief === false && v === 'nein') ? ' checked' : '') + '><span>' + t + '</span></label>';
+    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Steckbrief für das Team ' + pill('due', 'Testmodus') + '</div>' +
+      '<fieldset class="feld wahlfeld sb-wahl"><legend>Darf ein Steckbrief mit Foto ans Team gehen?</legend><div class="wahl2">' + k('ja', 'Ja') + k('nein', 'Nein') + '</div></fieldset>' +
+      '<div class="klein">Name, Alter, Beruf, Wohnort und Foto – damit dich die Kolleginnen und Kollegen kennenlernen. Keine Adresse.</div>' +
+      '<label class="feld">Hobbys <span class="klein">(freiwillig)</span><input name="hobbys" maxlength="80" autocomplete="off" value="' + esc(p.hobbys || '') + '"></label>' +
+      '<label class="feld">Darum bin ich dabei <span class="klein">(freiwillig, ein Satz)</span><input name="warum" maxlength="120" autocomplete="off" value="' + esc(p.warum || '') + '"></label></div>';
+  }
+
+  // Textbausteine: Auswahl je Person fest (aus der Vorgangsnummer), damit nicht jeder Steckbrief gleich klingt.
+  // Ohne er/sie – nur mit dem Vornamen. **…** = fett.
+  const SB_TEXT = {
+    gruss: ['Herzlich willkommen, {v}!', 'Schön, dass du da bist, {v}!', 'Willkommen im Team, {v}!', 'Servus und willkommen, {v}!', 'Neu bei uns: {v}!'],
+    ja: ['{v} verstärkt ab {m} unsere Ortsstelle Seiersberg und startet mit dem **Volontariat** – dem Einstieg in den Rettungsdienst.',
+      'Ab {m} ist {v} neu in unserer Ortsstelle Seiersberg und beginnt das **Volontariat**, um bald selbst im Rettungsdienst mitzufahren.',
+      'Neu an Bord: {v} startet ab {m} das **Volontariat** bei uns in Seiersberg und lernt den Rettungsdienst von Grund auf kennen.',
+      'Seit {m} gehört {v} zu unserer Ortsstelle Seiersberg – der erste Schritt ist das **Volontariat** im Rettungsdienst.'],
+    nein: ['Ab {m} ist {v} Teil unseres **Freiwilligen-Teams** in der Ortsstelle Seiersberg.',
+      '{v} unterstützt ab {m} unsere Ortsstelle Seiersberg als Teil des **Freiwilligen-Teams**.',
+      'Neu an Bord: Ab {m} verstärkt {v} unser **Freiwilligen-Team** in Seiersberg.',
+      'Seit {m} gehört {v} zu unserem **Freiwilligen-Team** in der Ortsstelle Seiersberg.'],
+    mitte: ['', 'Die ersten Übungsabende stehen schon vor der Tür – eine gute Gelegenheit zum Kennenlernen.', 'Gerade am Anfang hilft jeder Tipp und jede offene Tür.', 'Die ganze Ortsstelle freut sich über die Verstärkung.', ''],
+    schluss: ['Wenn ihr {v} bei der nächsten Übung oder im Dienst trefft: **Sagt Hallo und nehmt {v} gut im Team auf!**',
+      'Sprecht {v} bei der nächsten Übung einfach an – **wir freuen uns auf die Zusammenarbeit!**',
+      '**Wir wünschen {v} einen guten Start** und viele schöne Momente bei uns im Team.',
+      'Schaut beim nächsten Übungsabend vorbei und **heißt {v} herzlich willkommen!**',
+      'Ein Lächeln und ein kurzes Hallo helfen beim Ankommen – **danke, dass ihr {v} gut aufnehmt!**']
+  };
+  const MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  function sbTexte(e) {
+    const p = e.person, key = String(e.vorgang || e.id || p.vor);
+    let h = 7; for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    const wahl = (liste, n) => liste[(h >>> (n * 4)) % liste.length];
+    const d = new Date(e.t || Date.now()), m = MONATE[d.getMonth()] + ' ' + d.getFullYear();
+    const fuell = (t) => t.split('{v}').join(p.vor).split('{m}').join(m);
+    const absaetze = [fuell(wahl(p.praktikum ? SB_TEXT.ja : SB_TEXT.nein, 1)), fuell(wahl(SB_TEXT.mitte, 2)), fuell(wahl(SB_TEXT.schluss, 3))].filter(Boolean);
+    return { gruss: fuell(wahl(SB_TEXT.gruss, 0)), absaetze: absaetze, monat: m };
+  }
+  // Schriften (Dunant aus dem Drive-Ordner „Schriftart“); ohne Schriften: Standardschrift des Tablets
+  const SB_FONT = { r: 'SB-Regular', l: 'SB-Light', m: 'SB-Medium', b: 'SB-Bold' };
+  let sbSchriften = null;
+  function sbSchriftenLaden() {
+    if (sbSchriften) return sbSchriften;
+    sbSchriften = (async () => {
+      const s = (S.vorlagen && S.vorlagen.schriften) || {}, ok = {};
+      for (const [k, re] of [['r', /regular/i], ['l', /light/i], ['m', /medium/i], ['b', /bold/i]]) {
+        const name = Object.keys(s).find((n) => re.test(n));
+        if (!name || typeof FontFace === 'undefined') continue;
+        try { const f = new FontFace(SB_FONT[k], s[name].bytes); await f.load(); document.fonts.add(f); ok[k] = true; } catch (err) { /* dann Standardschrift */ }
+      }
+      return ok;
+    })();
+    return sbSchriften;
+  }
+  const bildLaden = (src) => new Promise((ok, nein) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => nein(new Error('Bild nicht ladbar')); i.src = src; });
+  // Zeichnet den Steckbrief (A4, Layout wie Infoblatt-Vorlage des RK) und liefert ein PDF (Base64)
+  async function steckbriefBauen(e) {
+    const ok = await sbSchriftenLaden();
+    const DPI = 150, P = DPI / 72, MM = DPI / 25.4, W = Math.round(210 * MM), H = Math.round(297 * MM), ROT = '#B70E0C';
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+    const setz = (k, pt, farbe, abstand) => {
+      x.font = ok[k] ? (pt * P) + 'px "' + SB_FONT[k] + '"' : { l: 300, r: 400, m: 500, b: 700 }[k] + ' ' + (pt * P) + 'px sans-serif';
+      x.fillStyle = farbe || '#1a1a1a'; try { x.letterSpacing = (abstand || 0) + 'px'; } catch (err) { /* alte Browser */ }
+    };
+    // Fließtext mit **fett**, Zeilenumbruch nach Breite
+    const absatz = (text, x0, y, breite, pt, farbe) => {
+      const teile = []; text.split('**').forEach((t, i) => t.split(/(\s+)/).forEach((w) => { if (w) teile.push({ t: w, b: i % 2 === 1 }); }));
+      let zeile = [], zb = 0;
+      const raus = () => { while (zeile.length && /^\s+$/.test(zeile[zeile.length - 1].t)) zeile.pop(); let xx = x0; zeile.forEach((w) => { setz(w.b ? 'b' : 'r', pt, farbe); x.fillText(w.t, xx, y); xx += x.measureText(w.t).width; }); y += pt * 1.5 * P; zeile = []; zb = 0; };
+      teile.forEach((w) => {
+        setz(w.b ? 'b' : 'r', pt, farbe); const wb = x.measureText(w.t).width;
+        if (/^\s+$/.test(w.t)) { if (zeile.length) { zeile.push(w); zb += wb; } return; }
+        if (zb + wb > breite && zeile.length) raus();
+        zeile.push(w); zb += wb;
+      });
+      if (zeile.length) raus();
+      return y;
+    };
+    const p = e.person, t = sbTexte(e), L = 25 * MM, B = 160 * MM;
+    // Titel im Rahmen
+    x.strokeStyle = '#1a1a1a'; x.lineWidth = 0.6 * P; x.strokeRect(L, 22 * MM, B, 31 * MM);
+    setz('b', 26, ROT, 1); x.fillText('STECKBRIEF', L + 8 * MM, 37 * MM);
+    const name = (p.vor + ' ' + p.nach).toUpperCase(); let pt = 26;
+    setz('l', pt, ROT, 2); while (pt > 12 && x.measureText(name).width > B - 16 * MM) { pt -= 1; setz('l', pt, ROT, 2); }
+    x.fillText(name, L + 8 * MM, 48.5 * MM);
+    setz('r', 11, '#808080'); x.textAlign = 'right'; x.fillText(String(e.erfasst || heute()).slice(0, 10) + '  |  Ortsstelle Seiersberg', L + B, 59 * MM); x.textAlign = 'left';
+    // Foto und Eckdaten
+    const oben = 67 * MM; let tx = L, tb = B, fotoUnten = oben;
+    if (e.foto && e.foto.b64) {
+      const img = await bildLaden('data:image/jpeg;base64,' + e.foto.b64);
+      x.drawImage(img, L, oben, 60 * MM, 80 * MM); fotoUnten = oben + 80 * MM; tx = L + 69 * MM; tb = B - 69 * MM;
+    }
+    const fakten = [['ALTER', alter(p.geb) + ' Jahre'], ['BERUF', p.beruf || '–'], ['WOHNORT', p.ort || '–'], ['BEI UNS SEIT', t.monat], ['EINSTIEG', p.praktikum ? 'Volontariat' : 'Freiwilligen-Team']];
+    let y = oben;
+    fakten.forEach(([k, v]) => {
+      setz('m', 10.5, ROT, 1); x.fillText(k, tx, y + 7.2 * MM);
+      const yEnde = absatz(String(v), tx + 34 * MM, y + 7.2 * MM, tb - 34 * MM, 12);
+      y = Math.max(y + 11 * MM, yEnde - 12 * 1.5 * P + 4.4 * MM);
+      x.fillStyle = '#DDDDDD'; x.fillRect(tx, y, tb, Math.max(1, 0.5 * P));
+    });
+    // Begrüßung und Text
+    y = Math.max(y, fotoUnten) + 15 * MM;
+    setz('b', 17, ROT); x.fillText(t.gruss, L, y); y += 9 * MM;
+    t.absaetze.forEach((a, i) => { y = absatz(a, L, y, B, 12); if (i < t.absaetze.length - 1) y += 3.5 * MM; });
+    // Über …: Hobbys und „Darum bin ich dabei“ (freiwillig)
+    if (p.hobbys || p.warum) {
+      y += 6 * MM; const top = y - 6 * MM;
+      setz('m', 10, ROT, 1); x.fillText('ÜBER ' + p.vor.toUpperCase(), L + 5 * MM, y); y += 7 * MM;
+      if (p.hobbys) y = absatz('**Hobbys:** ' + p.hobbys, L + 5 * MM, y, B - 5 * MM, 12);
+      if (p.warum) y = absatz('**Darum bin ich dabei:** „' + p.warum.replace(/^[„“"]+|[“”"]+$/g, '') + '“', L + 5 * MM, y, B - 5 * MM, 12);
+      x.fillStyle = ROT; x.fillRect(L, top, 1.2 * MM, y - top - 3 * MM);
+    }
+    // Fuß: Logo und rotes Band
+    if (S.vorlagen && S.vorlagen.logo) {
+      try { const lg = await bildLaden(S.vorlagen.logo.data), lw = 62 * MM, lh = lw * lg.naturalHeight / lg.naturalWidth; x.drawImage(lg, W - 18 * MM - lw, H - 14 * MM - lh, lw, lh); } catch (err) { /* ohne Logo */ }
+    }
+    x.fillStyle = ROT; x.fillRect(0, H - 12.5 * MM, W, 6.5 * MM);
+    setz('b', 7.5, '#FFFFFF', 1); x.fillText('ROTES KREUZ GRAZ-UMGEBUNG  |  ORTSSTELLE SEIERSBERG  |  WWW.ST.ROTESKREUZ.AT', L, H - 8.2 * MM);
+    // Als PDF (eine Seite A4)
+    const url = c.toDataURL('image/jpeg', 0.9), L2 = window.PDFLib, doc = await L2.PDFDocument.create();
+    const bild = await doc.embedJpg(url.slice(url.indexOf(',') + 1));
+    doc.addPage([595.28, 841.89]).drawImage(bild, { x: 0, y: 0, width: 595.28, height: 841.89 });
+    doc.setTitle('Steckbrief ' + p.vor + ' ' + p.nach); doc.setCreator('Unterlagen-App RK Seiersberg ' + APP_VERSION); doc.setProducer('Unterlagen-App RK Seiersberg');
+    return doc.saveAsBase64();
+  }
+  async function steckbriefAnhaengen(e) {
+    if (!e || !e.person || e.person.steckbrief !== true || e.steckbrief) return;
+    try { e.steckbrief = { b64: await steckbriefBauen(e) }; } catch (err) { melden('Steckbrief', err, e.person); }
+  }
+
   // ── Unterbrochenes Erstgespräch (Entwurf am Tablet) ─────────
   let entwurfTimer = null;
   function entwurfDaten() {
     const fl = S.flow;
-    if (!fl || fl.ansicht === 'fertig') return null;
+    if (!fl || ['fertig', 'foto', 'sendet'].indexOf(fl.ansicht) >= 0) return null; // ab dem Foto-Schritt liegen die Unterlagen schon in der Warteschlange
     const store = fl.store.slice();
     if (fl.ansicht === 'dokument' && ED.pages.length) store[fl.idx] = { strokes: ED.pages.map((p) => p.strokes) };
     return { id: fl.id, person: fl.person, docs: fl.docs, bytes: fl.bytes, vorbelegung: fl.vorbelegung, start: fl.start,
@@ -1377,14 +1765,33 @@
     const vor = f.vor.value.trim(), nach = f.nach.value.trim(), geb = f.geb.value.trim(), fe = document.getElementById(fehlerId);
     if (!vor || !nach) { fe.textContent = 'Bitte Vor- und Nachnamen eingeben.'; return null; }
     if (!gueltigesDatum(geb)) { fe.textContent = 'Bitte das Geburtsdatum als TT.MM.JJJJ eingeben.'; return null; }
+    // Seit 2.6 (Testmodus): Adresse und Beruf
+    let zusatz = null;
+    if (f.plz) {
+      const z = { zusatz: true, plz: f.plz.value.trim(), ort: f.ort.value.trim(), strasse: f.strasse.value.trim(), hausnr: f.hausnr.value.trim(), beruf: f.beruf.value.trim() };
+      const fehlt = [['plz', !/^\d{4,5}$/.test(z.plz), 'Bitte die PLZ eingeben (4 oder 5 Ziffern).'], ['ort', !z.ort, 'Bitte den Ort eingeben.'],
+        ['strasse', !z.strasse, 'Bitte die Straße eingeben.'], ['hausnr', !z.hausnr, 'Bitte die Hausnummer eingeben.'], ['beruf', !z.beruf, 'Bitte den Beruf eingeben.']].find((x) => x[1]);
+      if (fehlt) { fe.textContent = fehlt[2]; f[fehlt[0]].focus(); return null; }
+      zusatz = z;
+    }
+    // Seit 2.5: E-Mail und Telefon sind Pflicht
     const email = (f.email ? f.email.value : '').trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fe.textContent = 'Die E-Mail-Adresse sieht nicht vollständig aus.'; return null; }
+    if (!email) { fe.textContent = 'Bitte die E-Mail-Adresse eingeben.'; f.email.focus(); return null; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fe.textContent = 'Die E-Mail-Adresse sieht nicht vollständig aus.'; f.email.focus(); return null; }
+    if (!(f.tel ? f.tel.value : '').trim()) { fe.textContent = 'Bitte die Telefonnummer eingeben.'; f.tel.focus(); return null; }
     const tf = telFormat(f.Tel_Land ? f.Tel_Land.value : 'AT', f.tel ? f.tel.value : '');
-    if (!tf.ok) { fe.textContent = tf.fehler; return null; }
+    if (!tf.ok) { fe.textContent = tf.fehler; f.tel.focus(); return null; }
     const tel = tf.wert;
     const pr = f.querySelector('input[name=praktikum]:checked');
     if (!pr) { fe.textContent = 'Bitte bei „Praktikum (Volontariat)?“ Ja oder Nein antippen.'; const w = f.querySelector('.wahlfeld'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
-    return { vor: vor, nach: nach, geb: geb, email: email, tel: tel, praktikum: pr.value === 'ja' };
+    if (zusatz) {
+      const sb = f.querySelector('input[name=steckbrief]:checked');
+      if (!sb) { fe.textContent = 'Bitte bei „Steckbrief ans Team?“ Ja oder Nein antippen.'; const w = f.querySelector('.sb-wahl'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
+      zusatz.steckbrief = sb.value === 'ja';
+      zusatz.hobbys = (f.hobbys ? f.hobbys.value : '').trim().slice(0, 80);
+      zusatz.warum = (f.warum ? f.warum.value : '').trim().slice(0, 120);
+    }
+    return Object.assign({ vor: vor, nach: nach, geb: geb, email: email, tel: tel, praktikum: pr.value === 'ja' }, zusatz || {});
   }
 
   // ── Bedienung ───────────────────────────────────────────────
@@ -1470,7 +1877,31 @@
       await kvLoeschen('entwurf'); zuruecksetzen();
       toast('Erstgespräch verworfen.', { knopf: 'Rückgängig', fn: async () => { if (d) { await kvSchreiben('entwurf', d); await entwurfFortsetzen(); } } });
     }),
-    fertig: () => zuruecksetzen()
+    fertig: () => zuruecksetzen(),
+    // Fotos
+    foto: (el) => kameraOeffnen(el.dataset.id, 'liste'),
+    'foto-jetzt': () => { if (S.flow && S.flow.eintrag) kameraOeffnen(S.flow.eintrag, 'jetzt'); },
+    'foto-spaeter': () => {
+      const p = S.flow && S.flow.person, wer = p ? p.vor + ' ' + p.nach : '';
+      zuruecksetzen();
+      toast('Gespeichert: ' + wer + '. Das Foto später über „Fotos machen“ ergänzen.');
+    },
+    'ohne-foto': (el) => {
+      const e = S.queue.find((x) => x.id === el.dataset.id); if (!e) return;
+      const wer = e.person.vor + ' ' + e.person.nach;
+      frage('Ohne Foto senden?', 'Die Unterlagen von ' + wer + ' werden ohne Foto gesendet. In der Mail steht „Foto fehlt – bitte nachreichen“.', 'Ohne Foto senden', async () => {
+        e.fotoWartet = false; e.ohneFoto = true; await steckbriefAnhaengen(e); await qSpeichern(e);
+        if (route() === 'fotos' && !fotoFehlt().length) history.replaceState(null, '', location.pathname + '#/start');
+        render(); toast('Wird ohne Foto gesendet: ' + wer + '.');
+        if (navigator.onLine) senden();
+      }, false);
+    },
+    ausloesen: () => ausloesen(),
+    'kamera-zu': () => kameraZu(),
+    'kamera-neu': () => kameraStarten(),
+    'kamera-wechseln': () => { K.facing = K.facing === 'user' ? 'environment' : 'user'; kameraStarten(); },
+    'foto-nochmal': () => kameraStarten(),
+    'foto-passt': () => fotoUebernehmen()
   };
 
   // Doppeltipp-Schutz: kurz nach einem Tipp, der die Ansicht wechselt, löst nichts darunter aus
@@ -1556,8 +1987,9 @@
 
   // Schutz vor versehentlichem Verlassen während eines Erstgesprächs
   window.addEventListener('hashchange', () => {
+    if (kameraOffen()) kameraZu(); // Zurück-Taste schließt die Kamera
     if (S.flow) {
-      if (S.flow.ansicht === 'fertig') { zuruecksetzen(); return; }
+      if (S.flow.ansicht === 'fertig' || S.flow.ansicht === 'foto') { zuruecksetzen(); return; } // Foto-Schritt: Unterlagen warten schon in der Warteschlange
       if (location.hash !== '#/erfassung') { history.pushState(null, '', '#/erfassung'); hinweis('Zum Verlassen bitte zuerst senden oder auf der Prüfseite „Neu beginnen“.'); }
       return;
     }
@@ -1572,7 +2004,7 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { if (S.flow) entwurfSpeichern(true); return; }
     if (S.flow && S.flow.ansicht !== 'fertig') wachHalten(true);
-    if (S.queue.length) senden();
+    if (versandOffen()) senden();
   });
 
   // ── Start ───────────────────────────────────────────────────
@@ -1592,9 +2024,9 @@
       const v = lade(LS.version, '');
       if (v !== APP_VERSION) { speichere(LS.version, APP_VERSION); if (v) { S.modal = { typ: 'neu' }; zeigeModal(); } }
       vorlagenAktualisieren(false);
-      if (S.queue.length) senden();
+      if (versandOffen()) senden();
     }
-    setInterval(() => { if (S.queue.length && !S.sendet) senden(); testband(); }, 30000);
+    setInterval(() => { if (versandOffen() && !S.sendet) senden(); testband(); }, 30000);
     setInterval(() => { if (!S.flow) vorlagenAktualisieren(false); }, 30 * 60000);
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   }

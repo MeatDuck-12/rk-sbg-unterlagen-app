@@ -28,8 +28,13 @@ window.FORMULARE = (function () {
       { f: 'nach', x: 122.4, y: 211, w: 150, size: 10 },
       { f: 'vor', x: 283.3, y: 211, w: 115, size: 10 },
       { f: 'geb', x: 119.4, y: 301, w: 60, size: 10 },
-      { f: 'tel', x: 167, y: 409, w: 198, size: 10 },     // getippt auf der Angaben-Seite (optional)
-      { f: 'email', x: 167, y: 500.5, w: 198, size: 10 }] },
+      { f: 'tel', x: 167, y: 409, w: 198, size: 10 },     // getippt auf der Angaben-Seite (Pflicht seit 2.5)
+      { f: 'email', x: 167, y: 500.5, w: 198, size: 10 },
+      // Seit 2.6 (Testmodus): Adresse getippt – Grundlinie unten in der Adresszeile (bitte am echten PDF prüfen)
+      { f: 'plz', x: 34.6, y: 241.5, w: 78, size: 10 },
+      { f: 'wohnort', x: 121, y: 241.5, w: 152, size: 10 },
+      { f: 'strasse', x: 282, y: 241.5, w: 180, size: 10 },
+      { f: 'hausnr', x: 471, y: 241.5, w: 95, size: 10 }] },
     { re: /einwilligung|ds-e1/i, items: [
       { f: 'name', x: 164, y: 87, w: 204, size: 11 },
       { f: 'geb', x: 164, y: 113, w: 204, size: 11 },
@@ -77,7 +82,8 @@ window.FORMULARE = (function () {
       ['Kontaktperson: Beziehung (ein Kästchen)', [[30.6, 714.1, 569.9, 729.9]], 1, [30.6, 714.1, 569.9, 729.9]]
     ],
     // Felder, die vorbelegt werden können: Name der Vorbelegung → Pflichtfeld, das dadurch erfüllt ist
-    vorbelegt: { hauptdienststelle: 'Hauptdienststelle', eintritt: 'Eintrittsdatum', tel: 'Tel. privat', email: 'E-Mail' } } },
+    vorbelegt: { hauptdienststelle: 'Hauptdienststelle', eintritt: 'Eintrittsdatum', tel: 'Tel. privat', email: 'E-Mail',
+      plz: 'PLZ', wohnort: 'Ort', strasse: 'Straße', hausnr: 'Hsnr./St./Tür' } } },
     { re: /einwilligung|ds-e1/i, sign: { page: 5, r: [205, 527, 525, 619], hl: [216, 574, 515.4, 608] },
       choices: { page: 4, x: [408, 520], rows: [
         ['Ehrungen', 214.4, 229.6], ['Zusendungen', 286.4, 301.6], ['Bildaufnahmen', 364.5, 379.7],
