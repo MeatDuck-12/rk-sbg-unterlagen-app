@@ -16,7 +16,7 @@ window.FORMULARE = (function () {
 
   // Kurzer Hinweis oben im jeweiligen Dokument
   const HINWEISE = [
-    [/datenblatt/i, 'Bitte alle <b>rot markierten Felder</b> ausfüllen.'],
+    [/datenblatt/i, 'Bitte alle <b>rot markierten Felder</b> ausfüllen. Bei Status, Funktion und Ausweis <b>nur ein Kästchen</b> ankreuzen.'],
     [/einwilligung|ds-e1/i, 'Seiten 1–4 bitte durchlesen. Auf <b>Seite 5</b> bei jedem Punkt „willige ein“ oder „willige nicht ein“ ankreuzen, auf <b>Seite 6</b> unterschreiben.'],
     [/mitarbeiterinfo|ds-i01/i, 'Seiten 1–2 bitte durchlesen, auf <b>Seite 3</b> unterschreiben.'],
     [/datengeheimnis|verpflichtung/i, 'Bitte durchlesen und unten <b>unterschreiben</b>.']
@@ -30,11 +30,13 @@ window.FORMULARE = (function () {
       { f: 'geb', x: 119.4, y: 301, w: 60, size: 10 },
       { f: 'tel', x: 167, y: 409, w: 198, size: 10 },     // getippt auf der Angaben-Seite (Pflicht seit 2.5)
       { f: 'email', x: 167, y: 500.5, w: 198, size: 10 },
-      // Seit 2.6 (Testmodus): Adresse getippt – Grundlinie unten in der Adresszeile (bitte am echten PDF prüfen)
+      // Seit 2.6 (Testmodus): Adresse getippt – Grundlinie unten in der Adresszeile (am echten PDF geprüft, 07.12.2026)
       { f: 'plz', x: 34.6, y: 241.5, w: 78, size: 10 },
       { f: 'wohnort', x: 121, y: 241.5, w: 152, size: 10 },
       { f: 'strasse', x: 282, y: 241.5, w: 180, size: 10 },
-      { f: 'hausnr', x: 471, y: 241.5, w: 95, size: 10 }] },
+      { f: 'hausnr', x: 471, y: 241.5, w: 95, size: 10 },
+      // Seit 2.7 (Testmodus): Beruf – Feld links unter PLZ (bis zur Linie bei 184,6)
+      { f: 'beruf', x: 34.6, y: 271.3, w: 146, size: 10 }] },
     { re: /einwilligung|ds-e1/i, items: [
       { f: 'name', x: 164, y: 87, w: 204, size: 11 },
       { f: 'geb', x: 164, y: 113, w: 204, size: 11 },
@@ -52,7 +54,7 @@ window.FORMULARE = (function () {
   // Prüfungen (page = Seite ab 0)
   // sign.r = Prüfbereich der Unterschrift [x0,y0,x1,y1], sign.hl = sichtbare Markierung
   // choices.rows = [Name, y „willige ein“, y „willige nicht ein“]
-  // req.fields = [Name, [Zonen], Mindestpunkte, Markierung (optional)]
+  // req.fields = [Name, [Zonen], Mindestpunkte, Markierung (optional), 'eins' (optional: je Zone ein Kästchen, genau eines ankreuzen – seit 2.7)]
   const PRUEFUNGEN = [
     { re: /datenblatt/i, req: { page: 0, fields: [
       ['PLZ', [[30.6, 215.2, 117.0, 245.1]], 4],
@@ -65,13 +67,13 @@ window.FORMULARE = (function () {
       ['Geburtsort', [[270.9, 274.9, 403.9, 304.6]], 4],
       ['Hauptdienststelle', [[206.2, 304.6, 484.9, 336.3]], 4],
       ['Eintrittsdatum', [[484.9, 304.6, 569.9, 336.3]], 4],
-      ['Status (ein Kästchen)', [[34, 383.2, 140, 397.5], [34, 397.8, 140, 412.2], [34, 412.5, 140, 426.8], [34, 427.1, 140, 441.5]], 1, [30.6, 383.3, 163.6, 442.5]],
+      ['Status (ein Kästchen)', [[34, 383.2, 140, 397.5], [34, 397.8, 140, 412.2], [34, 412.5, 140, 426.8], [34, 427.1, 140, 441.5]], 1, [30.6, 383.3, 163.6, 442.5], 'eins'],
       ['Funktion (ein Kästchen)', [[34, 500.3, 140, 514.7], [34, 514.9, 140, 529.3], [34, 529.6, 140, 544.0], [34, 544.2, 140, 558.6],
-        [34, 559.0, 140, 573.4], [34, 573.6, 140, 588.0], [34, 588.3, 140, 602.7]], 1, [30.6, 499.5, 163.6, 603.6]],
+        [34, 559.0, 140, 573.4], [34, 573.6, 140, 588.0], [34, 588.3, 140, 602.7]], 1, [30.6, 499.5, 163.6, 603.6], 'eins'],
       ['Tel. privat', [[163.6, 383.3, 369.2, 413.6]], 4],
       ['E-Mail', [[163.6, 474.2, 369.2, 505.0]], 4],
       ['Schulbildung', [[30.6, 603.6, 270.1, 633.8]], 4],
-      ['Ausweis: Art (ein Kästchen)', [[170, 635.7, 256, 651], [256, 635.7, 323, 651], [323, 635.7, 426, 651]], 1, [168, 635, 426, 651.5]],
+      ['Ausweis: Art (ein Kästchen)', [[170, 635.7, 256, 651], [256, 635.7, 323, 651], [323, 635.7, 426, 651]], 1, [168, 635, 426, 651.5], 'eins'],
       ['Ausweis: Nummer/Angaben handschriftlich', [[30.6, 652.2, 569.9, 667.6]], 8, [30.6, 652, 569.9, 667.4]]
     ],
     // Zusätzliche Pflichtfelder bei unter 18-Jährigen (Kontaktperson, „Pflicht für RKJ“)

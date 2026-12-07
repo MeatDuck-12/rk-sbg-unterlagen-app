@@ -368,3 +368,9 @@ html.testmodus .kamera { top: var(--band); }
 .felder-adr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 0.625rem; }
 .felder-adr.zwei { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
 @media (max-width: 22rem) { .felder-adr, .felder-adr.zwei { grid-template-columns: 1fr; } }
+
+/* 2.7 Hinweisbalken: auf schmalen Bildschirmen rutscht „Nächstes Feld“ unter den Text, statt ihn zusammenzudrücken */
+.pdf-hinweis > .wachsen { flex: 1 1 12rem; min-width: min(100%, 12rem); }
+/* 2.7 Neutrale Auswahl (z. B. Volontär / Volontärin): blau statt grün/rot */
+.wahlknopf.neutral input:checked + span { border: 2.5px solid var(--blau); background: var(--blau-hell); color: var(--blau); }
+.wahlknopf.neutral input:checked + span::before { content: '✓'; margin-right: 0.4rem; }

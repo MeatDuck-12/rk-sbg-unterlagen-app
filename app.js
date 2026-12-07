@@ -5,8 +5,14 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.6';
+  const APP_VERSION = '2.7.0';
   const VERSIONEN = [
+    { v: '2.7.0', datum: '07.12.2026', punkte: [
+      'Personaldatenblatt: Bei Status, Funktion und Ausweis-Art darf nur ein Kästchen angekreuzt sein. Sind es mehrere, bleibt das Feld rot und der Balken sagt „Nur ein Kästchen ankreuzen“.',
+      'Nur im Testmodus: Der Beruf wird jetzt gedruckt ins Personaldatenblatt eingetragen.',
+      '„Nächstes Feld“ springt jetzt auch in Zeilen mit mehreren Feldern (z. B. Krankenkasse, SV-Nr., Geburtsort) zuverlässig weiter.',
+      'Nur im Testmodus: Bei Praktikum und Steckbrief neue Auswahl „Im Steckbrief als“ – Volontär oder Volontärin.',
+      'Steckbrief: überarbeitete Texte – „als Volontär“ bzw. „als Volontärin“ oder „im Team“, neue Sätze in der Mitte und zum Schluss. Die Zeile „Einstieg“ bei den Eckdaten entfällt.'] },
     { v: '2.6', datum: '04.12.2026', punkte: [
       'Nur im Testmodus: Bei den Angaben werden zusätzlich PLZ, Ort, Straße, Hausnummer und Beruf abgefragt. Die Adresse wird gedruckt ins Personaldatenblatt eingetragen.',
       'Nur im Testmodus: Steckbrief für das Team. Mit Zustimmung der Person entsteht aus Name, Alter, Beruf, Wohnort und Foto ein freundlicher Steckbrief im Rotkreuz-Design.',
@@ -93,6 +99,7 @@
       ['Groß unterschreiben', 'Beim Unterschriftsfeld „Groß unterschreiben“ antippen, im großen Feld unterschreiben und „Übernehmen“ tippen. Die Unterschrift wird passend verkleinert eingesetzt. Mit „Rückgängig“ lässt sie sich wieder entfernen.']]],
     ['Markierungen', [
       ['Rot markierte Stellen', 'Rot umrandete Felder, Kästchen und Unterschriftsfelder müssen ausgefüllt werden. Die Markierung verschwindet, sobald dort etwas steht.'],
+      ['Nur ein Kästchen', 'Bei Status, Funktion und Ausweis-Art im Personaldatenblatt darf nur ein Kästchen angekreuzt sein. Sind es mehrere, bleibt das Feld rot und der Balken sagt „Nur ein Kästchen ankreuzen“. Das falsche Kreuz mit dem Radierer entfernen.'],
       ['Nächstes Feld', 'Der Knopf im Hinweisbalken zeigt, wie viele Stellen noch offen sind. Antippen springt zur nächsten; sie wird gelb markiert und ihr Name steht im Balken.'],
       ['Alles ausgefüllt', 'Ist im Dokument alles erledigt, wird der Hinweisbalken grün. Erst dann geht „Weiter“.'],
       ['Automatische Einträge', 'Name, Geburtsdatum, Ort und Datum sowie Hauptdienststelle und Eintrittsdatum trägt die App selbst ein.'],
@@ -119,8 +126,9 @@
       ['Kamera geht nicht', 'In Chrome oben links neben der Adresse auf das Symbol tippen → Berechtigungen → Kamera erlauben. Sonst „Mit Kamera-App fotografieren“ verwenden.']]],
     ['Steckbrief (Testmodus)', [
       ['Was ist das', 'Nur solange der Testmodus läuft: Aus Name, Alter, Beruf, Wohnort und Foto entsteht ein freundlicher Steckbrief im Rotkreuz-Design, um neue Kolleginnen und Kollegen im Team vorzustellen.'],
-      ['Zusätzliche Angaben', 'Bei den Angaben kommen PLZ, Ort, Straße, Hausnummer und Beruf dazu. Die Adresse wird gedruckt ins Personaldatenblatt eingetragen – dort muss sie niemand mehr von Hand schreiben. Auf den Steckbrief kommt nur der Ort.'],
+      ['Zusätzliche Angaben', 'Bei den Angaben kommen PLZ, Ort, Straße, Hausnummer und Beruf dazu. Adresse und Beruf werden gedruckt ins Personaldatenblatt eingetragen – dort muss sie niemand mehr von Hand schreiben. Auf den Steckbrief kommen nur Beruf und Ort.'],
       ['Zustimmung', 'Die Person entscheidet mit Ja oder Nein, ob ein Steckbrief mit Foto ans Team gehen darf. Bei Nein entsteht kein Steckbrief.'],
+      ['Volontär oder Volontärin', 'Bei Praktikum Ja und Steckbrief Ja erscheint „Im Steckbrief als“: Volontär oder Volontärin antippen. So steht es dann im Steckbrief.'],
       ['Freiwillig', 'Hobbys und „Darum bin ich dabei“ sind freiwillig. Bleiben sie leer, fällt der Abschnitt im Steckbrief weg.'],
       ['Versand', 'Der Steckbrief geht als eigene Mail hinaus, sobald das Foto gemacht ist – getrennt von den Unterlagen. Bei „Ohne Foto senden“ kommt er ohne Foto.']]],
     ['Ohne Internet', [
@@ -842,7 +850,8 @@
   function wert(f) {
     const fl = S.flow, p = fl.person;
     return { vor: p.vor, nach: p.nach, name: p.vor + ' ' + p.nach, geb: p.geb, ort: F.ORT + ', ' + datum(fl.start),
-      hauptdienststelle: fl.vorbelegung.hauptdienststelle, eintritt: fl.vorbelegung.eintritt, email: p.email, tel: p.tel, plz: p.plz, wohnort: p.ort, strasse: p.strasse, hausnr: p.hausnr }[f] || '';
+      hauptdienststelle: fl.vorbelegung.hauptdienststelle, eintritt: fl.vorbelegung.eintritt, email: p.email, tel: p.tel, plz: p.plz, wohnort: p.ort, strasse: p.strasse, hausnr: p.hausnr,
+      beruf: p.beruf }[f] || '';
   }
   function eintraegeFuer(name, pi) {
     const g = F.EINTRAEGE.find((x) => x.re.test(name));
@@ -882,6 +891,23 @@
     return n;
   }
   const inZonen = (striche, zonen) => zonen.reduce((n, z) => n + imBereich(striche, z), 0);
+  // Seit 2.7: Kästchen-Gruppen („eins“) – jeder Strich zählt für das Kästchen, in dem die meisten seiner Punkte liegen.
+  // So zählt ein leicht überstehendes Kreuz nicht als zweites Kästchen.
+  function angekreuzt(striche, zonen, min) {
+    const n = zonen.map(() => 0);
+    (striche || []).forEach((s) => {
+      let best = -1, bn = 0;
+      zonen.forEach((z, i) => { const k = imBereich([s], z); if (k > bn) { bn = k; best = i; } });
+      if (best >= 0) n[best] += bn;
+    });
+    return n.filter((x) => x >= min).length;
+  }
+  // Stand eines Pflichtfelds: 'ok' | 'fehlt' | 'mehrere'
+  function feldStand(st, f) {
+    if (f[4] === 'eins') { const k = angekreuzt(st, f[1], f[2]); return k === 0 ? 'fehlt' : k > 1 ? 'mehrere' : 'ok'; }
+    return inZonen(st, f[1]) >= f[2] ? 'ok' : 'fehlt';
+  }
+  const kurzName = (f) => f[0].replace(/\s*\(ein Kästchen\)/, '');
   function wahl(st, x0, x1, a, b) {
     const e = imBereich(st, [x0, a - 2, x1, a + 13]), n = imBereich(st, [x0, b - 2, x1, b + 13]);
     return !e && !n ? 'fehlt' : e && n && e < 3 * n && n < 3 * e ? 'beide' : 'ok';
@@ -889,7 +915,8 @@
   function markierungenFuer(name, pi) {
     const c = pruefung(name), out = [];
     if (!c) return out;
-    if (c.req && c.req.page === pi) c.req.fields.forEach((f) => out.push({ r: f[3] || f[1][0], name: f[0], fertig: (st) => inZonen(st, f[1]) >= f[2] }));
+    if (c.req && c.req.page === pi) c.req.fields.forEach((f) => out.push({ r: f[3] || f[1][0], name: f[0], fertig: (st) => feldStand(st, f) === 'ok',
+      info: (st) => (feldStand(st, f) === 'mehrere' ? kurzName(f) + ': nur ein Kästchen ankreuzen' : '') }));
     if (c.choices && c.choices.page === pi) {
       const x0 = c.choices.x[0], x1 = c.choices.x[1];
       c.choices.rows.forEach((row) => out.push({ r: [x0 + 1, row[1] - 3, x1 + 2, row[2] + 14], name: 'Entscheidung „' + row[0] + '“', fertig: (st) => wahl(st, x0, x1, row[1], row[2]) === 'ok' }));
@@ -911,9 +938,13 @@
         text: 'Seite ' + (c.choices.page + 1) + ': ' + (n - miss.length - beide.length) + ' von ' + n + ' Entscheidungen markiert' + (d.length ? ' (' + d.join('; ') + ')' : '') });
     }
     if (c.req) {
-      const st = s.strokes[c.req.page], mf = c.req.fields.filter((f) => inZonen(st, f[1]) < f[2]);
-      out.push({ ok: !mf.length, page: c.req.page, y: mf.length ? (mf[0][3] || mf[0][1][0])[1] : 0,
-        text: mf.length ? 'Pflichtfelder fehlen (' + mf.length + '): ' + mf.map((f) => f[0]).join(', ') : 'Alle Pflichtfelder ausgefüllt' });
+      const st = s.strokes[c.req.page], stand = c.req.fields.map((f) => [f, feldStand(st, f)]);
+      const mf = stand.filter((x) => x[1] === 'fehlt').map((x) => x[0]), mehr = stand.filter((x) => x[1] === 'mehrere').map((x) => x[0]);
+      const erst = stand.find((x) => x[1] !== 'ok'), t = [];
+      if (mf.length) t.push('Pflichtfelder fehlen (' + mf.length + '): ' + mf.map((f) => f[0]).join(', '));
+      if (mehr.length) t.push('Nur ein Kästchen ankreuzen: ' + mehr.map(kurzName).join(', '));
+      out.push({ ok: !erst, page: c.req.page, y: erst ? (erst[0][3] || erst[0][1][0])[1] : 0,
+        text: t.length ? t.join(' · ') : 'Alle Pflichtfelder ausgefüllt' });
     }
     if (c.sign) {
       const ok = imBereich(s.strokes[c.sign.page], c.sign.r) >= 6;
@@ -1052,7 +1083,7 @@
             knopf.style.left = (m.r[2] * scale - 4) + 'px'; knopf.style.top = (m.r[1] * scale - 6) + 'px';
             wrap.append(knopf);
           }
-          if (ED.ziel && ED.ziel.p === p - 1 && ED.ziel.y === m.r[1]) el.classList.add('ziel');
+          if (ED.ziel && ED.ziel.p === p - 1 && ED.ziel.y === m.r[1] && ED.ziel.x === m.r[0]) el.classList.add('ziel');
           return { el: el, m: m, knopf: knopf };
         });
         const bx = bg.getContext('2d');
@@ -1072,6 +1103,8 @@
     st.hl.forEach((x) => {
       const f = x.m.fertig(st.strokes); x.el.classList.toggle('weg', f); if (x.knopf) x.knopf.hidden = f;
       if (f && x.el.classList.contains('ziel')) { x.el.classList.remove('ziel'); ED.ziel = null; }
+      // Seit 2.7: mehrere Kästchen angekreuzt → Name im Balken aktualisieren
+      if (!f && ED.ziel && ED.ziel.p === st.i && ED.ziel.y === x.m.r[1] && ED.ziel.x === x.m.r[0]) ED.ziel.name = (x.m.info && x.m.info(st.strokes)) || x.m.name;
     });
     dokStand();
   }
@@ -1083,6 +1116,8 @@
     return h;
   }
   const offeneFelder = () => { const o = []; ED.pages.forEach((st) => st.hl.forEach((x) => { if (!x.el.classList.contains('weg')) o.push({ st: st, x: x }); })); return o; };
+  // Seit 2.7: erstes Kästchen-Feld mit mehreren Kreuzen (für den Hinweis im Balken)
+  const mehrfachInfo = () => { for (const o of offeneFelder()) { const t = o.x.m.info && o.x.m.info(o.st.strokes); if (t) return t; } return ''; };
   // Stand des offenen Dokuments: Balken blau/grün, Zähler „Nächstes Feld“, Weiter gesperrt oder frei
   function dokStand() {
     const fl = S.flow, bar = document.getElementById('d-hinweis');
@@ -1093,8 +1128,10 @@
     bar.classList.toggle('fertig', fertig);
     const txt = document.getElementById('d-hinweis-text');
     let t;
+    const mehrfach = fertig ? '' : mehrfachInfo();
     if (fertig) t = ICON.haken.replace('<svg', '<svg class="haken-klein"') + ' <b>Alles ausgefüllt</b> – weiter mit „' + weiterText + '“.';
     else if (ED.ziel) t = 'Als Nächstes: <b class="ziel-name">' + esc(ED.ziel.name) + '</b> (gelb markiert)';
+    else if (mehrfach) t = '<b class="ziel-name">' + esc(mehrfach) + '</b> – das falsche Kreuz mit dem Radierer entfernen.';
     else t = ED.hinweis || (offen ? 'Bitte die rot markierten Stellen ausfüllen.' : 'Bitte ausfüllen.');
     if (txt.innerHTML !== t) txt.innerHTML = t;
     bar.hidden = !fertig && !t;
@@ -1246,13 +1283,14 @@
   // Springt zur nächsten offenen Stelle (der Reihe nach), markiert sie gelb und nennt sie im Balken
   function naechstesFeld() {
     const box = document.getElementById('d-seiten');
-    const offen = offeneFelder().map((o) => Object.assign(o, { top: o.st.wrap.offsetTop + o.x.m.r[1] * o.st.scale })).sort((a, b) => a.top - b.top);
+    const offen = offeneFelder().map((o) => Object.assign(o, { top: o.st.wrap.offsetTop + o.x.m.r[1] * o.st.scale })).sort((a, b) => a.top - b.top || a.x.m.r[0] - b.x.m.r[0]);
     if (!offen.length) { dokStand(); if (!dokOk(S.flow.idx)) hinweis('Bitte noch etwas ins Dokument schreiben.'); return; }
-    const jetzt = ED.ziel ? offen.findIndex((o) => o.st.i === ED.ziel.p && o.x.m.r[1] === ED.ziel.y) : -1;
+    // Seit 2.7 auch nach x unterscheiden: mehrere Felder in einer Zeile (z. B. Krankenkasse, SV-Nr., Geburtsort) haben dieselbe Höhe
+    const jetzt = ED.ziel ? offen.findIndex((o) => o.st.i === ED.ziel.p && o.x.m.r[1] === ED.ziel.y && o.x.m.r[0] === ED.ziel.x) : -1;
     const z = jetzt >= 0 ? offen[(jetzt + 1) % offen.length] : offen[0];
     document.querySelectorAll('.markierung.ziel').forEach((el) => el.classList.remove('ziel'));
     void z.x.el.offsetWidth; z.x.el.classList.add('ziel');
-    ED.ziel = { p: z.st.i, y: z.x.m.r[1], name: z.x.m.name || 'Markierte Stelle' };
+    ED.ziel = { p: z.st.i, y: z.x.m.r[1], x: z.x.m.r[0], name: (z.x.m.info && z.x.m.info(z.st.strokes)) || z.x.m.name || 'Markierte Stelle' };
     const r = z.x.m.r, sc = z.st.scale;
     box.scrollTo({ top: Math.max(0, z.top - box.clientHeight / 3), left: Math.max(0, r[0] * sc + z.st.wrap.offsetLeft - 24), behavior: 'smooth' });
     dokStand();
@@ -1557,6 +1595,12 @@
   }
   window.addEventListener('resize', () => { if (kameraOffen()) rahmenEinpassen(); });
   document.addEventListener('change', (e) => { if (e.target.id === 'k-datei') fotoAusDatei(e.target.files && e.target.files[0]); });
+  // Seit 2.7: „Im Steckbrief als“ nur bei Praktikum Ja und Steckbrief Ja
+  document.addEventListener('change', (e) => {
+    if (['praktikum', 'steckbrief'].indexOf(e.target.name) < 0 || !e.target.form) return;
+    const f = e.target.form, w = f.querySelector('.vol-wahl');
+    if (w) w.hidden = !(f.querySelector('input[name=praktikum][value=ja]:checked') && f.querySelector('input[name=steckbrief][value=ja]:checked'));
+  });
 
   // ── Steckbrief für das Team (seit 2.6, vorerst nur im Testmodus) ──
   // Zusatzfelder erscheinen im Testmodus (und beim Ändern einer Person, die sie schon hat)
@@ -1569,13 +1613,15 @@
       '<div class="felder-adr zwei"><label class="feld">Straße<input name="strasse" autocapitalize="words" autocomplete="off" value="' + w('strasse') + '"></label>' +
       '<label class="feld">Haus-Nr.<input name="hausnr" maxlength="12" autocomplete="off" value="' + w('hausnr') + '"></label></div>' +
       '<label class="feld">Beruf<input name="beruf" maxlength="60" autocapitalize="sentences" autocomplete="off" placeholder="Schülerin, Tischler, Pflegerin …" value="' + w('beruf') + '"></label>' +
-      '<div class="klein">Die Adresse wird gedruckt ins Personaldatenblatt eingetragen. Auf den Steckbrief kommt nur der Ort.</div></div>';
+      '<div class="klein">Adresse und Beruf werden gedruckt ins Personaldatenblatt eingetragen. Auf den Steckbrief kommen nur Beruf und Ort.</div></div>';
   }
   function steckbriefFelder(p) {
     const k = (v, t) => '<label class="wahlknopf ' + v + '"><input type="radio" name="steckbrief" value="' + v + '"' +
       ((p.steckbrief === true && v === 'ja') || (p.steckbrief === false && v === 'nein') ? ' checked' : '') + '><span>' + t + '</span></label>';
     return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Steckbrief für das Team ' + pill('due', 'Testmodus') + '</div>' +
       '<fieldset class="feld wahlfeld sb-wahl"><legend>Darf ein Steckbrief mit Foto ans Team gehen?</legend><div class="wahl2">' + k('ja', 'Ja') + k('nein', 'Nein') + '</div></fieldset>' +
+      '<fieldset class="feld wahlfeld vol-wahl"' + (p.praktikum === true && p.steckbrief === true ? '' : ' hidden') + '><legend>Im Steckbrief als</legend><div class="wahl2">' +
+        ['volontaer', 'volontaerin'].map((v) => '<label class="wahlknopf neutral"><input type="radio" name="vol" value="' + v + '"' + (p.vol === v ? ' checked' : '') + '><span>' + (v === 'volontaer' ? 'Volontär' : 'Volontärin') + '</span></label>').join('') + '</div></fieldset>' +
       '<div class="klein">Name, Alter, Beruf, Wohnort und Foto – damit dich die Kolleginnen und Kollegen kennenlernen. Keine Adresse.</div>' +
       '<label class="feld">Hobbys <span class="klein">(freiwillig)</span><input name="hobbys" maxlength="80" autocomplete="off" value="' + esc(p.hobbys || '') + '"></label>' +
       '<label class="feld">Darum bin ich dabei <span class="klein">(freiwillig, ein Satz)</span><input name="warum" maxlength="120" autocomplete="off" value="' + esc(p.warum || '') + '"></label></div>';
@@ -1585,28 +1631,32 @@
   // Ohne er/sie – nur mit dem Vornamen. **…** = fett.
   const SB_TEXT = {
     gruss: ['Herzlich willkommen, {v}!', 'Schön, dass du da bist, {v}!', 'Willkommen im Team, {v}!', 'Servus und willkommen, {v}!', 'Neu bei uns: {v}!'],
-    ja: ['{v} verstärkt ab {m} unsere Ortsstelle Seiersberg und startet mit dem **Volontariat** – dem Einstieg in den Rettungsdienst.',
-      'Ab {m} ist {v} neu in unserer Ortsstelle Seiersberg und beginnt das **Volontariat**, um bald selbst im Rettungsdienst mitzufahren.',
-      'Neu an Bord: {v} startet ab {m} das **Volontariat** bei uns in Seiersberg und lernt den Rettungsdienst von Grund auf kennen.',
-      'Seit {m} gehört {v} zu unserer Ortsstelle Seiersberg – der erste Schritt ist das **Volontariat** im Rettungsdienst.'],
-    nein: ['Ab {m} ist {v} Teil unseres **Freiwilligen-Teams** in der Ortsstelle Seiersberg.',
-      '{v} unterstützt ab {m} unsere Ortsstelle Seiersberg als Teil des **Freiwilligen-Teams**.',
-      'Neu an Bord: Ab {m} verstärkt {v} unser **Freiwilligen-Team** in Seiersberg.',
-      'Seit {m} gehört {v} zu unserem **Freiwilligen-Team** in der Ortsstelle Seiersberg.'],
-    mitte: ['', 'Die ersten Übungsabende stehen schon vor der Tür – eine gute Gelegenheit zum Kennenlernen.', 'Gerade am Anfang hilft jeder Tipp und jede offene Tür.', 'Die ganze Ortsstelle freut sich über die Verstärkung.', ''],
-    schluss: ['Wenn ihr {v} bei der nächsten Übung oder im Dienst trefft: **Sagt Hallo und nehmt {v} gut im Team auf!**',
-      'Sprecht {v} bei der nächsten Übung einfach an – **wir freuen uns auf die Zusammenarbeit!**',
+    // {vol} = „Volontär“ oder „Volontärin“ (Auswahl bei den Angaben, seit 2.7)
+    ja: ['{v} verstärkt ab {m} unsere Ortsstelle Seiersberg und startet **als {vol}** in den Rettungsdienst.',
+      'Ab {m} ist {v} neu in unserer Ortsstelle Seiersberg und lernt **als {vol}** alles, um bald selbst im Rettungsdienst mitzufahren.',
+      'Neu an Bord: {v} startet ab {m} **als {vol}** bei uns in Seiersberg und lernt den Rettungsdienst von Grund auf kennen.',
+      '{v} ist ab {m} **als {vol}** in der Ortsstelle Seiersberg dabei – der erste Schritt in Richtung Rettungsdienst.',
+      'Ab {m} sammelt {v} **als {vol}** in Seiersberg die ersten Erfahrungen im Rettungsdienst.'],
+    nein: ['Ab {m} ist {v} Teil unseres **Teams** in der Ortsstelle Seiersberg.',
+      '{v} unterstützt ab {m} unsere Ortsstelle Seiersberg als Teil des **Teams**.',
+      'Neu an Bord: Ab {m} verstärkt {v} unser **Team** in Seiersberg.',
+      'Seit {m} gehört {v} zu unserem **Team** in der Ortsstelle Seiersberg.'],
+    mitte: ['', 'Die ersten gemeinsamen Dienste sind eine gute Gelegenheit, sich kennenzulernen.', 'Neue Gesichter bringen frischen Schwung auf die Ortsstelle.',
+      'Gerade am Anfang hilft jeder Tipp und jede offene Tür.', 'Die ganze Ortsstelle freut sich über die Verstärkung.', ''],
+    schluss: ['Wenn ihr {v} im Dienst trefft: **Sagt Hallo und nehmt {v} gut im Team auf!**',
+      'Sprecht {v} beim nächsten gemeinsamen Dienst an – **wir freuen uns auf die Zusammenarbeit!**',
       '**Wir wünschen {v} einen guten Start** und viele schöne Momente bei uns im Team.',
-      'Schaut beim nächsten Übungsabend vorbei und **heißt {v} herzlich willkommen!**',
+      'Wer gerade auf der Ortsstelle ist: **Heißt {v} herzlich willkommen!**',
       'Ein Lächeln und ein kurzes Hallo helfen beim Ankommen – **danke, dass ihr {v} gut aufnehmt!**']
   };
+  const volText = (p) => (p.vol === 'volontaerin' ? 'Volontärin' : p.vol === 'volontaer' ? 'Volontär' : 'Volontär/in');
   const MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   function sbTexte(e) {
     const p = e.person, key = String(e.vorgang || e.id || p.vor);
     let h = 7; for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
     const wahl = (liste, n) => liste[(h >>> (n * 4)) % liste.length];
     const d = new Date(e.t || Date.now()), m = MONATE[d.getMonth()] + ' ' + d.getFullYear();
-    const fuell = (t) => t.split('{v}').join(p.vor).split('{m}').join(m);
+    const fuell = (t) => t.split('{vol}').join(volText(p)).split('{v}').join(p.vor).split('{m}').join(m);
     const absaetze = [fuell(wahl(p.praktikum ? SB_TEXT.ja : SB_TEXT.nein, 1)), fuell(wahl(SB_TEXT.mitte, 2)), fuell(wahl(SB_TEXT.schluss, 3))].filter(Boolean);
     return { gruss: fuell(wahl(SB_TEXT.gruss, 0)), absaetze: absaetze, monat: m };
   }
@@ -1665,7 +1715,7 @@
       const img = await bildLaden('data:image/jpeg;base64,' + e.foto.b64);
       x.drawImage(img, L, oben, 60 * MM, 80 * MM); fotoUnten = oben + 80 * MM; tx = L + 69 * MM; tb = B - 69 * MM;
     }
-    const fakten = [['ALTER', alter(p.geb) + ' Jahre'], ['BERUF', p.beruf || '–'], ['WOHNORT', p.ort || '–'], ['BEI UNS SEIT', t.monat], ['EINSTIEG', p.praktikum ? 'Volontariat' : 'Freiwilligen-Team']];
+    const fakten = [['ALTER', alter(p.geb) + ' Jahre'], ['BERUF', p.beruf || '–'], ['WOHNORT', p.ort || '–'], ['BEI UNS SEIT', t.monat]];
     let y = oben;
     fakten.forEach(([k, v]) => {
       setz('m', 10.5, ROT, 1); x.fillText(k, tx, y + 7.2 * MM);
@@ -1788,6 +1838,13 @@
       const sb = f.querySelector('input[name=steckbrief]:checked');
       if (!sb) { fe.textContent = 'Bitte bei „Steckbrief ans Team?“ Ja oder Nein antippen.'; const w = f.querySelector('.sb-wahl'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
       zusatz.steckbrief = sb.value === 'ja';
+      // Seit 2.7: bei Praktikum und Steckbrief „Volontär“ oder „Volontärin“
+      zusatz.vol = '';
+      if (zusatz.steckbrief && pr.value === 'ja') {
+        const vo = f.querySelector('input[name=vol]:checked');
+        if (!vo) { fe.textContent = 'Bitte bei „Im Steckbrief als“ Volontär oder Volontärin antippen.'; const w = f.querySelector('.vol-wahl'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
+        zusatz.vol = vo.value;
+      }
       zusatz.hobbys = (f.hobbys ? f.hobbys.value : '').trim().slice(0, 80);
       zusatz.warum = (f.warum ? f.warum.value : '').trim().slice(0, 120);
     }
