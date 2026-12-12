@@ -5,8 +5,12 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.7.0';
+  const APP_VERSION = '2.7.1';
   const VERSIONEN = [
+    { v: '2.7.1', datum: '12.12.2026', punkte: [
+      'Fotos in deutlich besserer Qualität: Die App macht jetzt ein echtes Foto mit der vollen Auflösung der Tablet-Kamera statt eines Standbilds aus der Vorschau.',
+      'Das Porträt wird mit bis zu 1800 × 2400 Pixeln gespeichert (vorher höchstens 1200 × 1600) und kaum noch komprimiert – scharf genug für Ausweis und Web.',
+      'Nach dem Auslösen kurz ruhig halten: Unter dem Bild steht „Foto wird gemacht …“, bis es fertig ist.'] },
     { v: '2.7.0', datum: '07.12.2026', punkte: [
       'Personaldatenblatt: Bei Status, Funktion und Ausweis-Art darf nur ein Kästchen angekreuzt sein. Sind es mehrere, bleibt das Feld rot und der Balken sagt „Nur ein Kästchen ankreuzen“.',
       'Nur im Testmodus: Der Beruf wird jetzt gedruckt ins Personaldatenblatt eingetragen.',
@@ -119,9 +123,9 @@
       ['Nach „Jetzt senden“', 'Es folgt gleich der Schritt „Foto“: „Foto jetzt machen“ oder „Später – Person wartet“.'],
       ['Nach „Speichern – nächste Person“', 'Die Person wartet auf ihr Foto. Auf der Startseite erscheint ein gelber Hinweis, bei wie vielen Personen das Foto noch fehlt.'],
       ['Fotos machen', 'Auf der Startseite „Fotos machen“ oder die Kachel „Fotos“ antippen und die Person in der Liste antippen. Die Kamera öffnet sich.'],
-      ['Richtig fotografieren', 'Kopf ins gestrichelte Oval, Schultern auf die Linie darunter. Gut ausgeleuchtet, ruhiger Hintergrund, Blick in die Kamera. Dann den weißen runden Auslöser antippen.'],
+      ['Richtig fotografieren', 'Kopf ins gestrichelte Oval, Schultern auf die Linie darunter. Gut ausgeleuchtet, ruhiger Hintergrund, Blick in die Kamera. Dann den weißen runden Auslöser antippen und das Tablet ruhig halten, solange „Foto wird gemacht …“ steht – das Foto wird in voller Auflösung der Kamera aufgenommen.'],
       ['Nochmal oder Passt', 'Danach erscheint das Foto. „Nochmal“ macht ein neues, „Passt“ übernimmt es. Die Unterlagen gehen dann mit dem Foto hinaus.'],
-      ['Kamera wechseln', 'Der Knopf rechts neben dem Auslöser wechselt zwischen hinterer und vorderer Kamera.'],
+      ['Kamera wechseln', 'Der Knopf rechts neben dem Auslöser wechselt zwischen hinterer und vorderer Kamera. Die hintere Kamera macht meist die schärferen Fotos.'],
       ['Ohne Foto senden', 'Ist die Person schon gegangen: in der Fotoliste „Ohne Foto senden“. In der Mail steht dann „Foto fehlt – bitte nachreichen“.'],
       ['Kamera geht nicht', 'In Chrome oben links neben der Adresse auf das Symbol tippen → Berechtigungen → Kamera erlauben. Sonst „Mit Kamera-App fotografieren“ verwenden.']]],
     ['Steckbrief (Testmodus)', [
@@ -1430,8 +1434,9 @@
   }
 
   // ── Fotos (seit 2.5): Porträt im Hochformat 3:4, höchstens 3 MB ──
-  const FOTO_H = 1600, FOTO_MAX = 3 * 1024 * 1024;
-  const K = { id: null, quelle: null, facing: 'environment', stream: null, bild: null, fehler: '' };
+  // Seit 2.7.1: bis 1800 × 2400 Pixel (statt 1200 × 1600) und kaum komprimiert, damit Ausweis und Web scharf werden
+  const FOTO_H = 2400, FOTO_MAX = 3 * 1024 * 1024, FOTO_QUALITAET = [0.92, 0.88, 0.82, 0.75];
+  const K = { id: null, quelle: null, facing: 'environment', stream: null, bild: null, fehler: '', ausloesend: false };
   const kameraOffen = () => !!document.getElementById('kamera');
 
   // Foto-Schritt nach „Jetzt senden“
@@ -1506,13 +1511,14 @@
     await kameraStarten();
   }
   async function kameraStarten() {
-    kameraStopp(); K.bild = null; K.fehler = '';
+    kameraStopp(); K.bild = null; K.fehler = ''; K.ausloesend = false;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) K.fehler = 'Dieser Browser erlaubt keinen Zugriff auf die Kamera.';
     kameraZeichnen();
     if (K.fehler) return;
     try {
+      // Seit 2.7.1: Vorschau im Format 4:3 und möglichst hoch aufgelöst (das eigentliche Foto kommt aus takePhoto, siehe fotoInVollerAufloesung)
       const stream = await navigator.mediaDevices.getUserMedia({ audio: false,
-        video: { facingMode: { ideal: K.facing }, width: { ideal: 1920 }, height: { ideal: 1440 } } });
+        video: { facingMode: { ideal: K.facing }, width: { ideal: 2560 }, height: { ideal: 1920 }, aspectRatio: { ideal: 4 / 3 } } });
       const v = document.getElementById('k-video');
       if (!v || !kameraOffen()) { stream.getTracks().forEach((t) => t.stop()); return; }
       K.stream = stream; v.srcObject = stream;
@@ -1527,30 +1533,74 @@
     kameraStopp();
     const el = document.getElementById('kamera'); if (el) el.remove();
     document.body.style.overflow = '';
-    K.bild = null; K.fehler = '';
+    K.bild = null; K.fehler = ''; K.ausloesend = false;
   }
-  // Ausschnitt 3:4 aus der Mitte (wie im Sucher), JPG höchstens 3 MB
-  function fotoAusBild(q, qw, qh) {
-    let sw = qw, sh = qw * 4 / 3;
-    if (sh > qh) { sh = qh; sw = qh * 3 / 4; }
-    const sx = (qw - sw) / 2, sy = (qh - sh) / 2;
+  // Ausschnitt 3:4 aus der Mitte (wie im Sucher), JPG höchstens 3 MB.
+  // verh = Seitenverhältnis der Vorschau: Ein echtes Foto zeigt oft mehr als die Vorschau (z. B. 4:3 statt 16:9) –
+  // dann zuerst auf den Bildausschnitt der Vorschau zuschneiden, damit das Foto genau dem Sucher entspricht.
+  function fotoAusBild(q, qw, qh, verh) {
+    let bx = 0, by = 0, bw = qw, bh = qh;
+    if (verh && Math.abs(qw / qh - verh) > 0.01) {
+      if (qw / qh > verh) { bw = qh * verh; bx = (qw - bw) / 2; } else { bh = qw / verh; by = (qh - bh) / 2; }
+    }
+    let sw = bw, sh = bw * 4 / 3;
+    if (sh > bh) { sh = bh; sw = bh * 3 / 4; }
+    const sx = bx + (bw - sw) / 2, sy = by + (bh - sh) / 2;
     let h = Math.min(FOTO_H, Math.round(sh)), w = Math.round(h * 3 / 4);
     for (let runde = 0; runde < 6; runde++) {
       const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+      const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
       x.drawImage(q, sx, sy, sw, sh, 0, 0, w, h);
-      for (const qual of [0.88, 0.8, 0.7, 0.6]) {
+      for (const qual of FOTO_QUALITAET) {
         const url = c.toDataURL('image/jpeg', qual), b64 = url.slice(url.indexOf(',') + 1), groesse = Math.floor(b64.length * 3 / 4);
         if (groesse <= FOTO_MAX) return { url: url, b64: b64, w: w, h: h, groesse: groesse };
       }
-      w = Math.round(w * 0.8); h = Math.round(h * 0.8);
+      w = Math.round(w * 0.85); h = Math.round(h * 0.85);
     }
     throw new Error('Foto zu groß');
   }
-  function ausloesen() {
+  const mitZeitlimit = (p, ms) => Promise.race([p, new Promise((ok, nein) => setTimeout(() => nein(new Error('Zeitüberschreitung')), ms))]);
+  // Seit 2.7.1: echtes Foto mit der vollen Auflösung der Kamera (Chrome: ImageCapture.takePhoto).
+  // Liefert null, wenn das nicht geht oder nicht besser ist – dann wird wie bisher das Bild aus der Vorschau genommen.
+  async function fotoInVollerAufloesung(v) {
+    const track = K.stream && K.stream.getVideoTracks()[0];
+    if (!track || typeof ImageCapture === 'undefined' || typeof createImageBitmap === 'undefined') return null;
+    try {
+      const ic = new ImageCapture(track), opt = {};
+      try {
+        const c = await mitZeitlimit(ic.getPhotoCapabilities(), 3000);
+        if (c.imageWidth && c.imageWidth.max) opt.imageWidth = c.imageWidth.max;
+        if (c.imageHeight && c.imageHeight.max) opt.imageHeight = c.imageHeight.max;
+        if (c.fillLightMode && c.fillLightMode.indexOf('off') >= 0) opt.fillLightMode = 'off'; // kein Blitz ins Gesicht
+      } catch (e) { /* ohne Angaben fotografieren */ }
+      let blob;
+      try { blob = await mitZeitlimit(ic.takePhoto(opt), 8000); } catch (e) { blob = await mitZeitlimit(ic.takePhoto(), 8000); }
+      const bmp = await createImageBitmap(blob);
+      // Hoch-/Querformat muss zur Vorschau passen, und das Foto muss mehr Pixel haben als die Vorschau
+      const passt = (bmp.width >= bmp.height) === (v.videoWidth >= v.videoHeight) && bmp.width * bmp.height > v.videoWidth * v.videoHeight;
+      if (!passt) { if (bmp.close) bmp.close(); return null; }
+      return bmp;
+    } catch (e) { return null; }
+  }
+  async function ausloesen() {
     const v = document.getElementById('k-video');
     if (!v || !v.videoWidth) { hinweis('Die Kamera ist noch nicht bereit.'); return; }
-    try { K.bild = fotoAusBild(v, v.videoWidth, v.videoHeight); } catch (e) { hinweis('Das Foto konnte nicht erstellt werden.'); return; }
+    if (K.ausloesend) return;
+    K.ausloesend = true;
+    const b = document.getElementById('k-ausl'), t = document.getElementById('k-tipp');
+    if (b) b.disabled = true;
+    if (t) t.textContent = 'Foto wird gemacht – bitte ruhig halten …';
+    try {
+      const verh = v.videoWidth / v.videoHeight, bmp = await fotoInVollerAufloesung(v);
+      if (!kameraOffen() || !K.ausloesend) { if (bmp && bmp.close) bmp.close(); return; } // inzwischen abgebrochen
+      if (bmp) { K.bild = fotoAusBild(bmp, bmp.width, bmp.height, verh); K.bild.quelle = 'foto'; if (bmp.close) bmp.close(); }
+      else { K.bild = fotoAusBild(v, v.videoWidth, v.videoHeight); K.bild.quelle = 'vorschau'; }
+    } catch (e) {
+      hinweis('Das Foto konnte nicht erstellt werden.');
+      if (b) b.disabled = false;
+      if (t) t.textContent = 'Kopf ins Oval, Schultern auf die Linie';
+      return;
+    } finally { K.ausloesend = false; }
     kameraStopp(); kameraZeichnen();
   }
   // Ersatzweg: Foto aus der Kamera-App des Tablets
@@ -1558,7 +1608,7 @@
     if (!datei) return;
     const url = URL.createObjectURL(datei), img = new Image();
     img.onload = () => {
-      try { K.bild = fotoAusBild(img, img.naturalWidth, img.naturalHeight); K.fehler = ''; kameraZeichnen(); }
+      try { K.bild = fotoAusBild(img, img.naturalWidth, img.naturalHeight); K.bild.quelle = 'datei'; K.fehler = ''; kameraZeichnen(); }
       catch (e) { hinweis('Das Foto konnte nicht verarbeitet werden.'); }
       URL.revokeObjectURL(url);
     };
@@ -1956,7 +2006,7 @@
     ausloesen: () => ausloesen(),
     'kamera-zu': () => kameraZu(),
     'kamera-neu': () => kameraStarten(),
-    'kamera-wechseln': () => { K.facing = K.facing === 'user' ? 'environment' : 'user'; kameraStarten(); },
+    'kamera-wechseln': () => { if (K.ausloesend) return; K.facing = K.facing === 'user' ? 'environment' : 'user'; kameraStarten(); },
     'foto-nochmal': () => kameraStarten(),
     'foto-passt': () => fotoUebernehmen()
   };
