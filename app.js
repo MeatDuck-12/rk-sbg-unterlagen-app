@@ -5,8 +5,12 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.7.1';
+  const APP_VERSION = '2.8.0';
   const VERSIONEN = [
+    { v: '2.8.0', datum: '12.12.2026', punkte: [
+      'Die Unterlagen gehen wie bisher per Mail hinaus. Danach meldet die App jede Person an die neue FWKO-App der Freiwilligenkoordination (bisher nur Praktikanten an die Volo-App).',
+      'Das Foto erscheint dort als kleines Profilbild – das Tablet macht dafür selbst eine verkleinerte Kopie.',
+      'Für dich am Tablet ändert sich nichts.'] },
     { v: '2.7.1', datum: '12.12.2026', punkte: [
       'Fotos in deutlich besserer Qualität: Die App macht jetzt ein echtes Foto mit der vollen Auflösung der Tablet-Kamera statt eines Standbilds aus der Vorschau.',
       'Das Porträt wird mit bis zu 1800 × 2400 Pixeln gespeichert (vorher höchstens 1200 × 1600) und kaum noch komprimiert – scharf genug für Ausweis und Web.',
@@ -89,7 +93,7 @@
   const ANLEITUNG = [
     ['Ablauf', [
       ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname, Geburtsdatum, E-Mail und Telefon eingeben (alles Pflicht), bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon stehen dann gut lesbar im Personaldatenblatt. Beim Telefon zuerst das Land (Flagge) wählen, die Nummer wird beim Tippen automatisch gruppiert.'],
-      ['Praktikum', 'Bei „Ja“ meldet die App die Person nach dem Senden an die Volo-App (nur Name, Telefon und Datum). Das Volo-Team sieht sie dort als Interessent. Bei „Nein“ geht nichts an die Volo-App.'],
+      ['Praktikum', 'Nach dem Senden meldet die App jede Person an die FWKO-App der Freiwilligenkoordination (Name, Telefon, E-Mail, Datum und ein kleines Profilbild). Bei „Ja“ erscheint sie zusätzlich in der Volo-App als Interessent.'],
       ['Dokumente ausfüllen', 'Die Dokumente kommen nacheinander. Oben steht kurz, was im jeweiligen Dokument zu tun ist. Ist alles ausgefüllt, wird der Balken grün und mit „Weiter“ geht es zum nächsten. Vorher lässt sich nicht weiterblättern.'],
       ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. Nach „Jetzt senden“ folgt noch das Foto, dann werden Unterlagen und Foto gesendet und die Bestätigung erscheint.'],
       ['Mehrere Personen hintereinander', '„Speichern – nächste Person“ auf der Prüfseite: Die App ist sofort wieder bereit. Die Unterlagen warten am Tablet auf das Foto und gehen danach im Hintergrund hinaus – jede Person als eigene Mail. Auf der Startseite steht, bei wie vielen Personen das Foto noch fehlt.'],
@@ -142,7 +146,7 @@
     ['Für Betreuer', [
       ['Einstellungen', 'Nur mit der Betreuer-PIN: Schriftgröße, Texte, Vorbelegungen, Dokumente neu laden, PIN ändern und Tablet abmelden.'],
       ['Testmodus', 'Einstellungen → Versand und Testmodus: Einschalten nur mit dem Admin-Code, für 30 Minuten bis 4 Stunden. Solange er läuft, steht oben auf jeder Seite ein gelbes Band. Im Testmodus gehen alle Unterlagen nur an die Betreuer-Adresse. Bei „Praktikum: Ja“ landet die Person in der Volo-App als gelb markierter Testeintrag – dort nach dem Test mit „Testeintrag löschen“ entfernen. Danach schaltet er sich selbst aus; ausschalten geht jederzeit.'],
-      ['Volo-App', 'Klappt die Meldung an die Volo-App einmal nicht (z. B. kein Internet), versucht es die Schnittstelle stündlich wieder. Nach drei Fehlversuchen bekommt der Betreuer eine Mail – ohne Namen.'],
+      ['FWKO-App', 'Klappt die Meldung an die FWKO-App einmal nicht (z. B. kein Internet), versucht es die Schnittstelle stündlich wieder. Nach drei Fehlversuchen bekommt der Betreuer eine Mail (ohne Namen). Die Unterlagen-Mail ist davon nie betroffen.'],
       ['Statistik und Versandprotokoll', 'In den Einstellungen: Erstgespräche je Monat und alle Sendungen der letzten 30 Tage mit Datum, Uhrzeit und Vorgangsnummer – ohne Namen.'],
       ['Vorgangsnummer', 'Steht in der Mail und unsichtbar in den Dokumenteigenschaften jedes PDFs (im PDF-Programm unter „Eigenschaften“). In der Mail stehen außerdem Prüfnummern, mit denen sich nachweisen lässt, dass ein PDF nicht verändert wurde.'],
       ['Wartende Unterlagen verwerfen', 'Im Versand-Status mit „Verwerfen“ – nur mit Betreuer-PIN, kann nicht rückgängig gemacht werden.'],
@@ -404,6 +408,18 @@
     sendeP = sendenLauf().finally(() => { sendeP = null; S.sendet = false; renderStatus(); sanftRendern(); });
     return sendeP;
   }
+  // Seit 2.8.0: aus dem Porträt (3:4) ein Mini-Bild und eine Ansicht für die FWKO-App machen (JPG, Base64 ohne Kopf)
+  function fotoVerkleinert(b64) {
+    return new Promise((ok) => {
+      const img = new Image();
+      img.onload = () => {
+        const mach = (w, h, q) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, w, h); return c.toDataURL('image/jpeg', q).split(',')[1]; };
+        try { ok({ mini: mach(160, 213, 0.8), ansicht: mach(600, 800, 0.85) }); } catch (x) { ok(null); }
+      };
+      img.onerror = () => ok(null);
+      img.src = 'data:image/jpeg;base64,' + b64;
+    });
+  }
   async function sendenLauf() {
     if (!S.auth) return;
     for (const e of S.queue.slice()) {
@@ -411,7 +427,9 @@
       if (!navigator.onLine) { e.fehler = 'kein Internet'; break; }
       S.sendet = true; renderStatus();
       try {
-        const r = await api('senden', { person: e.person, items: e.items, foto: e.foto ? { b64: e.foto.b64 } : null, steckbrief: e.steckbrief ? { b64: e.steckbrief.b64 } : null,
+        // Seit 2.8.0: Mini-Bild (160 × 213) und Ansicht (600 × 800) für die FWKO-App macht das Tablet selbst
+        const klein = e.foto ? await fotoVerkleinert(e.foto.b64) : null;
+        const r = await api('senden', { person: e.person, items: e.items, foto: e.foto ? Object.assign({ b64: e.foto.b64 }, klein || {}) : null, steckbrief: e.steckbrief ? { b64: e.steckbrief.b64 } : null,
           meta: { id: e.id, vorgang: e.vorgang, erfasst: e.erfasst, t: e.t, ohneFoto: !!e.ohneFoto } });
         if (!r || !r.ok) throw new Error((r && (r.meldung || r.fehler)) || 'Senden fehlgeschlagen');
         S.gesendet.unshift({ wer: e.person.vor + ' ' + e.person.nach, um: uhr(), n: e.items.length, foto: !!e.foto, steckbrief: !!e.steckbrief });
