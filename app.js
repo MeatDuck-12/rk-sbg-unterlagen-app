@@ -5,8 +5,12 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.8.0';
+  const APP_VERSION = '2.8.1';
   const VERSIONEN = [
+    { v: '2.8.1', datum: '13.12.2026', punkte: [
+      'Schneller fertig: Nach „Jetzt senden“ und dem Foto („Passt“) ist die App sofort wieder auf der Startseite – wie bei „Speichern – nächste Person“.',
+      'Unterlagen und Foto gehen im Hintergrund hinaus. Ob alles angekommen ist, zeigt der Versand-Status.',
+      'Der Text nach dem Senden (Einstellungen → Texte) erscheint jetzt kurz als Meldung auf der Startseite.'] },
     { v: '2.8.0', datum: '12.12.2026', punkte: [
       'Die Unterlagen gehen wie bisher per Mail hinaus. Danach meldet die App jede Person an die neue FWKO-App der Freiwilligenkoordination (bisher nur Praktikanten an die Volo-App).',
       'Das Foto erscheint dort als kleines Profilbild – das Tablet macht dafür selbst eine verkleinerte Kopie.',
@@ -95,7 +99,7 @@
       ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname, Geburtsdatum, E-Mail und Telefon eingeben (alles Pflicht), bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon stehen dann gut lesbar im Personaldatenblatt. Beim Telefon zuerst das Land (Flagge) wählen, die Nummer wird beim Tippen automatisch gruppiert.'],
       ['Praktikum', 'Nach dem Senden meldet die App jede Person an die FWKO-App der Freiwilligenkoordination (Name, Telefon, E-Mail, Datum und ein kleines Profilbild). Bei „Ja“ erscheint sie zusätzlich in der Volo-App als Interessent.'],
       ['Dokumente ausfüllen', 'Die Dokumente kommen nacheinander. Oben steht kurz, was im jeweiligen Dokument zu tun ist. Ist alles ausgefüllt, wird der Balken grün und mit „Weiter“ geht es zum nächsten. Vorher lässt sich nicht weiterblättern.'],
-      ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. Nach „Jetzt senden“ folgt noch das Foto, dann werden Unterlagen und Foto gesendet und die Bestätigung erscheint.'],
+      ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. Nach „Jetzt senden“ folgt noch das Foto. Nach „Passt“ ist die App sofort wieder auf der Startseite, Unterlagen und Foto gehen im Hintergrund hinaus.'],
       ['Mehrere Personen hintereinander', '„Speichern – nächste Person“ auf der Prüfseite: Die App ist sofort wieder bereit. Die Unterlagen warten am Tablet auf das Foto und gehen danach im Hintergrund hinaus – jede Person als eigene Mail. Auf der Startseite steht, bei wie vielen Personen das Foto noch fehlt.'],
       ['Nächste Person', 'Nach dem Senden oder Speichern ist die App wieder leer und bereit für die nächste Person.']]],
     ['Schreiben', [
@@ -119,12 +123,12 @@
       ['App versehentlich geschlossen', 'Beim nächsten Öffnen erscheint auf der Startseite „Fortsetzen“. Das bisher Geschriebene ist noch da.']]],
     ['Prüfen und Senden', [
       ['Was fehlt', 'Fehlt noch etwas, steht es rot auf der Prüfseite. Antippen springt direkt zur Stelle.'],
-      ['Senden', '„Jetzt senden“ und „Speichern – nächste Person“ gehen erst, wenn nichts mehr fehlt. Nach „Jetzt senden“ zeigt die App, wann gesendet wurde.'],
+      ['Senden', '„Jetzt senden“ und „Speichern – nächste Person“ gehen erst, wenn nichts mehr fehlt. Nach „Jetzt senden“ und dem Foto geht es sofort zurück zur Startseite, gesendet wird im Hintergrund. Was noch wartet und was schon gesendet ist, zeigt der Versand-Status.'],
       ['Speichern – nächste Person', 'Die Unterlagen werden fertig erstellt und am Tablet gespeichert, die App ist sofort frei. Sobald das Foto gemacht ist, wird im Hintergrund gesendet, jede Person als eigene Mail.'],
       ['Senden klappt nicht', 'Nichts geht verloren: Die Unterlagen bleiben am Tablet gespeichert und werden automatisch gesendet, sobald es wieder geht.']]],
     ['Fotos', [
       ['Warum ein Foto', 'Zu den Unterlagen gehört ein Porträtfoto im Hochformat. Gesendet wird erst, wenn das Foto da ist – Unterlagen und Foto gemeinsam in einer Mail.'],
-      ['Nach „Jetzt senden“', 'Es folgt gleich der Schritt „Foto“: „Foto jetzt machen“ oder „Später – Person wartet“.'],
+      ['Nach „Jetzt senden“', 'Es folgt gleich der Schritt „Foto“: „Foto jetzt machen“ oder „Später – Person wartet“. Nach „Passt“ ist die App sofort wieder frei, Unterlagen und Foto gehen im Hintergrund hinaus.'],
       ['Nach „Speichern – nächste Person“', 'Die Person wartet auf ihr Foto. Auf der Startseite erscheint ein gelber Hinweis, bei wie vielen Personen das Foto noch fehlt.'],
       ['Fotos machen', 'Auf der Startseite „Fotos machen“ oder die Kachel „Fotos“ antippen und die Person in der Liste antippen. Die Kamera öffnet sich.'],
       ['Richtig fotografieren', 'Kopf ins gestrichelte Oval, Schultern auf die Linie darunter. Gut ausgeleuchtet, ruhiger Hintergrund, Blick in die Kamera. Dann den weißen runden Auslöser antippen und das Tablet ruhig halten, solange „Foto wird gemacht …“ steht – das Foto wird in voller Auflösung der Kamera aufgenommen.'],
@@ -287,7 +291,7 @@
       el.appendChild(b);
     }
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.remove(), opts.knopf ? 8000 : opts.art === 'hinweis' ? 4500 : 3000);
+    toastTimer = setTimeout(() => el.remove(), opts.ms || (opts.knopf ? 8000 : opts.art === 'hinweis' ? 4500 : 3000));
   }
   const hinweis = (t) => toast(t, { art: 'hinweis' });
 
@@ -866,7 +870,6 @@
     if (fl.ansicht === 'pruefen') pruefenZeigen();
     else if (fl.ansicht === 'fertig') { $app.innerHTML = fertigHtml(); }
     else if (fl.ansicht === 'foto') { $app.innerHTML = '<div class="seite">' + fotoSchrittHtml() + '</div>'; }
-    else if (fl.ansicht === 'sendet') { $app.innerHTML = sendetHtml(); }
     else if (!document.getElementById('d-seiten')) go(fl.idx);
   }
   function wert(f) {
@@ -1468,9 +1471,6 @@
       '<button class="knopf breit leise" data-act="foto-spaeter">' + ICON.uhr + 'Später – Person wartet</button></div>' +
       '<div class="klein" style="text-align:center">Die Unterlagen sind am Tablet gespeichert. Ohne Foto werden sie nicht gesendet.</div></main>';
   }
-  function sendetHtml() {
-    return '<div class="anmelden"><div class="fertig-zeichen gelb">' + ICON.senden + '</div><h1>Wird gesendet …</h1><p>Unterlagen und Foto gehen gerade hinaus.</p></div>';
-  }
   // Umriss im Sucher: Kopf-Oval und Schultern gestrichelt, Ecken als Rahmen
   function umrissSvg() {
     return '<svg class="umriss" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">' +
@@ -1642,24 +1642,17 @@
     await qSpeichern(e);
     const quelle = K.quelle, wer = e.person.vor + ' ' + e.person.nach;
     kameraZu();
-    if (quelle === 'jetzt' && S.flow && S.flow.eintrag === e.id) { await nachFotoSenden(e); return; }
+    // Seit 2.8.1: „Jetzt senden“ mit Foto – sofort zurück zur Startseite, gesendet wird im Hintergrund (wie „Speichern – nächste Person“)
+    if (quelle === 'jetzt' && S.flow && S.flow.eintrag === e.id) {
+      zuruecksetzen();
+      toast(texte().abschluss + ' ' + wer + ': Unterlagen und Foto ' + (navigator.onLine ? 'werden im Hintergrund gesendet.' : 'werden gesendet, sobald Internet da ist.'), { ms: 6000 });
+      if (navigator.onLine) senden();
+      return;
+    }
     toast('Foto gespeichert: ' + wer + '. Wird mit den Unterlagen gesendet.');
     if (route() === 'fotos' && !fotoFehlt().length) history.replaceState(null, '', location.pathname + '#/start');
     render();
     if (navigator.onLine) senden();
-  }
-  // „Jetzt senden“ mit Foto: senden und Bestätigung zeigen
-  async function nachFotoSenden(e) {
-    const fl = S.flow;
-    fl.ansicht = 'sendet'; $app.innerHTML = sendetHtml();
-    await senden();
-    if (S.flow !== fl) return;
-    const gesendet = !S.queue.some((x) => x.id === e.id);
-    fl.ansicht = 'fertig'; fl.ergebnis = { gesendet: gesendet, uhr: uhr(), n: e.items.length, foto: true };
-    wachHalten(false);
-    $app.innerHTML = fertigHtml(); window.scrollTo(0, 0);
-    clearTimeout(S.fertigTimer);
-    S.fertigTimer = setTimeout(zuruecksetzen, gesendet ? 12000 : 20000);
   }
   window.addEventListener('resize', () => { if (kameraOffen()) rahmenEinpassen(); });
   document.addEventListener('change', (e) => { if (e.target.id === 'k-datei') fotoAusDatei(e.target.files && e.target.files[0]); });
