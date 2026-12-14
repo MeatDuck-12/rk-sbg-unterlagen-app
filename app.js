@@ -5,8 +5,11 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.10.0';
+  const APP_VERSION = '2.11.0';
   const VERSIONEN = [
+    { v: '2.11.0', datum: '14.12.2026', punkte: [
+      'Nur im Testmodus: Der Steckbrief ist jetzt ein „echtes“ PDF mit Text statt eines Bildes – gestochen scharf, kleiner und schneller erstellt. Klappt das einmal nicht, entsteht er wie bisher als Bild.',
+      'Der Steckbrief geht weiter als Mail an den Betreuer. Zusätzlich bekommt ihn die FWKO-App: Dort schickt ihn die Freiwilligenkoordination nach der Aufnahme in die WhatsApp-Gruppe.'] },
     { v: '2.10.0', datum: '14.12.2026', punkte: [
       'Versand-Status: neue Zeile „An die FWKO-App“. Sie zeigt, ob alle Personen in der FWKO-App der Freiwilligenkoordination angekommen sind – oder wie viele noch warten und seit wann (ohne Namen).',
       'Wartet etwas, gibt es den Knopf „Jetzt nochmal versuchen“. Danach ist er eine Minute grau.',
@@ -152,7 +155,8 @@
       ['Zustimmung', 'Die Person entscheidet mit Ja oder Nein, ob ein Steckbrief mit Foto ans Team gehen darf. Bei Nein entsteht kein Steckbrief.'],
       ['Volontär oder Volontärin', 'Bei Praktikum Ja und Steckbrief Ja erscheint „Im Steckbrief als“: Volontär oder Volontärin antippen. So steht es dann im Steckbrief.'],
       ['Freiwillig', 'Hobbys und „Darum bin ich dabei“ sind freiwillig. Bleiben sie leer, fällt der Abschnitt im Steckbrief weg.'],
-      ['Versand', 'Der Steckbrief geht als eigene Mail hinaus, sobald das Foto gemacht ist – getrennt von den Unterlagen. Bei „Ohne Foto senden“ kommt er ohne Foto. Der Steckbrief ist scharf genug zum Ausdrucken.']]],
+      ['Versand', 'Der Steckbrief geht als eigene Mail an den Betreuer, sobald das Foto gemacht ist – getrennt von den Unterlagen. Bei „Ohne Foto senden“ kommt er ohne Foto. Er ist ein PDF mit echtem Text, scharf genug zum Ausdrucken.'],
+      ['In die WhatsApp-Gruppe', 'Zusätzlich bekommt die FWKO-App den Steckbrief. Die Freiwilligenkoordination schickt ihn nach der Aufnahme in die WhatsApp-Community in die Gruppe. Danach wird die Kopie dort gelöscht.']]],
     ['Ohne Internet', [
       ['Weiterarbeiten', 'Ohne Internet kann ganz normal ausgefüllt werden. Oben im Kopf steht dann „offline“.'],
       ['Automatisch senden', 'Fertige Unterlagen warten am Tablet und gehen automatisch hinaus, sobald wieder Internet da ist.'],
@@ -1824,8 +1828,119 @@
     return sbSchriften;
   }
   const bildLaden = (src) => new Promise((ok, nein) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => nein(new Error('Bild nicht ladbar')); i.src = src; });
-  // Zeichnet den Steckbrief (A4, Layout wie Infoblatt-Vorlage des RK) und liefert ein PDF (Base64). Seit 2.9.0 mit 300 dpi (druckfähig)
+  // Seit 2.11.0: zuerst als PDF mit echtem Text (steckbriefTextPdf), nur wenn das scheitert wie bisher als Bild-PDF
   async function steckbriefBauen(e) {
+    try { return await steckbriefTextPdf(e); } catch (err) { melden('Steckbrief (Text-PDF, weiter als Bild)', err, e.person); return steckbriefBildPdf(e); }
+  }
+  // Schriften-Bibliothek fontkit (lib/fontkit.umd.min.js) erst laden, wenn ein Steckbrief entsteht – kostet sonst nichts
+  let fontkitP = null;
+  function fontkitLaden() {
+    if (window.fontkit) return Promise.resolve(window.fontkit);
+    if (!fontkitP) fontkitP = new Promise((ok, nein) => {
+      const s = document.createElement('script'); s.src = 'lib/fontkit.umd.min.js';
+      s.onload = () => (window.fontkit ? ok(window.fontkit) : nein(new Error('fontkit fehlt')));
+      s.onerror = () => { fontkitP = null; nein(new Error('fontkit nicht ladbar')); };
+      document.head.appendChild(s);
+    });
+    return fontkitP;
+  }
+  // Seit 2.11.0: Steckbrief als PDF mit echtem Text (gleiches Layout wie das Bild-PDF). Dunant wird eingebettet; ohne Dunant
+  // Helvetica. Foto auf 300 dpi verkleinert (60 × 80 mm), Logo als Bild. Fehler → Bild-PDF (steckbriefBildPdf).
+  async function steckbriefTextPdf(e) {
+    const L2 = window.PDFLib, doc = await L2.PDFDocument.create();
+    const MM = 72 / 25.4, W = 595.28, H = 841.89, ROT = '#B70E0C';
+    const sch = (S.vorlagen && S.vorlagen.schriften) || {}, roh = {};
+    [['r', /regular/i], ['l', /light/i], ['m', /medium/i], ['b', /bold/i]].forEach(([k, re]) => { const n = Object.keys(sch).find((x) => re.test(x)); if (n) roh[k] = { bytes: sch[n].bytes, name: n }; });
+    const F = {};
+    if (Object.keys(roh).length) {
+      doc.registerFontkit(await fontkitLaden());
+      // OTF (CFF) nicht verkleinern – das Teilsetzen ist dort unzuverlässig; TTF schon
+      for (const k of Object.keys(roh)) F[k] = await doc.embedFont(roh[k].bytes, { subset: !/\.otf$/i.test(roh[k].name) });
+    }
+    const std = { r: L2.StandardFonts.Helvetica, l: L2.StandardFonts.Helvetica, m: L2.StandardFonts.HelveticaBold, b: L2.StandardFonts.HelveticaBold };
+    for (const k of ['r', 'l', 'm', 'b']) if (!F[k]) F[k] = await doc.embedFont(std[k]);
+    const page = doc.addPage([W, H]);
+    const farbe = (h) => L2.rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
+    let akt = { f: F.r, pt: 12, c: '#1a1a1a', sp: 0 };
+    const setz = (k, pt, c, abstand) => { akt = { f: F[k], pt: pt, c: c || '#1a1a1a', sp: (abstand || 0) * 0.48 }; };
+    // Zeichen, die die Schrift nicht kennt (nur bei Helvetica möglich), durch die Grundform ersetzen
+    const sicher = (t) => { try { akt.f.widthOfTextAtSize(t, 10); return t; } catch (x) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\xFF„“”–‚‘’…]/g, '?'); } };
+    const breite = (t) => { t = sicher(t); return akt.f.widthOfTextAtSize(t, akt.pt) + akt.sp * t.length; };
+    const text = (t, x0, y, rechts) => {
+      t = sicher(t); const xx = rechts ? x0 - breite(t) : x0;
+      if (akt.sp) page.pushOperators(L2.setCharacterSpacing(akt.sp));
+      page.drawText(t, { x: xx, y: H - y, size: akt.pt, font: akt.f, color: farbe(akt.c) });
+      if (akt.sp) page.pushOperators(L2.setCharacterSpacing(0));
+    };
+    const balken = (x0, y, w, h, c) => page.drawRectangle({ x: x0, y: H - y - h, width: w, height: h, color: farbe(c) });
+    // Fließtext mit **fett**, Zeilenumbruch nach Breite (wie im Bild-PDF)
+    const absatz = (inhalt, x0, y, b, pt, c) => {
+      const teile = []; inhalt.split('**').forEach((s, i) => s.split(/(\s+)/).forEach((w) => { if (w) teile.push({ t: w, b: i % 2 === 1 }); }));
+      let zeile = [], zb = 0;
+      const raus = () => { while (zeile.length && /^\s+$/.test(zeile[zeile.length - 1].t)) zeile.pop(); let xx = x0; zeile.forEach((w) => { setz(w.b ? 'b' : 'r', pt, c); if (!/^\s+$/.test(w.t)) text(w.t, xx, y); xx += breite(w.t.replace(/\s+/g, ' ')); }); y += pt * 1.5; zeile = []; zb = 0; };
+      teile.forEach((w) => {
+        setz(w.b ? 'b' : 'r', pt, c); const wb = breite(w.t.replace(/\s+/g, ' '));
+        if (/^\s+$/.test(w.t)) { if (zeile.length) { zeile.push(w); zb += wb; } return; }
+        if (zb + wb > b && zeile.length) raus();
+        zeile.push(w); zb += wb;
+      });
+      if (zeile.length) raus();
+      return y;
+    };
+    const p = e.person, t = sbTexte(e), L = 25 * MM, B = 160 * MM;
+    // Titel im Rahmen
+    page.drawRectangle({ x: L, y: H - 53 * MM, width: B, height: 31 * MM, borderColor: farbe('#1a1a1a'), borderWidth: 0.6 });
+    setz('b', 26, ROT, 1); text('STECKBRIEF', L + 8 * MM, 37 * MM);
+    const name = (p.vor + ' ' + p.nach).toUpperCase(); let pt = 26;
+    setz('l', pt, ROT, 2); while (pt > 12 && breite(name) > B - 16 * MM) { pt -= 1; setz('l', pt, ROT, 2); }
+    text(name, L + 8 * MM, 48.5 * MM);
+    setz('r', 11, '#808080'); text(String(e.erfasst || heute()).slice(0, 10) + '  |  Ortsstelle Seiersberg', L + B, 59 * MM, true);
+    // Foto (auf 300 dpi verkleinert) und Eckdaten
+    const oben = 67 * MM; let tx = L, tb = B, fotoUnten = oben;
+    if (e.foto && e.foto.b64) {
+      const img = await bildLaden('data:image/jpeg;base64,' + e.foto.b64);
+      const c = document.createElement('canvas'), fw = Math.min(709, img.naturalWidth), fh = Math.round(fw * 4 / 3);
+      c.width = fw; c.height = fh; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, fw, fh);
+      const jpg = await doc.embedJpg(c.toDataURL('image/jpeg', 0.9).split(',')[1]);
+      page.drawImage(jpg, { x: L, y: H - oben - 80 * MM, width: 60 * MM, height: 80 * MM });
+      fotoUnten = oben + 80 * MM; tx = L + 69 * MM; tb = B - 69 * MM;
+    }
+    const fakten = [['ALTER', alter(p.geb) + ' Jahre'], ['BERUF', p.beruf || '–'], ['WOHNORT', p.ort || '–'], ['BEI UNS SEIT', t.monat]];
+    let y = oben;
+    fakten.forEach(([k, v]) => {
+      setz('m', 10.5, ROT, 1); text(k, tx, y + 7.2 * MM);
+      const yEnde = absatz(String(v), tx + 34 * MM, y + 7.2 * MM, tb - 34 * MM, 12);
+      y = Math.max(y + 11 * MM, yEnde - 12 * 1.5 + 4.4 * MM);
+      balken(tx, y, tb, 0.5, '#DDDDDD');
+    });
+    // Begrüßung und Text
+    y = Math.max(y, fotoUnten) + 15 * MM;
+    setz('b', 17, ROT); text(t.gruss, L, y); y += 9 * MM;
+    t.absaetze.forEach((a, i) => { y = absatz(a, L, y, B, 12); if (i < t.absaetze.length - 1) y += 3.5 * MM; });
+    if (p.hobbys || p.warum) {
+      y += 6 * MM; const top = y - 6 * MM;
+      setz('m', 10, ROT, 1); text('ÜBER ' + p.vor.toUpperCase(), L + 5 * MM, y); y += 7 * MM;
+      if (p.hobbys) y = absatz('**Hobbys:** ' + p.hobbys, L + 5 * MM, y, B - 5 * MM, 12);
+      if (p.warum) y = absatz('**Darum bin ich dabei:** „' + p.warum.replace(/^[„“"]+|[“”"]+$/g, '') + '“', L + 5 * MM, y, B - 5 * MM, 12);
+      balken(L, top, 1.2 * MM, y - top - 3 * MM, ROT);
+    }
+    // Fuß: Logo und rotes Band
+    if (S.vorlagen && S.vorlagen.logo) {
+      try {
+        const d = S.vorlagen.logo.data, b64 = d.split(',')[1];
+        const lg = /^data:image\/png/i.test(d) ? await doc.embedPng(b64) : /^data:image\/jpe?g/i.test(d) ? await doc.embedJpg(b64)
+          : await (async () => { const i = await bildLaden(d), c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); return doc.embedPng(c.toDataURL('image/png').split(',')[1]); })();
+        const lw = 62 * MM, lh = lw * lg.height / lg.width;
+        page.drawImage(lg, { x: W - 18 * MM - lw, y: 14 * MM, width: lw, height: lh });
+      } catch (err) { /* ohne Logo */ }
+    }
+    balken(0, H - 12.5 * MM, W, 6.5 * MM, ROT);
+    setz('b', 7.5, '#FFFFFF', 1); text('ROTES KREUZ GRAZ-UMGEBUNG  |  ORTSSTELLE SEIERSBERG  |  WWW.ST.ROTESKREUZ.AT', L, H - 8.2 * MM);
+    doc.setTitle('Steckbrief ' + p.vor + ' ' + p.nach); doc.setCreator('Unterlagen-App RK Seiersberg ' + APP_VERSION); doc.setProducer('Unterlagen-App RK Seiersberg');
+    return doc.saveAsBase64();
+  }
+  // Bis 2.10: Steckbrief als Bild gezeichnet (A4, Layout wie Infoblatt-Vorlage des RK), seit 2.9.0 mit 300 dpi. Seit 2.11.0 nur noch Ersatzweg
+  async function steckbriefBildPdf(e) {
     const ok = await sbSchriftenLaden();
     const DPI = 300, P = DPI / 72, MM = DPI / 25.4, W = Math.round(210 * MM), H = Math.round(297 * MM), ROT = '#B70E0C';
     const c = document.createElement('canvas'); c.width = W; c.height = H;
