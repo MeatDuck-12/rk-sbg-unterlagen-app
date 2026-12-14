@@ -5,8 +5,13 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.9.0';
+  const APP_VERSION = '2.10.0';
   const VERSIONEN = [
+    { v: '2.10.0', datum: '14.12.2026', punkte: [
+      'Versand-Status: neue Zeile „An die FWKO-App“. Sie zeigt, ob alle Personen in der FWKO-App der Freiwilligenkoordination angekommen sind – oder wie viele noch warten und seit wann (ohne Namen).',
+      'Wartet etwas, gibt es den Knopf „Jetzt nochmal versuchen“. Danach ist er eine Minute grau.',
+      'Hängt eine Meldung länger als einen Tag, erscheint auf der Startseite ein gelber Hinweis und die Kachel „Versand-Status“ bekommt ein „!“.',
+      'Für Betreuer: Wartende Meldungen werden nicht mehr nach 7 Tagen gelöscht. Der Betreuer bekommt eine Mail nach 3 Fehlversuchen, nach 1 Tag, nach 3 Tagen und dann wöchentlich – und eine, sobald wieder alles zugestellt ist.'] },
     { v: '2.9.0', datum: '14.12.2026', punkte: [
       'Zwei Fotos in der Mail: ein Ausweisfoto mit 600 × 800 Pixeln (für Ausweis und Portal) und das Foto in voller Qualität.',
       'Dateinamen ohne Umlaute und Leerzeichen, z. B. „Mueller-Anna-Lena_Ausweis.jpg“.',
@@ -151,11 +156,13 @@
     ['Ohne Internet', [
       ['Weiterarbeiten', 'Ohne Internet kann ganz normal ausgefüllt werden. Oben im Kopf steht dann „offline“.'],
       ['Automatisch senden', 'Fertige Unterlagen warten am Tablet und gehen automatisch hinaus, sobald wieder Internet da ist.'],
-      ['Versand-Status', 'Auf der Startseite zeigt „Versand-Status“, was noch wartet und was heute gesendet wurde. Dort lässt sich der Versand auch selbst anstoßen.']]],
+      ['Versand-Status', 'Auf der Startseite zeigt „Versand-Status“, was noch wartet und was heute gesendet wurde. Dort lässt sich der Versand auch selbst anstoßen.'],
+      ['An die FWKO-App', 'Im Versand-Status zeigt die Zeile „An die FWKO-App“, ob alle Personen auch in der App der Freiwilligenkoordination angekommen sind. Grün: alles zugestellt. Gelb: so viele warten noch, und seit wann – es wird jede Stunde von selbst wiederholt. Mit „Jetzt nochmal versuchen“ geht es sofort; danach ist der Knopf eine Minute grau. Die Unterlagen-Mails sind davon nie betroffen.'],
+      ['Hinweis auf der Startseite', 'Hängt eine Meldung an die FWKO-App länger als einen Tag, erscheint auf der Startseite ein gelber Hinweis und die Kachel „Versand-Status“ zeigt ein „!“. Dann bitte dem Betreuer Bescheid geben.']]],
     ['Für Betreuer', [
       ['Einstellungen', 'Nur mit der Betreuer-PIN: Schriftgröße, Texte, Vorbelegungen, Dokumente neu laden, PIN ändern und Tablet abmelden.'],
       ['Testmodus', 'Einstellungen → Versand und Testmodus: Einschalten nur mit dem Admin-Code, für 30 Minuten bis 4 Stunden. Solange er läuft, steht oben auf jeder Seite ein gelbes Band. Im Testmodus gehen alle Unterlagen nur an die Betreuer-Adresse. Bei „Praktikum: Ja“ landet die Person in der Volo-App als gelb markierter Testeintrag – dort nach dem Test mit „Testeintrag löschen“ entfernen. Danach schaltet er sich selbst aus; ausschalten geht jederzeit.'],
-      ['FWKO-App', 'Klappt die Meldung an die FWKO-App einmal nicht (z. B. kein Internet), versucht es die Schnittstelle stündlich wieder. Nach drei Fehlversuchen bekommt der Betreuer eine Mail (ohne Namen). Die Unterlagen-Mail ist davon nie betroffen.'],
+      ['FWKO-App', 'Klappt die Meldung an die FWKO-App einmal nicht (z. B. kein Internet), versucht es die Schnittstelle stündlich wieder – so lange, bis es klappt. Gelöscht wird nichts. Der Betreuer bekommt eine Mail (ohne Namen) nach drei Fehlversuchen, nach 1 Tag, nach 3 Tagen und danach wöchentlich, und eine kurze Mail, sobald wieder alles zugestellt ist. Den Stand zeigt der Versand-Status. Die Unterlagen-Mail ist davon nie betroffen.'],
       ['Statistik und Versandprotokoll', 'In den Einstellungen: Erstgespräche je Monat und alle Sendungen der letzten 30 Tage mit Datum, Uhrzeit und Vorgangsnummer – ohne Namen.'],
       ['Vorgangsnummer', 'Steht in der Mail und unsichtbar in den Dokumenteigenschaften jedes PDFs (im PDF-Programm unter „Eigenschaften“). In der Mail stehen außerdem Prüfnummern, mit denen sich nachweisen lässt, dass ein PDF nicht verändert wurde.'],
       ['Wartende Unterlagen verwerfen', 'Im Versand-Status mit „Verwerfen“ – nur mit Betreuer-PIN, kann nicht rückgängig gemacht werden.'],
@@ -167,7 +174,7 @@
 
   const F = window.FORMULARE;
   const CFG = window.UNTERLAGEN_CONFIG || {};
-  const LS = { auth: 'unt.auth', schrift: 'unt.schrift', version: 'unt.version', texte: 'unt.texte', vorbelegung: 'unt.vorbelegung', statistik: 'unt.statistik' };
+  const LS = { auth: 'unt.auth', schrift: 'unt.schrift', version: 'unt.version', texte: 'unt.texte', vorbelegung: 'unt.vorbelegung', statistik: 'unt.statistik', fwko: 'unt.fwko' };
   const STANDARD_TEXTE = {
     begruessung: 'Willkommen beim Roten Kreuz! Hier füllst du gemeinsam mit uns die Unterlagen für deinen Start aus.',
     abschluss: 'Danke – und herzlich willkommen im Team!'
@@ -190,6 +197,8 @@
     person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
     wechseln: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><path d="M9 13.5a3 3 0 0 1 5.2-2"/><path d="M15 13.5a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v2h-2M9.5 17.5v-2h2"/></svg>',
     kreuz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    warnung: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    wolke: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A4 4 0 0 1 17 18z"/></svg>',
     nochmal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>'
   };
 
@@ -199,7 +208,9 @@
     auth: null, einrichtung: null, pinEingabe: '', pinErst: null, pinFehler: 0, pinMeldung: '', einrichten: false,
     vorlagen: null, vorlagenLaedt: false, test: false, gesperrt: false,
     queue: [], gesendet: [], sendet: false, sendFehler: '',
-    modal: null, flow: null, entwurf: null, entsperrtBis: 0, probleme: []
+    modal: null, flow: null, entwurf: null, entsperrtBis: 0, probleme: [],
+    // Seit 2.10: Stand der Meldungen an die FWKO-App (von der Schnittstelle, ohne Namen)
+    fwko: null, fwkoAlt: false, fwkoLaeuft: false, fwkoErg: '', fwkoAbruf: 0, fwkoWiederAb: 0, fwkoTimer: null
   };
   // Zustand der Dokument-Ansicht
   const ED = { pdf: null, pages: [], history: [], zoom: 1, busy: false, lock: false, radierer: false, stift: 1.5 };
@@ -366,6 +377,7 @@
       const r = await api('liste');
       if (!r || !r.ok) throw new Error((r && (r.meldung || r.fehler)) || 'Liste nicht erhalten');
       S.test = !!r.test; S.testBis = r.testBis || 0;
+      if (r.fwko) fwkoUebernehmen(r.fwko);
       const alt = S.vorlagen || { docs: [], bytes: {}, logo: null, schriften: {} };
       const bytes = {};
       let neu = 0;
@@ -441,6 +453,7 @@
         const r = await api('senden', { person: e.person, items: e.items, foto: e.foto ? Object.assign({ b64: e.foto.b64 }, klein || {}) : null, steckbrief: e.steckbrief ? { b64: e.steckbrief.b64 } : null,
           meta: { id: e.id, vorgang: e.vorgang, erfasst: e.erfasst, t: e.t, ohneFoto: !!e.ohneFoto } });
         if (!r || !r.ok) throw new Error((r && (r.meldung || r.fehler)) || 'Senden fehlgeschlagen');
+        if (r.fwko) fwkoUebernehmen(r.fwko);
         S.gesendet.unshift({ wer: e.person.vor + ' ' + e.person.nach, um: uhr(), n: e.items.length, foto: !!e.foto, steckbrief: !!e.steckbrief });
         S.sendFehler = '';
         await qWeg(e.id);
@@ -550,6 +563,10 @@
       (f === 1 ? 'Bei 1 Person fehlt noch das Foto' : 'Bei ' + f + ' Personen fehlt noch das Foto') + '</div>' +
       '<div class="klein">Die Unterlagen warten am Tablet und werden erst mit Foto gesendet.</div></div></div>' +
       '<a class="knopf haupt" href="#/fotos">' + ICON.kamera + 'Fotos machen</a></div>';
+    const fw = S.fwko, fwHaengt = fwkoHaengt();
+    if (fwHaengt) h += '<div class="karte foto-hinweis" id="fwko-hinweis"><div class="zeile oben">' + ICON.warnung + '<div class="wachsen"><div class="fett">Meldung an die FWKO-App hängt seit über 1 Tag</div>' +
+      '<div class="klein">Bitte dem Betreuer Bescheid geben. Die Unterlagen-Mails sind davon nicht betroffen.</div></div></div>' +
+      '<a class="knopf haupt" href="#/status">' + ICON.senden + 'Versand-Status ansehen</a></div>';
     if (S.entwurf) {
       h += '<div class="karte gelb"><div class="fett">Unterbrochenes Erstgespräch</div><div>' + esc(S.entwurf.person.vor + ' ' + S.entwurf.person.nach) +
         ', begonnen um ' + uhr(S.entwurf.start) + ' Uhr. Das bisher Geschriebene ist noch da.</div>' +
@@ -562,8 +579,9 @@
         (v ? v.docs.length + ' Dokumente ausfüllen, prüfen und senden' : 'Dokumente fehlen noch') + '</span></div></button>' +
       '<a class="kachel" href="#/fotos" id="kachel-fotos">' + ICON.kamera + (f ? '<span class="badge">' + f + '</span>' : '') +
         '<div><b>Fotos</b><br><span>' + (f ? (f === 1 ? '1 Foto fehlt' : f + ' Fotos fehlen') : 'Alle Fotos da') + '</span></div></a>' +
-      '<a class="kachel" href="#/status">' + ICON.senden + (n ? '<span class="badge">' + n + '</span>' : '') +
-        '<div><b>Versand-Status</b><br><span>' + (n ? n + (n === 1 ? ' Unterlage wartet' : ' Unterlagen warten') : f ? f + ' warten auf Foto' : 'Alles gesendet') + '</span></div></a>' +
+      '<a class="kachel" href="#/status" id="kachel-status">' + ICON.senden + (n ? '<span class="badge">' + n + '</span>' : fwHaengt ? '<span class="badge" aria-label="Achtung">!</span>' : '') +
+        '<div><b>Versand-Status</b><br><span>' + (n ? n + (n === 1 ? ' Unterlage wartet' : ' Unterlagen warten') : f ? f + ' warten auf Foto' : 'Alles gesendet') +
+        (fw && fw.wartet ? ' · FWKO: ' + fw.wartet + (fw.wartet === 1 ? ' wartet' : ' warten') : '') + '</span></div></a>' +
       '<button class="kachel quer" data-act="einstellungen">' + ICON.zahnrad + '<div><b>Einstellungen</b><br><span>Nur für Betreuer</span></div></button></div>';
     if (!v) h += '<div class="karte gelb"><div class="fett">Die Dokumente sind noch nicht am Tablet.</div><div class="klein">Dafür wird einmal Internet benötigt.</div>' +
       '<button class="knopf" data-act="vorlagen-laden">Jetzt laden</button></div>';
@@ -604,6 +622,8 @@
       '<div class="karte"><div class="zeile"><div class="wachsen"><div class="fett">' + (navigator.onLine ? 'Internet verbunden' : 'Kein Internet') + '</div>' +
       '<div class="klein">' + (n ? (n === 1 ? '1 Unterlage wartet' : n + ' Unterlagen warten') + ' auf Versand' : 'Nichts zu senden') + (f ? ' · ' + f + ' warten auf Foto' : '') + (S.sendet ? ' · wird gerade gesendet …' : '') + '</div></div>' +
       '<button class="knopf klein-k" data-act="jetzt-senden"' + (n && navigator.onLine ? '' : ' disabled') + '>Jetzt senden</button></div></div>';
+    h += fwkoKarte();
+    fwkoBeiBedarf();
     h += '<div class="abschnitt">Wartet am Tablet</div>';
     if (!S.queue.length) h += '<div class="leer">Nichts offen.</div>';
     S.queue.forEach((e) => {
@@ -618,6 +638,66 @@
     if (!S.gesendet.length) h += '<div class="leer">Noch nichts.</div>';
     S.gesendet.forEach((x) => { h += '<div class="karte eintrag"><div class="doku-icon ok">' + ICON.haken.replace('<svg', '<svg style="width:1.2rem;height:1.2rem"') + '</div><div class="wachsen"><div class="fett">' + esc(x.wer) + '</div><div class="klein">' + esc(x.um) + ' Uhr · ' + x.n + ' Dokumente' + (x.foto ? ' + Foto' : '') + (x.steckbrief ? ' · Steckbrief' : '') + '</div></div></div>'; });
     return h + '</main>';
+  }
+
+  // ── Seit 2.10: Meldungen an die FWKO-App (Stand von der Schnittstelle, ohne Namen) ──
+  const TAG = 24 * 3600000;
+  function zeitText(t) {
+    const g = new Date(); g.setDate(g.getDate() - 1);
+    const d = datum(t);
+    return (d === heute() ? 'heute ' : d === datum(g.getTime()) ? 'gestern ' : 'am ' + d.slice(0, 6) + ' ') + uhr(t);
+  }
+  const fwkoHaengt = () => !!(S.fwko && S.fwko.wartet && S.fwko.seit && Date.now() - S.fwko.seit > TAG);
+  function fwkoUebernehmen(f) {
+    if (!f) return;
+    S.fwko = { wartet: Math.max(0, Number(f.wartet) || 0), seit: Number(f.seit) || 0, gemeldet: !!f.gemeldet, geholt: Date.now() };
+    S.fwkoWiederAb = Math.max(S.fwkoWiederAb || 0, Number(f.wiederAb) || 0);
+    S.fwkoAlt = false;
+    speichere(LS.fwko, S.fwko);
+  }
+  async function fwkoAbrufen(nachholen) {
+    if (!S.auth || !navigator.onLine || S.fwkoLaeuft) return;
+    S.fwkoAbruf = Date.now();
+    if (nachholen) { S.fwkoLaeuft = true; S.fwkoErg = ''; sanftRendern(); }
+    try {
+      const r = await api('fwko_status', nachholen ? { nachholen: true } : {});
+      if (r && r.fehler === 'unbekannt') { S.fwkoAlt = true; return; } // Schnittstelle noch vor 2.10
+      if (!r || !r.ok) throw new Error((r && (r.meldung || r.fehler)) || 'keine Antwort');
+      fwkoUebernehmen(r);
+      if (nachholen) S.fwkoErg = r.gesperrt ? 'Gerade erst versucht – bitte kurz warten.' : r.wartet ? 'Klappt noch nicht. Nächster Versuch automatisch in einer Stunde.' : 'Geklappt – alles zugestellt.';
+    } catch (e) {
+      if (nachholen) S.fwkoErg = 'Abfrage nicht möglich: ' + (e.message || e);
+    } finally {
+      if (nachholen) { S.fwkoLaeuft = false; S.fwkoWiederAb = Math.max(S.fwkoWiederAb || 0, Date.now() + 60000); }
+      sanftRendern();
+    }
+  }
+  // Beim Öffnen des Versand-Status nachfragen (höchstens alle 30 Sekunden)
+  function fwkoBeiBedarf() {
+    if (navigator.onLine && S.auth && !S.fwkoLaeuft && Date.now() - (S.fwkoAbruf || 0) > 30000) setTimeout(() => fwkoAbrufen(false), 0);
+    // Knopf nach der Wartezeit wieder freigeben
+    const warte = (S.fwkoWiederAb || 0) - Date.now();
+    if (warte > 0 && !S.fwkoTimer) S.fwkoTimer = setTimeout(() => { S.fwkoTimer = null; if (route() === 'status') sanftRendern(); }, warte + 250);
+  }
+  function fwkoKarte() {
+    const f = S.fwko, jetzt = Date.now();
+    const karte = (art, icon, inhalt) => '<div class="karte fwko-karte ' + art + '" id="fwko-karte"><div class="zeile oben"><span class="fwko-ic">' + icon + '</span><div class="wachsen">' +
+      '<div class="fett">An die FWKO-App</div>' + inhalt + '</div></div>';
+    const stand = f && f.geholt ? 'Stand ' + (datum(f.geholt) === heute() ? '' : datum(f.geholt) + ' ') + uhr(f.geholt) + ' Uhr' : '';
+    const erg = S.fwkoErg ? '<div class="fwko-erg" role="status">' + esc(S.fwkoErg) + '</div>' : '';
+    if (S.fwkoAlt) return karte('', ICON.wolke, '<div class="klein">Noch nicht verfügbar – die Schnittstelle (Code.gs) ist älter als 2.10. Bitte dem Betreuer Bescheid geben.</div>') + '</div>';
+    if (!navigator.onLine) return karte('', ICON.wolke, '<div class="klein">Gerade nicht abrufbar – kein Internet.</div>' +
+      (f ? '<div class="klein">Zuletzt (' + esc(stand.replace('Stand ', '')) + '): ' + (f.wartet ? f.wartet + (f.wartet === 1 ? ' Meldung wartete' : ' Meldungen warteten') : 'alles zugestellt') + '.</div>' : '')) + '</div>';
+    if (!f) return karte('', ICON.wolke, '<div class="klein">Stand wird abgefragt …</div>') + '</div>';
+    if (!f.wartet) return karte('ok', ICON.haken, '<div class="klein">Alles zugestellt.</div><div class="klein">' + esc(stand) + '</div>') + erg + '</div>';
+    const alt = fwkoHaengt(), sperre = S.fwkoLaeuft || (S.fwkoWiederAb || 0) > jetzt;
+    const knopfText = S.fwkoLaeuft ? 'Wird versucht …' : sperre ? 'Wieder möglich um ' + uhr(S.fwkoWiederAb) : 'Jetzt nochmal versuchen';
+    return karte(alt ? 'alt' : 'wartet', ICON.uhr,
+      '<div class="fwko-zahl">' + (f.wartet === 1 ? '1 Meldung wartet' : f.wartet + ' Meldungen warten') + ' – wird stündlich wiederholt</div>' +
+      (f.seit ? '<div class="klein">Älteste wartet seit ' + esc(zeitText(f.seit)) + '.</div>' : '') +
+      (f.gemeldet ? '<div class="klein">Der Betreuer wurde per Mail informiert.</div>' : '') +
+      '<div class="klein">Die Unterlagen-Mails sind davon nicht betroffen. ' + esc(stand) + '</div>') +
+      '<button class="knopf leise" data-act="fwko-nochmal" id="fwko-nochmal"' + (sperre ? ' disabled' : '') + '>' + ICON.nochmal + esc(knopfText) + '</button>' + erg + '</div>';
   }
 
   // Fotoliste: alle Personen, deren Unterlagen noch auf das Foto warten
@@ -1938,6 +2018,7 @@
     einstellungen: () => { S.pinEingabe = ''; S.pinMeldung = ''; S.modal = { typ: 'pin', zweck: 'einstellungen' }; zeigeModal(); },
     'vorlagen-laden': () => { if (!navigator.onLine) { hinweis('Dafür wird Internet benötigt.'); return; } toast('Dokumente werden geladen …'); vorlagenAktualisieren(true); },
     'jetzt-senden': () => { senden(); renderStatus(); sanftRendern(); },
+    'fwko-nochmal': () => { if (!navigator.onLine) { hinweis('Dafür wird Internet benötigt.'); return; } if (S.fwkoLaeuft || (S.fwkoWiederAb || 0) > Date.now()) return; fwkoAbrufen(true); },
     verwerfen: (el) => { S.pinEingabe = ''; S.pinMeldung = ''; S.modal = { typ: 'pin', zweck: 'verwerfen', id: el.dataset.id }; zeigeModal(); },
     schrift: (el) => { const s = +el.dataset.s; speichere(LS.schrift, s); schriftSetzen(s); render(); },
     'texte-standard': () => { speichere(LS.texte, {}); toast('Standardtexte wiederhergestellt.'); render(); },
@@ -2135,6 +2216,7 @@
   async function start() {
     schriftSetzen(lade(LS.schrift, 1));
     S.auth = lade(LS.auth, null);
+    S.fwko = lade(LS.fwko, null);
     const m = location.hash.match(/einrichtung=([a-z0-9]+)/i);
     if (m && !S.auth) S.einrichtung = m[1];
     else if (m && S.auth) { history.replaceState(null, '', location.pathname + '#/start'); setTimeout(() => toast('Dieses Tablet ist schon eingerichtet.'), 300); }

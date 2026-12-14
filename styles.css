@@ -374,3 +374,17 @@ html.testmodus .kamera { top: var(--band); }
 /* 2.7 Neutrale Auswahl (z. B. Volontär / Volontärin): blau statt grün/rot */
 .wahlknopf.neutral input:checked + span { border: 2.5px solid var(--blau); background: var(--blau-hell); color: var(--blau); }
 .wahlknopf.neutral input:checked + span::before { content: '✓'; margin-right: 0.4rem; }
+
+/* 2.10 Versand-Status: Zeile „An die FWKO-App“ (grün = alles zugestellt, gelb = wartet, rot = seit über 1 Tag) */
+.fwko-ic { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--grau-hell); color: var(--grau); }
+.fwko-ic svg { width: 1.25rem; height: 1.25rem; }
+.fwko-karte.ok .fwko-ic { background: var(--gruen-hell); color: var(--gruen); }
+.karte.fwko-karte.wartet { background: #FFF8E6; border: 1.5px solid #E2B33C; }
+.karte.fwko-karte.alt { background: var(--rot-hell); border: 1.5px solid #F2B9BE; }
+.fwko-karte.wartet .fwko-ic, .fwko-karte.alt .fwko-ic { background: var(--weiss); color: var(--gelb); }
+.fwko-karte.alt .fwko-ic { color: var(--rot-text); }
+.fwko-zahl { font-weight: 700; color: var(--gelb); }
+.fwko-karte.alt .fwko-zahl { color: var(--rot-text); }
+.fwko-karte > .knopf { flex: none; width: 100%; }
+.fwko-erg { font-weight: 600; font-size: 0.9rem; color: var(--tinte); }
+.foto-hinweis .zeile > svg { width: 1.8rem; height: 1.8rem; color: var(--gelb); flex: none; }
