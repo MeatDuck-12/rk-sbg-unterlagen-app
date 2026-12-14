@@ -5,8 +5,13 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.8.1';
+  const APP_VERSION = '2.9.0';
   const VERSIONEN = [
+    { v: '2.9.0', datum: '14.12.2026', punkte: [
+      'Zwei Fotos in der Mail: ein Ausweisfoto mit 600 × 800 Pixeln (für Ausweis und Portal) und das Foto in voller Qualität.',
+      'Dateinamen ohne Umlaute und Leerzeichen, z. B. „Mueller-Anna-Lena_Ausweis.jpg“.',
+      'Kamera: Der Umriss ist kleiner – bitte etwas weiter weg fotografieren, damit Kopf und Oberkörper bis zur Brust zu sehen sind.',
+      'Nur im Testmodus: Der Steckbrief ist jetzt doppelt so scharf (300 dpi) und lässt sich gut ausdrucken.'] },
     { v: '2.8.1', datum: '13.12.2026', punkte: [
       'Schneller fertig: Nach „Jetzt senden“ und dem Foto („Passt“) ist die App sofort wieder auf der Startseite – wie bei „Speichern – nächste Person“.',
       'Unterlagen und Foto gehen im Hintergrund hinaus. Ob alles angekommen ist, zeigt der Versand-Status.',
@@ -127,11 +132,11 @@
       ['Speichern – nächste Person', 'Die Unterlagen werden fertig erstellt und am Tablet gespeichert, die App ist sofort frei. Sobald das Foto gemacht ist, wird im Hintergrund gesendet, jede Person als eigene Mail.'],
       ['Senden klappt nicht', 'Nichts geht verloren: Die Unterlagen bleiben am Tablet gespeichert und werden automatisch gesendet, sobald es wieder geht.']]],
     ['Fotos', [
-      ['Warum ein Foto', 'Zu den Unterlagen gehört ein Porträtfoto im Hochformat. Gesendet wird erst, wenn das Foto da ist – Unterlagen und Foto gemeinsam in einer Mail.'],
+      ['Warum ein Foto', 'Zu den Unterlagen gehört ein Porträtfoto im Hochformat. Gesendet wird erst, wenn das Foto da ist – Unterlagen und Foto gemeinsam in einer Mail. In der Mail kommt das Foto zweimal: als Ausweisfoto (600 × 800 Pixel, für Ausweis und Portal) und in voller Qualität.'],
       ['Nach „Jetzt senden“', 'Es folgt gleich der Schritt „Foto“: „Foto jetzt machen“ oder „Später – Person wartet“. Nach „Passt“ ist die App sofort wieder frei, Unterlagen und Foto gehen im Hintergrund hinaus.'],
       ['Nach „Speichern – nächste Person“', 'Die Person wartet auf ihr Foto. Auf der Startseite erscheint ein gelber Hinweis, bei wie vielen Personen das Foto noch fehlt.'],
       ['Fotos machen', 'Auf der Startseite „Fotos machen“ oder die Kachel „Fotos“ antippen und die Person in der Liste antippen. Die Kamera öffnet sich.'],
-      ['Richtig fotografieren', 'Kopf ins gestrichelte Oval, Schultern auf die Linie darunter. Gut ausgeleuchtet, ruhiger Hintergrund, Blick in die Kamera. Dann den weißen runden Auslöser antippen und das Tablet ruhig halten, solange „Foto wird gemacht …“ steht – das Foto wird in voller Auflösung der Kamera aufgenommen.'],
+      ['Richtig fotografieren', 'Etwas Abstand halten: Kopf ins gestrichelte Oval, Schultern auf die Linie darunter – so ist die Person vom Kopf bis zur Brust zu sehen. Gut ausgeleuchtet, ruhiger Hintergrund, Blick in die Kamera. Dann den weißen runden Auslöser antippen und das Tablet ruhig halten, solange „Foto wird gemacht …“ steht – das Foto wird in voller Auflösung der Kamera aufgenommen.'],
       ['Nochmal oder Passt', 'Danach erscheint das Foto. „Nochmal“ macht ein neues, „Passt“ übernimmt es. Die Unterlagen gehen dann mit dem Foto hinaus.'],
       ['Kamera wechseln', 'Der Knopf rechts neben dem Auslöser wechselt zwischen hinterer und vorderer Kamera. Die hintere Kamera macht meist die schärferen Fotos.'],
       ['Ohne Foto senden', 'Ist die Person schon gegangen: in der Fotoliste „Ohne Foto senden“. In der Mail steht dann „Foto fehlt – bitte nachreichen“.'],
@@ -142,7 +147,7 @@
       ['Zustimmung', 'Die Person entscheidet mit Ja oder Nein, ob ein Steckbrief mit Foto ans Team gehen darf. Bei Nein entsteht kein Steckbrief.'],
       ['Volontär oder Volontärin', 'Bei Praktikum Ja und Steckbrief Ja erscheint „Im Steckbrief als“: Volontär oder Volontärin antippen. So steht es dann im Steckbrief.'],
       ['Freiwillig', 'Hobbys und „Darum bin ich dabei“ sind freiwillig. Bleiben sie leer, fällt der Abschnitt im Steckbrief weg.'],
-      ['Versand', 'Der Steckbrief geht als eigene Mail hinaus, sobald das Foto gemacht ist – getrennt von den Unterlagen. Bei „Ohne Foto senden“ kommt er ohne Foto.']]],
+      ['Versand', 'Der Steckbrief geht als eigene Mail hinaus, sobald das Foto gemacht ist – getrennt von den Unterlagen. Bei „Ohne Foto senden“ kommt er ohne Foto. Der Steckbrief ist scharf genug zum Ausdrucken.']]],
     ['Ohne Internet', [
       ['Weiterarbeiten', 'Ohne Internet kann ganz normal ausgefüllt werden. Oben im Kopf steht dann „offline“.'],
       ['Automatisch senden', 'Fertige Unterlagen warten am Tablet und gehen automatisch hinaus, sobald wieder Internet da ist.'],
@@ -412,7 +417,7 @@
     sendeP = sendenLauf().finally(() => { sendeP = null; S.sendet = false; renderStatus(); sanftRendern(); });
     return sendeP;
   }
-  // Seit 2.8.0: aus dem Porträt (3:4) ein Mini-Bild und eine Ansicht für die FWKO-App machen (JPG, Base64 ohne Kopf)
+  // Seit 2.8.0: aus dem Porträt (3:4) ein Mini-Bild und eine Ansicht für die FWKO-App machen; seit 2.9.0 ist die Ansicht zugleich das Ausweisfoto in der Mail (JPG, Base64 ohne Kopf)
   function fotoVerkleinert(b64) {
     return new Promise((ok) => {
       const img = new Image();
@@ -1472,10 +1477,11 @@
       '<div class="klein" style="text-align:center">Die Unterlagen sind am Tablet gespeichert. Ohne Foto werden sie nicht gesendet.</div></main>';
   }
   // Umriss im Sucher: Kopf-Oval und Schultern gestrichelt, Ecken als Rahmen
+  // Seit 2.9.0 (Entwurf 1, 14.12.2026): kleiner und höher – Kopf ca. 34 % der Bildhöhe, Oberkörper bis zur Brust
   function umrissSvg() {
     return '<svg class="umriss" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">' +
-      '<g fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="13 9" stroke-linecap="round"><ellipse cx="150" cy="166" rx="70" ry="92"/>' +
-      '<path d="M26 400 Q32 286 150 270 Q268 286 274 400"/></g>' +
+      '<g fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="13 9" stroke-linecap="round"><ellipse cx="150" cy="118" rx="52" ry="68"/>' +
+      '<path d="M34 330 Q40 244 150 226 Q260 244 266 330"/></g>' +
       '<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M12 42V12H42M258 12H288V42M12 358V388H42M258 388H288V358"/></g></svg>';
   }
   function kameraHtml() {
@@ -1738,15 +1744,15 @@
     return sbSchriften;
   }
   const bildLaden = (src) => new Promise((ok, nein) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => nein(new Error('Bild nicht ladbar')); i.src = src; });
-  // Zeichnet den Steckbrief (A4, Layout wie Infoblatt-Vorlage des RK) und liefert ein PDF (Base64)
+  // Zeichnet den Steckbrief (A4, Layout wie Infoblatt-Vorlage des RK) und liefert ein PDF (Base64). Seit 2.9.0 mit 300 dpi (druckfähig)
   async function steckbriefBauen(e) {
     const ok = await sbSchriftenLaden();
-    const DPI = 150, P = DPI / 72, MM = DPI / 25.4, W = Math.round(210 * MM), H = Math.round(297 * MM), ROT = '#B70E0C';
+    const DPI = 300, P = DPI / 72, MM = DPI / 25.4, W = Math.round(210 * MM), H = Math.round(297 * MM), ROT = '#B70E0C';
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
     const setz = (k, pt, farbe, abstand) => {
       x.font = ok[k] ? (pt * P) + 'px "' + SB_FONT[k] + '"' : { l: 300, r: 400, m: 500, b: 700 }[k] + ' ' + (pt * P) + 'px sans-serif';
-      x.fillStyle = farbe || '#1a1a1a'; try { x.letterSpacing = (abstand || 0) + 'px'; } catch (err) { /* alte Browser */ }
+      x.fillStyle = farbe || '#1a1a1a'; try { x.letterSpacing = ((abstand || 0) * DPI / 150) + 'px'; } catch (err) { /* alte Browser */ }
     };
     // Fließtext mit **fett**, Zeilenumbruch nach Breite
     const absatz = (text, x0, y, breite, pt, farbe) => {
@@ -1774,7 +1780,7 @@
     const oben = 67 * MM; let tx = L, tb = B, fotoUnten = oben;
     if (e.foto && e.foto.b64) {
       const img = await bildLaden('data:image/jpeg;base64,' + e.foto.b64);
-      x.drawImage(img, L, oben, 60 * MM, 80 * MM); fotoUnten = oben + 80 * MM; tx = L + 69 * MM; tb = B - 69 * MM;
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, L, oben, 60 * MM, 80 * MM); fotoUnten = oben + 80 * MM; tx = L + 69 * MM; tb = B - 69 * MM;
     }
     const fakten = [['ALTER', alter(p.geb) + ' Jahre'], ['BERUF', p.beruf || '–'], ['WOHNORT', p.ort || '–'], ['BEI UNS SEIT', t.monat]];
     let y = oben;
