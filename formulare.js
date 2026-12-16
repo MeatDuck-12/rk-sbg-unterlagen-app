@@ -30,12 +30,12 @@ window.FORMULARE = (function () {
       { f: 'geb', x: 119.4, y: 301, w: 60, size: 10 },
       { f: 'tel', x: 167, y: 409, w: 198, size: 10 },     // getippt auf der Angaben-Seite (Pflicht seit 2.5)
       { f: 'email', x: 167, y: 500.5, w: 198, size: 10 },
-      // Seit 2.6 (Testmodus): Adresse getippt – Grundlinie unten in der Adresszeile (am echten PDF geprüft, 07.12.2026)
+      // Seit 2.6 Adresse getippt (seit 2.12.0 immer) – Grundlinie unten in der Adresszeile (am echten PDF geprüft, 07.12.2026)
       { f: 'plz', x: 34.6, y: 241.5, w: 78, size: 10 },
       { f: 'wohnort', x: 121, y: 241.5, w: 152, size: 10 },
       { f: 'strasse', x: 282, y: 241.5, w: 180, size: 10 },
       { f: 'hausnr', x: 471, y: 241.5, w: 95, size: 10 },
-      // Seit 2.7 (Testmodus): Beruf – Feld links unter PLZ (bis zur Linie bei 184,6)
+      // Seit 2.7 Beruf (seit 2.12.0 immer) – Feld links unter PLZ (bis zur Linie bei 184,6)
       { f: 'beruf', x: 34.6, y: 271.3, w: 146, size: 10 }] },
     { re: /einwilligung|ds-e1/i, items: [
       { f: 'name', x: 164, y: 87, w: 204, size: 11 },
@@ -66,7 +66,7 @@ window.FORMULARE = (function () {
       ['SV-Nr.', [[184.8, 274.9, 270.9, 304.6]], 4],
       ['Geburtsort', [[270.9, 274.9, 403.9, 304.6]], 4],
       ['Hauptdienststelle', [[206.2, 304.6, 484.9, 336.3]], 4],
-      ['Eintrittsdatum', [[484.9, 304.6, 569.9, 336.3]], 4],
+      // Seit 2.12.0 kein Pflichtfeld mehr: Eintrittsdatum trägt der Bezirk ein (bleibt leer)
       ['Status (ein Kästchen)', [[34, 383.2, 140, 397.5], [34, 397.8, 140, 412.2], [34, 412.5, 140, 426.8], [34, 427.1, 140, 441.5]], 1, [30.6, 383.3, 163.6, 442.5], 'eins'],
       ['Funktion (ein Kästchen)', [[34, 500.3, 140, 514.7], [34, 514.9, 140, 529.3], [34, 529.6, 140, 544.0], [34, 544.2, 140, 558.6],
         [34, 559.0, 140, 573.4], [34, 573.6, 140, 588.0], [34, 588.3, 140, 602.7]], 1, [30.6, 499.5, 163.6, 603.6], 'eins'],
@@ -84,7 +84,7 @@ window.FORMULARE = (function () {
       ['Kontaktperson: Beziehung (ein Kästchen)', [[30.6, 714.1, 569.9, 729.9]], 1, [30.6, 714.1, 569.9, 729.9]]
     ],
     // Felder, die vorbelegt werden können: Name der Vorbelegung → Pflichtfeld, das dadurch erfüllt ist
-    vorbelegt: { hauptdienststelle: 'Hauptdienststelle', eintritt: 'Eintrittsdatum', tel: 'Tel. privat', email: 'E-Mail',
+    vorbelegt: { hauptdienststelle: 'Hauptdienststelle', tel: 'Tel. privat', email: 'E-Mail',
       plz: 'PLZ', wohnort: 'Ort', strasse: 'Straße', hausnr: 'Hsnr./St./Tür' } } },
     { re: /einwilligung|ds-e1/i, sign: { page: 5, r: [205, 527, 525, 619], hl: [216, 574, 515.4, 608] },
       choices: { page: 4, x: [408, 520], rows: [
@@ -96,8 +96,7 @@ window.FORMULARE = (function () {
 
   // Vorbelegungen im Personaldatenblatt (Werte stellt der Betreuer in den Einstellungen ein)
   const VORBELEGUNG = { re: /datenblatt/i, items: [
-    { f: 'hauptdienststelle', x: 210, y: 331, w: 270, size: 10 },
-    { f: 'eintritt', x: 489, y: 331, w: 78, size: 10 }] };
+    { f: 'hauptdienststelle', x: 210, y: 331, w: 270, size: 10 }] }; // Eintrittsdatum seit 2.12.0 leer (Bezirk)
 
   // Zusätzlicher Hinweis bei unter 18-Jährigen
   const HINWEIS_MINDERJAEHRIG = 'Unter 18: Bitte auch die <b>Kontaktperson</b> unten im Personaldatenblatt ausfüllen.';

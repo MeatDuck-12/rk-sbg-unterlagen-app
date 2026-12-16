@@ -5,8 +5,13 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.11.0';
+  const APP_VERSION = '2.12.0';
   const VERSIONEN = [
+    { v: '2.12.0', datum: '16.12.2026', punkte: [
+      'Der Steckbrief ist jetzt immer dabei, nicht mehr nur im Testmodus: Bei den Angaben werden PLZ, Ort, Straße, Hausnummer und Beruf getippt und gedruckt ins Personaldatenblatt eingetragen.',
+      'Neue Frage bei den Angaben: „Darf ein Steckbrief mit Foto in die WhatsApp-Gruppe der Ortsstelle?“ – bei Ja schickt ihn die Freiwilligenkoordination nach der Aufnahme in die Gruppe.',
+      'Personaldatenblatt: Das Eintrittsdatum bleibt leer. Es trägt der Bezirk ein – nicht wir und nicht die neue Person.',
+      'Neue Dateinamen der Fotos in der Mail: „Foto_Nachname-Vorname.jpg“ (Ausweisfoto 600 × 800) und „Foto-HQ_Nachname-Vorname.jpg“ (volle Qualität).'] },
     { v: '2.11.0', datum: '14.12.2026', punkte: [
       'Nur im Testmodus: Der Steckbrief ist jetzt ein „echtes“ PDF mit Text statt eines Bildes – gestochen scharf, kleiner und schneller erstellt. Klappt das einmal nicht, entsteht er wie bisher als Bild.',
       'Der Steckbrief geht weiter als Mail an den Betreuer. Zusätzlich bekommt ihn die FWKO-App: Dort schickt ihn die Freiwilligenkoordination nach der Aufnahme in die WhatsApp-Gruppe.'] },
@@ -109,7 +114,7 @@
   // ── Anleitung (nur Bedienung) ───────────────────────────────
   const ANLEITUNG = [
     ['Ablauf', [
-      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname, Geburtsdatum, E-Mail und Telefon eingeben (alles Pflicht), bei „Praktikum (Volontariat)?“ Ja oder Nein antippen und „Starten“ tippen. E-Mail und Telefon stehen dann gut lesbar im Personaldatenblatt. Beim Telefon zuerst das Land (Flagge) wählen, die Nummer wird beim Tippen automatisch gruppiert.'],
+      ['Neues Erstgespräch', 'Auf der Startseite „Neues Erstgespräch“ antippen, Vorname, Nachname, Geburtsdatum, Adresse, Beruf, E-Mail und Telefon eingeben (alles Pflicht), bei „Praktikum (Volontariat)?“ und beim Steckbrief Ja oder Nein antippen und „Starten“ tippen. Adresse, Beruf, E-Mail und Telefon stehen dann gut lesbar im Personaldatenblatt. Beim Telefon zuerst das Land (Flagge) wählen, die Nummer wird beim Tippen automatisch gruppiert.'],
       ['Praktikum', 'Nach dem Senden meldet die App jede Person an die FWKO-App der Freiwilligenkoordination (Name, Telefon, E-Mail, Datum und ein kleines Profilbild). Bei „Ja“ erscheint sie zusätzlich in der Volo-App als Interessent.'],
       ['Dokumente ausfüllen', 'Die Dokumente kommen nacheinander. Oben steht kurz, was im jeweiligen Dokument zu tun ist. Ist alles ausgefüllt, wird der Balken grün und mit „Weiter“ geht es zum nächsten. Vorher lässt sich nicht weiterblättern.'],
       ['Prüfen und senden', 'Nach dem letzten Dokument kommt die Prüfseite. Nach „Jetzt senden“ folgt noch das Foto. Nach „Passt“ ist die App sofort wieder auf der Startseite, Unterlagen und Foto gehen im Hintergrund hinaus.'],
@@ -127,7 +132,8 @@
       ['Nur ein Kästchen', 'Bei Status, Funktion und Ausweis-Art im Personaldatenblatt darf nur ein Kästchen angekreuzt sein. Sind es mehrere, bleibt das Feld rot und der Balken sagt „Nur ein Kästchen ankreuzen“. Das falsche Kreuz mit dem Radierer entfernen.'],
       ['Nächstes Feld', 'Der Knopf im Hinweisbalken zeigt, wie viele Stellen noch offen sind. Antippen springt zur nächsten; sie wird gelb markiert und ihr Name steht im Balken.'],
       ['Alles ausgefüllt', 'Ist im Dokument alles erledigt, wird der Hinweisbalken grün. Erst dann geht „Weiter“.'],
-      ['Automatische Einträge', 'Name, Geburtsdatum, Ort und Datum sowie Hauptdienststelle und Eintrittsdatum trägt die App selbst ein.'],
+      ['Automatische Einträge', 'Name, Geburtsdatum, Adresse, Beruf, Telefon, E-Mail, Ort und Datum sowie die Hauptdienststelle trägt die App selbst ein.'],
+      ['Eintrittsdatum', 'Bleibt im Personaldatenblatt leer – das trägt der Bezirk ein. Bitte nichts hineinschreiben.'],
       ['Unter 18', 'Bei Personen unter 18 Jahren ist im Personaldatenblatt auch die Kontaktperson auszufüllen.']]],
     ['Korrigieren', [
       ['Zurück', 'Mit „Zurück“ oder den Nummern oben zu jedem bereits geöffneten Dokument wechseln. Das Geschriebene bleibt erhalten. Grün heißt vollständig, rot umrandet heißt, es fehlt noch etwas.'],
@@ -140,7 +146,7 @@
       ['Speichern – nächste Person', 'Die Unterlagen werden fertig erstellt und am Tablet gespeichert, die App ist sofort frei. Sobald das Foto gemacht ist, wird im Hintergrund gesendet, jede Person als eigene Mail.'],
       ['Senden klappt nicht', 'Nichts geht verloren: Die Unterlagen bleiben am Tablet gespeichert und werden automatisch gesendet, sobald es wieder geht.']]],
     ['Fotos', [
-      ['Warum ein Foto', 'Zu den Unterlagen gehört ein Porträtfoto im Hochformat. Gesendet wird erst, wenn das Foto da ist – Unterlagen und Foto gemeinsam in einer Mail. In der Mail kommt das Foto zweimal: als Ausweisfoto (600 × 800 Pixel, für Ausweis und Portal) und in voller Qualität.'],
+      ['Warum ein Foto', 'Zu den Unterlagen gehört ein Porträtfoto im Hochformat. Gesendet wird erst, wenn das Foto da ist – Unterlagen und Foto gemeinsam in einer Mail. In der Mail kommt das Foto zweimal: „Foto_Nachname-Vorname“ als Ausweisfoto (600 × 800 Pixel, für Ausweis und Portal) und „Foto-HQ_Nachname-Vorname“ in voller Qualität.'],
       ['Nach „Jetzt senden“', 'Es folgt gleich der Schritt „Foto“: „Foto jetzt machen“ oder „Später – Person wartet“. Nach „Passt“ ist die App sofort wieder frei, Unterlagen und Foto gehen im Hintergrund hinaus.'],
       ['Nach „Speichern – nächste Person“', 'Die Person wartet auf ihr Foto. Auf der Startseite erscheint ein gelber Hinweis, bei wie vielen Personen das Foto noch fehlt.'],
       ['Fotos machen', 'Auf der Startseite „Fotos machen“ oder die Kachel „Fotos“ antippen und die Person in der Liste antippen. Die Kamera öffnet sich.'],
@@ -149,10 +155,10 @@
       ['Kamera wechseln', 'Der Knopf rechts neben dem Auslöser wechselt zwischen hinterer und vorderer Kamera. Die hintere Kamera macht meist die schärferen Fotos.'],
       ['Ohne Foto senden', 'Ist die Person schon gegangen: in der Fotoliste „Ohne Foto senden“. In der Mail steht dann „Foto fehlt – bitte nachreichen“.'],
       ['Kamera geht nicht', 'In Chrome oben links neben der Adresse auf das Symbol tippen → Berechtigungen → Kamera erlauben. Sonst „Mit Kamera-App fotografieren“ verwenden.']]],
-    ['Steckbrief (Testmodus)', [
-      ['Was ist das', 'Nur solange der Testmodus läuft: Aus Name, Alter, Beruf, Wohnort und Foto entsteht ein freundlicher Steckbrief im Rotkreuz-Design, um neue Kolleginnen und Kollegen im Team vorzustellen.'],
-      ['Zusätzliche Angaben', 'Bei den Angaben kommen PLZ, Ort, Straße, Hausnummer und Beruf dazu. Adresse und Beruf werden gedruckt ins Personaldatenblatt eingetragen – dort muss sie niemand mehr von Hand schreiben. Auf den Steckbrief kommen nur Beruf und Ort.'],
-      ['Zustimmung', 'Die Person entscheidet mit Ja oder Nein, ob ein Steckbrief mit Foto ans Team gehen darf. Bei Nein entsteht kein Steckbrief.'],
+    ['Steckbrief', [
+      ['Was ist das', 'Aus Name, Alter, Beruf, Wohnort und Foto entsteht ein freundlicher Steckbrief im Rotkreuz-Design, um neue Kolleginnen und Kollegen in der WhatsApp-Gruppe der Ortsstelle vorzustellen.'],
+      ['Adresse und Beruf', 'Bei den Angaben werden PLZ, Ort, Straße, Hausnummer und Beruf getippt. Adresse und Beruf werden gedruckt ins Personaldatenblatt eingetragen – dort muss sie niemand mehr von Hand schreiben. Auf den Steckbrief kommen nur Beruf und Ort.'],
+      ['Zustimmung', 'Die Person entscheidet mit Ja oder Nein, ob ein Steckbrief mit Foto in die WhatsApp-Gruppe der Ortsstelle darf. Bei Nein entsteht kein Steckbrief.'],
       ['Volontär oder Volontärin', 'Bei Praktikum Ja und Steckbrief Ja erscheint „Im Steckbrief als“: Volontär oder Volontärin antippen. So steht es dann im Steckbrief.'],
       ['Freiwillig', 'Hobbys und „Darum bin ich dabei“ sind freiwillig. Bleiben sie leer, fällt der Abschnitt im Steckbrief weg.'],
       ['Versand', 'Der Steckbrief geht als eigene Mail an den Betreuer, sobald das Foto gemacht ist – getrennt von den Unterlagen. Bei „Ohne Foto senden“ kommt er ohne Foto. Er ist ein PDF mit echtem Text, scharf genug zum Ausdrucken.'],
@@ -183,7 +189,8 @@
     begruessung: 'Willkommen beim Roten Kreuz! Hier füllst du gemeinsam mit uns die Unterlagen für deinen Start aus.',
     abschluss: 'Danke – und herzlich willkommen im Team!'
   };
-  const STANDARD_VORBELEGUNG = { hauptdienststelle: 'Seiersberg', eintritt: true };
+  // Seit 2.12.0 ohne Eintrittsdatum: das trägt der Bezirk ein (bleibt leer)
+  const STANDARD_VORBELEGUNG = { hauptdienststelle: 'Seiersberg' };
   const ZOOM_MIN = 1, ZOOM_MAX = 3, ZOOM_STUFEN = [1, 1.5, 2, 3];
   const HILFETEXT = 'Stift: schreiben · Finger: blättern · zwei Finger: zoomen';
 
@@ -733,7 +740,7 @@
       '<div class="knopfreihe"><button class="knopf haupt" type="submit">Texte speichern</button><button class="knopf" type="button" data-act="texte-standard">Standardtexte</button></div></form>';
     h += '<div class="abschnitt">Vorbelegungen im Personaldatenblatt</div><form class="karte" data-form="vorbelegung">' +
       '<label class="feld">Hauptdienststelle (leer = nicht vorbelegen)<input name="hauptdienststelle" maxlength="60" value="' + esc(vb.hauptdienststelle) + '"></label>' +
-      '<label class="chip" style="display:inline-flex;align-items:center;gap:0.5rem;align-self:flex-start"><input type="checkbox" name="eintritt"' + (vb.eintritt ? ' checked' : '') + ' style="width:1.2rem;height:1.2rem;margin:0"> Eintrittsdatum = Tag des Erstgesprächs</label>' +
+      '<div class="klein">Das Eintrittsdatum bleibt leer – das trägt der Bezirk ein.</div>' +
       '<button class="knopf haupt" type="submit">Vorbelegungen speichern</button></form>';
     h += '<div class="abschnitt">Dokumente</div><div class="karte">' +
       (v ? v.docs.map((d, i) => '<div class="zeile"><div class="doku-icon">PDF</div><div class="wachsen fett">' + (i + 1) + '. ' + esc(titel(d.name)) + '</div></div>').join('') +
@@ -949,7 +956,7 @@
     v.docs.forEach((d) => { bytes[d.id] = v.bytes[d.id]; });
     const vb = vorbelegung();
     S.flow = { id: uid(), person: person, docs: v.docs.map((d) => ({ id: d.id, name: d.name })), bytes: bytes, store: [], idx: 0, maxReached: 0,
-      ansicht: null, start: Date.now(), vorbelegung: { hauptdienststelle: (vb.hauptdienststelle || '').trim(), eintritt: vb.eintritt ? heute() : '' } };
+      ansicht: null, start: Date.now(), vorbelegung: { hauptdienststelle: (vb.hauptdienststelle || '').trim() } };
     history.pushState(null, '', '#/erfassung');
     wachHalten(true);
     await go(0);
@@ -964,7 +971,7 @@
   function wert(f) {
     const fl = S.flow, p = fl.person;
     return { vor: p.vor, nach: p.nach, name: p.vor + ' ' + p.nach, geb: p.geb, ort: F.ORT + ', ' + datum(fl.start),
-      hauptdienststelle: fl.vorbelegung.hauptdienststelle, eintritt: fl.vorbelegung.eintritt, email: p.email, tel: p.tel, plz: p.plz, wohnort: p.ort, strasse: p.strasse, hausnr: p.hausnr,
+      hauptdienststelle: fl.vorbelegung.hauptdienststelle, email: p.email, tel: p.tel, plz: p.plz, wohnort: p.ort, strasse: p.strasse, hausnr: p.hausnr,
       beruf: p.beruf }[f] || '';
   }
   function eintraegeFuer(name, pi) {
@@ -1069,7 +1076,7 @@
   const hatTinte = (i) => { const s = S.flow.store[i]; return !!s && s.strokes.some((a) => a && a.length); };
   function probleme() {
     const out = [];
-    if (S.flow.person.zusatz && typeof S.flow.person.steckbrief !== 'boolean') out.push({ angaben: true, text: 'Angaben: Steckbrief ans Team – Ja oder Nein antippen' });
+    if (S.flow.person.zusatz && typeof S.flow.person.steckbrief !== 'boolean') out.push({ angaben: true, text: 'Angaben: Steckbrief in die WhatsApp-Gruppe – Ja oder Nein antippen' });
     if (typeof S.flow.person.praktikum !== 'boolean') out.push({ angaben: true, text: 'Angaben: Praktikum (Volontariat) – Ja oder Nein antippen' });
     S.flow.docs.forEach((d, i) => {
       const t = titel(d.name), cs = pruefeDok(i);
@@ -1753,12 +1760,12 @@
     if (w) w.hidden = !(f.querySelector('input[name=praktikum][value=ja]:checked') && f.querySelector('input[name=steckbrief][value=ja]:checked'));
   });
 
-  // ── Steckbrief für das Team (seit 2.6, vorerst nur im Testmodus) ──
-  // Zusatzfelder erscheinen im Testmodus (und beim Ändern einer Person, die sie schon hat)
-  const zusatzAn = (p) => !!(S.test || (p && p.zusatz));
+  // ── Steckbrief für das Team (seit 2.6; bis 2.11 nur im Testmodus, seit 2.12.0 immer) ──
+  // Adresse, Beruf und Steckbrief-Frage sind seit 2.12.0 immer da
+  const zusatzAn = () => true;
   function adresseFelder(p) {
     const w = (k) => esc(p[k] || '');
-    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Adresse und Beruf ' + pill('due', 'Testmodus') + '</div>' +
+    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Adresse und Beruf</div>' +
       '<div class="felder-adr"><label class="feld">PLZ<input name="plz" inputmode="numeric" maxlength="5" autocomplete="off" value="' + w('plz') + '"></label>' +
       '<label class="feld">Ort<input name="ort" autocapitalize="words" autocomplete="off" value="' + w('ort') + '"></label></div>' +
       '<div class="felder-adr zwei"><label class="feld">Straße<input name="strasse" autocapitalize="words" autocomplete="off" value="' + w('strasse') + '"></label>' +
@@ -1769,11 +1776,11 @@
   function steckbriefFelder(p) {
     const k = (v, t) => '<label class="wahlknopf ' + v + '"><input type="radio" name="steckbrief" value="' + v + '"' +
       ((p.steckbrief === true && v === 'ja') || (p.steckbrief === false && v === 'nein') ? ' checked' : '') + '><span>' + t + '</span></label>';
-    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Steckbrief für das Team ' + pill('due', 'Testmodus') + '</div>' +
-      '<fieldset class="feld wahlfeld sb-wahl"><legend>Darf ein Steckbrief mit Foto ans Team gehen?</legend><div class="wahl2">' + k('ja', 'Ja') + k('nein', 'Nein') + '</div></fieldset>' +
+    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Steckbrief für das Team</div>' +
+      '<fieldset class="feld wahlfeld sb-wahl"><legend>Darf ein Steckbrief mit Foto in die WhatsApp-Gruppe der Ortsstelle?</legend><div class="wahl2">' + k('ja', 'Ja') + k('nein', 'Nein') + '</div></fieldset>' +
       '<fieldset class="feld wahlfeld vol-wahl"' + (p.praktikum === true && p.steckbrief === true ? '' : ' hidden') + '><legend>Im Steckbrief als</legend><div class="wahl2">' +
         ['volontaer', 'volontaerin'].map((v) => '<label class="wahlknopf neutral"><input type="radio" name="vol" value="' + v + '"' + (p.vol === v ? ' checked' : '') + '><span>' + (v === 'volontaer' ? 'Volontär' : 'Volontärin') + '</span></label>').join('') + '</div></fieldset>' +
-      '<div class="klein">Name, Alter, Beruf, Wohnort und Foto – damit dich die Kolleginnen und Kollegen kennenlernen. Keine Adresse.</div>' +
+      '<div class="klein">Name, Alter, Beruf, Wohnort und Foto – damit dich die Kolleginnen und Kollegen kennenlernen. Keine Adresse, keine Telefonnummer.</div>' +
       '<label class="feld">Hobbys <span class="klein">(freiwillig)</span><input name="hobbys" maxlength="80" autocomplete="off" value="' + esc(p.hobbys || '') + '"></label>' +
       '<label class="feld">Darum bin ich dabei <span class="klein">(freiwillig, ein Satz)</span><input name="warum" maxlength="120" autocomplete="off" value="' + esc(p.warum || '') + '"></label></div>';
   }
@@ -2077,7 +2084,7 @@
     const vor = f.vor.value.trim(), nach = f.nach.value.trim(), geb = f.geb.value.trim(), fe = document.getElementById(fehlerId);
     if (!vor || !nach) { fe.textContent = 'Bitte Vor- und Nachnamen eingeben.'; return null; }
     if (!gueltigesDatum(geb)) { fe.textContent = 'Bitte das Geburtsdatum als TT.MM.JJJJ eingeben.'; return null; }
-    // Seit 2.6 (Testmodus): Adresse und Beruf
+    // Seit 2.6 Adresse und Beruf (seit 2.12.0 immer)
     let zusatz = null;
     if (f.plz) {
       const z = { zusatz: true, plz: f.plz.value.trim(), ort: f.ort.value.trim(), strasse: f.strasse.value.trim(), hausnr: f.hausnr.value.trim(), beruf: f.beruf.value.trim() };
@@ -2098,7 +2105,7 @@
     if (!pr) { fe.textContent = 'Bitte bei „Praktikum (Volontariat)?“ Ja oder Nein antippen.'; const w = f.querySelector('.wahlfeld'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
     if (zusatz) {
       const sb = f.querySelector('input[name=steckbrief]:checked');
-      if (!sb) { fe.textContent = 'Bitte bei „Steckbrief ans Team?“ Ja oder Nein antippen.'; const w = f.querySelector('.sb-wahl'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
+      if (!sb) { fe.textContent = 'Bitte beim Steckbrief (WhatsApp-Gruppe) Ja oder Nein antippen.'; const w = f.querySelector('.sb-wahl'); if (w) w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
       zusatz.steckbrief = sb.value === 'ja';
       // Seit 2.7: bei Praktikum und Steckbrief „Volontär“ oder „Volontärin“
       zusatz.vol = '';
@@ -2270,7 +2277,7 @@
       speichere(LS.texte, { begruessung: f.begruessung.value.trim() || STANDARD_TEXTE.begruessung, abschluss: f.abschluss.value.trim() || STANDARD_TEXTE.abschluss });
       toast('Texte gespeichert.'); f.querySelector('button[type=submit]').blur(); render();
     } else if (art === 'vorbelegung') {
-      speichere(LS.vorbelegung, { hauptdienststelle: f.hauptdienststelle.value.trim(), eintritt: f.eintritt.checked });
+      speichere(LS.vorbelegung, { hauptdienststelle: f.hauptdienststelle.value.trim() });
       toast('Vorbelegungen gespeichert. Sie gelten ab dem nächsten Erstgespräch.'); render();
     }
   });
