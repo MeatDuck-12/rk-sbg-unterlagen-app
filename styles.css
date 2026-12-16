@@ -362,8 +362,8 @@ html.testmodus .kamera { top: var(--band); }
 .kamera-fehler { max-width: 26rem; text-align: center; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; line-height: 1.45; }
 .kamera-fehler .knopf { flex: none; }
 
-/* 2.6 Testmodus: Adresse, Beruf und Steckbrief bei den Angaben */
-.zusatz-block { display: flex; flex-direction: column; gap: 0.625rem; border: 1.5px dashed #E2B33C; border-radius: 0.9rem; padding: 0.75rem; background: #FFFCF3; }
+/* 2.6 Adresse, Beruf und Steckbrief bei den Angaben – seit 2.12.1 ohne Rahmen, wie alle anderen Felder */
+.zusatz-block { display: flex; flex-direction: column; gap: 0.625rem; }
 .zusatz-block .abschnitt .pill { text-transform: none; letter-spacing: 0; }
 .felder-adr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 0.625rem; }
 .felder-adr.zwei { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }

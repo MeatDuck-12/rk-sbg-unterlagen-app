@@ -5,8 +5,10 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '2.12.0';
+  const APP_VERSION = '2.12.1';
   const VERSIONEN = [
+    { v: '2.12.1', datum: '16.12.2026', punkte: [
+      'Angaben: Adresse, Beruf und die Fragen zum Steckbrief sehen jetzt aus wie alle anderen Felder – ohne gelben Rahmen.'] },
     { v: '2.12.0', datum: '16.12.2026', punkte: [
       'Der Steckbrief ist jetzt immer dabei, nicht mehr nur im Testmodus: Bei den Angaben werden PLZ, Ort, Straße, Hausnummer und Beruf getippt und gedruckt ins Personaldatenblatt eingetragen.',
       'Neue Frage bei den Angaben: „Darf ein Steckbrief mit Foto in die WhatsApp-Gruppe der Ortsstelle?“ – bei Ja schickt ihn die Freiwilligenkoordination nach der Aufnahme in die Gruppe.',
@@ -1765,7 +1767,7 @@
   const zusatzAn = () => true;
   function adresseFelder(p) {
     const w = (k) => esc(p[k] || '');
-    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Adresse und Beruf</div>' +
+    return '<div class="zusatz-block">' +
       '<div class="felder-adr"><label class="feld">PLZ<input name="plz" inputmode="numeric" maxlength="5" autocomplete="off" value="' + w('plz') + '"></label>' +
       '<label class="feld">Ort<input name="ort" autocapitalize="words" autocomplete="off" value="' + w('ort') + '"></label></div>' +
       '<div class="felder-adr zwei"><label class="feld">Straße<input name="strasse" autocapitalize="words" autocomplete="off" value="' + w('strasse') + '"></label>' +
@@ -1776,7 +1778,7 @@
   function steckbriefFelder(p) {
     const k = (v, t) => '<label class="wahlknopf ' + v + '"><input type="radio" name="steckbrief" value="' + v + '"' +
       ((p.steckbrief === true && v === 'ja') || (p.steckbrief === false && v === 'nein') ? ' checked' : '') + '><span>' + t + '</span></label>';
-    return '<div class="zusatz-block"><div class="abschnitt" style="margin-top:0">Steckbrief für das Team</div>' +
+    return '<div class="zusatz-block">' +
       '<fieldset class="feld wahlfeld sb-wahl"><legend>Darf ein Steckbrief mit Foto in die WhatsApp-Gruppe der Ortsstelle?</legend><div class="wahl2">' + k('ja', 'Ja') + k('nein', 'Nein') + '</div></fieldset>' +
       '<fieldset class="feld wahlfeld vol-wahl"' + (p.praktikum === true && p.steckbrief === true ? '' : ' hidden') + '><legend>Im Steckbrief als</legend><div class="wahl2">' +
         ['volontaer', 'volontaerin'].map((v) => '<label class="wahlknopf neutral"><input type="radio" name="vol" value="' + v + '"' + (p.vol === v ? ' checked' : '') + '><span>' + (v === 'volontaer' ? 'Volontär' : 'Volontärin') + '</span></label>').join('') + '</div></fieldset>' +
